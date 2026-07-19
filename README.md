@@ -1,0 +1,65 @@
+# Beruf B2 Lernkarten
+
+Eine vollständig statische Lernkarten-App für den Wortschatz aus **Aspekte Beruf B2**.
+
+## Inhalt
+
+- 774 Lernkarten aus 10 Kapiteln
+- Deutsch, Englisch und Urdu
+- Wortart, Artikel, Plural, Präposition, Kasus/Hilfsverb und CEFR-Niveau
+- Kollokationen und Beispielsätze
+- Kapitelweises Lernen sowie Gesamtstapel
+- Filter für offene, neue, zu übende, erledigte und favorisierte Karten
+- Erledigte Wörter verschwinden automatisch aus dem normalen Lernstapel und können über „Erledigt“ wieder aufgenommen werden
+- Suchbare Wortliste
+- Browser-Vorlesen für deutsche Wörter
+- Lokale Fortschrittsspeicherung mit JSON-Sicherung und -Wiederherstellung
+- Responsive Darstellung und Dunkelmodus
+
+Die App benötigt keinen Server und keine Datenbank. Der Lernfortschritt bleibt im `localStorage` des jeweiligen Browsers.
+
+## Lokal öffnen
+
+Du kannst `index.html` direkt doppelklicken. Für einen lokalen Webserver kannst du alternativ im App-Ordner ausführen:
+
+```bash
+python3 -m http.server 8000
+```
+
+Danach öffnest du `http://localhost:8000`.
+
+## Kostenlos auf GitHub Pages veröffentlichen
+
+1. Erstelle auf [github.com/new](https://github.com/new) ein öffentliches Repository, zum Beispiel `beruf-b2-lernkarten`.
+2. Lade **den Inhalt dieses Ordners** in das Stammverzeichnis des Repositorys hoch. `index.html` muss direkt im Repository liegen.
+3. Öffne im Repository **Settings → Pages**.
+4. Wähle unter **Build and deployment** die Option **Deploy from a branch**.
+5. Wähle den Branch `main`, den Ordner `/ (root)` und klicke **Save**.
+6. Nach ein bis zwei Minuten erscheint dort die kostenlose Adresse, normalerweise:
+
+   `https://DEIN-BENUTZERNAME.github.io/beruf-b2-lernkarten/`
+
+## Veröffentlichung mit Git im Terminal
+
+Führe diese Befehle im App-Ordner aus, nachdem du das leere GitHub-Repository erstellt hast:
+
+```bash
+git init
+git add .
+git commit -m "Add Beruf B2 flashcard app"
+git branch -M main
+git remote add origin https://github.com/DEIN-BENUTZERNAME/beruf-b2-lernkarten.git
+git push -u origin main
+```
+
+Aktiviere anschließend GitHub Pages wie oben beschrieben.
+
+## Wortschatz aktualisieren
+
+Die App-Daten wurden aus `Aspekte_Beruf_B2_Complete_Vocabulary.xlsx` erzeugt. Nach Änderungen an der Arbeitsmappe kann im übergeordneten Projektordner das Extraktionsskript erneut ausgeführt werden:
+
+```bash
+/Users/lisafetzer/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node work_vocab/export_flashcard_data.mjs
+```
+
+Danach `data/vocabulary.js` und die Excel-Datei unter `assets/` erneut zu GitHub hochladen.

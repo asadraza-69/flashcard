@@ -1,0 +1,796 @@
+(function () {
+  "use strict";
+
+  const dataset = window.BERUF_VOCAB;
+  if (!dataset || !Array.isArray(dataset.words) || dataset.words.length === 0) {
+    document.body.innerHTML = '<main style="max-width:680px;margin:80px auto;padding:24px;font-family:system-ui"><h1>Die Wortschatzdaten konnten nicht geladen werden.</h1><p>Bitte prüfe, ob <code>data/vocabulary.js</code> neben der App liegt.</p></main>';
+    return;
+  }
+
+  const STORAGE_KEY = "beruf-b2-flashcards-v1";
+  const VALID_STATUSES = new Set(["learning", "mastered"]);
+  const wordIds = new Set(dataset.words.map((word) => word.id));
+  const chapterMap = new Map(dataset.meta.chapters.map((chapter) => [chapter.number, chapter]));
+
+  const elements = {
+    root: document.documentElement,
+    sidebar: document.getElementById("sidebar"),
+    sidebarScrim: document.getElementById("sidebarScrim"),
+    sidebarClose: document.getElementById("sidebarClose"),
+    menuButton: document.getElementById("menuButton"),
+    chapterNav: document.getElementById("chapterNav"),
+    allChaptersButton: document.getElementById("allChaptersButton"),
+    mobileChapterSelect: document.getElementById("mobileChapterSelect"),
+    currentScopeLabel: document.getElementById("currentScopeLabel"),
+    currentScopeTitle: document.getElementById("currentScopeTitle"),
+    scopeCount: document.getElementById("scopeCount"),
+    scopeMastered: document.getElementById("scopeMastered"),
+    scopePercent: document.getElementById("scopePercent"),
+    masteredTotal: document.getElementById("masteredTotal"),
+    learningTotal: document.getElementById("learningTotal"),
+    streakCount: document.getElementById("streakCount"),
+    overallProgressBar: document.getElementById("overallProgressBar"),
+    themeButton: document.getElementById("themeButton"),
+    helpButton: document.getElementById("helpButton"),
+    helpDialog: document.getElementById("helpDialog"),
+    cardsTab: document.getElementById("cardsTab"),
+    listTab: document.getElementById("listTab"),
+    cardsView: document.getElementById("cardsView"),
+    listView: document.getElementById("listView"),
+    directionSelect: document.getElementById("directionSelect"),
+    statusFilters: document.getElementById("statusFilters"),
+    shuffleButton: document.getElementById("shuffleButton"),
+    deckProgressBlock: document.getElementById("deckProgressBlock"),
+    deckPosition: document.getElementById("deckPosition"),
+    deckStatus: document.getElementById("deckStatus"),
+    deckProgressBar: document.getElementById("deckProgressBar"),
+    flashcardStage: document.getElementById("flashcardStage"),
+    flashcard: document.getElementById("flashcard"),
+    frontTags: document.getElementById("frontTags"),
+    frontDirection: document.getElementById("frontDirection"),
+    frontPrimary: document.getElementById("frontPrimary"),
+    frontSecondary: document.getElementById("frontSecondary"),
+    backPrimary: document.getElementById("backPrimary"),
+    backUrdu: document.getElementById("backUrdu"),
+    grammarStrip: document.getElementById("grammarStrip"),
+    collocationText: document.getElementById("collocationText"),
+    exampleText: document.getElementById("exampleText"),
+    cardStatusChip: document.getElementById("cardStatusChip"),
+    speakButton: document.getElementById("speakButton"),
+    favoriteButton: document.getElementById("favoriteButton"),
+    ratingPanel: document.getElementById("ratingPanel"),
+    ratingPrompt: document.getElementById("ratingPrompt"),
+    learningButton: document.getElementById("learningButton"),
+    learningButtonLabel: document.getElementById("learningButtonLabel"),
+    masteredButton: document.getElementById("masteredButton"),
+    cardNavigation: document.getElementById("cardNavigation"),
+    previousButton: document.getElementById("previousButton"),
+    flipButton: document.getElementById("flipButton"),
+    nextButton: document.getElementById("nextButton"),
+    emptyState: document.getElementById("emptyState"),
+    emptyStateTitle: document.getElementById("emptyStateTitle"),
+    emptyStateText: document.getElementById("emptyStateText"),
+    clearFilterButton: document.getElementById("clearFilterButton"),
+    wordSearch: document.getElementById("wordSearch"),
+    listStatusSelect: document.getElementById("listStatusSelect"),
+    resetProgressButton: document.getElementById("resetProgressButton"),
+    listCount: document.getElementById("listCount"),
+    wordTableBody: document.getElementById("wordTableBody"),
+    exportProgressButton: document.getElementById("exportProgressButton"),
+    importProgressButton: document.getElementById("importProgressButton"),
+    progressFileInput: document.getElementById("progressFileInput"),
+    toast: document.getElementById("toast"),
+  };
+
+  const defaultStore = {
+    cards: {},
+    prefs: {
+      chapter: 1,
+      direction: "german",
+      statusFilter: "open",
+      view: "cards",
+      theme: "system",
+    },
+    activity: { lastDate: "", streak: 0 },
+  };
+
+  let store = loadStore();
+  const state = {
+    chapter: Number.isInteger(store.prefs.chapter) && store.prefs.chapter >= 0 && store.prefs.chapter <= 10 ? store.prefs.chapter : 1,
+    direction: store.prefs.direction === "meaning" ? "meaning" : "german",
+    statusFilter: normalizeStudyFilter(store.prefs.statusFilter),
+    listStatus: "all",
+    view: store.prefs.view === "list" ? "list" : "cards",
+    search: "",
+    deck: [],
+    currentIndex: 0,
+    flipped: false,
+    shuffled: false,
+  };
+
+  let toastTimer;
+
+  initialize();
+
+  function initialize() {
+    renderChapterSelect();
+    applyTheme();
+    elements.directionSelect.value = state.direction;
+    elements.listStatusSelect.value = state.listStatus;
+    setView(state.view, false);
+    rebuildDeck();
+    bindEvents();
+  }
+
+  function loadStore() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (!parsed || typeof parsed !== "object") return structuredClone(defaultStore);
+      return {
+        cards: parsed.cards && typeof parsed.cards === "object" ? parsed.cards : {},
+        prefs: { ...defaultStore.prefs, ...(parsed.prefs || {}) },
+        activity: { ...defaultStore.activity, ...(parsed.activity || {}) },
+      };
+    } catch (error) {
+      return structuredClone(defaultStore);
+    }
+  }
+
+  function saveStore() {
+    store.prefs.chapter = state.chapter;
+    store.prefs.direction = state.direction;
+    store.prefs.statusFilter = state.statusFilter;
+    store.prefs.view = state.view;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch (error) {
+      showToast("Der Fortschritt konnte in diesem Browser nicht gespeichert werden.");
+    }
+  }
+
+  function sanitizeImportedStore(candidate) {
+    const importedCards = candidate?.payload?.cards || candidate?.cards;
+    if (!importedCards || typeof importedCards !== "object") throw new Error("Keine Kartendaten gefunden");
+    const cards = {};
+    for (const [id, record] of Object.entries(importedCards)) {
+      if (!wordIds.has(id) || !record || typeof record !== "object") continue;
+      const clean = {};
+      if (VALID_STATUSES.has(record.status)) clean.status = record.status;
+      if (record.favorite === true) clean.favorite = true;
+      if (Number.isFinite(Number(record.seen))) clean.seen = Math.max(0, Number(record.seen));
+      if (record.lastSeen) clean.lastSeen = String(record.lastSeen);
+      if (record.lastReviewed) clean.lastReviewed = String(record.lastReviewed);
+      if (Object.keys(clean).length) cards[id] = clean;
+    }
+    const source = candidate?.payload || candidate;
+    return {
+      cards,
+      prefs: { ...defaultStore.prefs, ...(source.prefs || {}) },
+      activity: { ...defaultStore.activity, ...(source.activity || {}) },
+    };
+  }
+
+  function getRecord(id) {
+    return store.cards[id] || {};
+  }
+
+  function getStatus(id) {
+    return VALID_STATUSES.has(getRecord(id).status) ? getRecord(id).status : "new";
+  }
+
+  function statusLabel(status) {
+    if (status === "mastered") return "Erledigt";
+    if (status === "learning") return "Noch üben";
+    return "Neu";
+  }
+
+  function normalizeStudyFilter(filter) {
+    if (filter === "all") return "open";
+    return ["open", "new", "learning", "mastered", "favorite"].includes(filter) ? filter : "open";
+  }
+
+  function getScopeWords() {
+    return state.chapter === 0 ? dataset.words : dataset.words.filter((word) => word.chapter === state.chapter);
+  }
+
+  function matchesStatus(word, filter) {
+    const record = getRecord(word.id);
+    if (filter === "favorite") return record.favorite === true;
+    if (filter === "open") return getStatus(word.id) !== "mastered";
+    if (filter === "new") return getStatus(word.id) === "new";
+    if (filter === "learning") return getStatus(word.id) === "learning";
+    if (filter === "mastered") return getStatus(word.id) === "mastered";
+    return true;
+  }
+
+  function matchesStudyFilter(word, filter) {
+    if (filter === "favorite") return getRecord(word.id).favorite === true && getStatus(word.id) !== "mastered";
+    return matchesStatus(word, filter);
+  }
+
+  function rebuildDeck(options = {}) {
+    const previousId = options.preserveCurrent ? currentWord()?.id : null;
+    const previousIndex = state.currentIndex;
+    state.deck = getScopeWords().filter((word) => matchesStudyFilter(word, state.statusFilter));
+    if (state.shuffled) shuffleArray(state.deck);
+    const preservedIndex = previousId ? state.deck.findIndex((word) => word.id === previousId) : -1;
+    state.currentIndex = preservedIndex >= 0 ? preservedIndex : Math.min(previousIndex, Math.max(0, state.deck.length - 1));
+    if (!options.preserveIndex) state.currentIndex = preservedIndex >= 0 ? preservedIndex : 0;
+    state.flipped = false;
+    renderShell();
+    renderStudy();
+    if (state.view === "list") renderList();
+    saveStore();
+  }
+
+  function shuffleArray(items) {
+    for (let index = items.length - 1; index > 0; index -= 1) {
+      const swapIndex = Math.floor(Math.random() * (index + 1));
+      [items[index], items[swapIndex]] = [items[swapIndex], items[index]];
+    }
+    return items;
+  }
+
+  function currentWord() {
+    return state.deck[state.currentIndex] || null;
+  }
+
+  function renderChapterSelect() {
+    const options = [
+      `<option value="0">Alle Kapitel · ${dataset.meta.total} Karten</option>`,
+      ...dataset.meta.chapters.map((chapter) => `<option value="${chapter.number}">Kapitel ${chapter.number} · ${escapeHtml(chapter.title)} · ${chapter.count} Karten</option>`),
+    ];
+    elements.mobileChapterSelect.innerHTML = options.join("");
+    elements.mobileChapterSelect.value = String(state.chapter);
+  }
+
+  function renderShell() {
+    renderHeader();
+    renderStats();
+    renderChapters();
+    elements.mobileChapterSelect.value = String(state.chapter);
+    elements.directionSelect.value = state.direction;
+    elements.statusFilters.querySelectorAll("[data-filter]").forEach((button) => {
+      const active = button.dataset.filter === state.statusFilter;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function renderHeader() {
+    const chapter = chapterMap.get(state.chapter);
+    if (chapter) {
+      elements.currentScopeLabel.textContent = `Kapitel ${chapter.number}`;
+      elements.currentScopeTitle.textContent = chapter.title;
+    } else {
+      elements.currentScopeLabel.textContent = "Gesamter Kurs";
+      elements.currentScopeTitle.textContent = "Alle zehn Kapitel";
+    }
+  }
+
+  function renderStats() {
+    const totalMastered = dataset.words.filter((word) => getStatus(word.id) === "mastered").length;
+    const totalLearning = dataset.words.filter((word) => getStatus(word.id) === "learning").length;
+    const scopeWords = getScopeWords();
+    const scopeMastered = scopeWords.filter((word) => getStatus(word.id) === "mastered").length;
+    const scopePercent = scopeWords.length ? Math.round((scopeMastered / scopeWords.length) * 100) : 0;
+    const totalPercent = Math.round((totalMastered / dataset.words.length) * 100);
+    elements.masteredTotal.textContent = String(totalMastered);
+    elements.learningTotal.textContent = String(totalLearning);
+    elements.streakCount.textContent = String(Number(store.activity.streak) || 0);
+    elements.overallProgressBar.style.width = `${totalPercent}%`;
+    elements.scopeCount.textContent = String(scopeWords.length);
+    elements.scopeMastered.textContent = String(scopeMastered);
+    elements.scopePercent.textContent = `${scopePercent}%`;
+  }
+
+  function renderChapters() {
+    elements.chapterNav.innerHTML = dataset.meta.chapters.map((chapter) => {
+      const words = dataset.words.filter((word) => word.chapter === chapter.number);
+      const mastered = words.filter((word) => getStatus(word.id) === "mastered").length;
+      const percent = Math.round((mastered / chapter.count) * 100);
+      return `
+        <button class="chapter-button${state.chapter === chapter.number ? " is-active" : ""}" type="button" data-chapter="${chapter.number}" aria-current="${state.chapter === chapter.number ? "page" : "false"}">
+          <span class="chapter-number">${String(chapter.number).padStart(2, "0")}</span>
+          <span class="chapter-copy"><strong>${escapeHtml(chapter.title)}</strong><span>${chapter.count} Karten · ${mastered} erledigt</span></span>
+          <span class="chapter-percent">${percent}%</span>
+        </button>`;
+    }).join("");
+    elements.allChaptersButton.classList.toggle("is-active", state.chapter === 0);
+  }
+
+  function renderStudy() {
+    const word = currentWord();
+    const hasWord = Boolean(word);
+    elements.flashcardStage.hidden = !hasWord;
+    elements.deckProgressBlock.hidden = !hasWord;
+    elements.ratingPanel.hidden = !hasWord;
+    elements.cardNavigation.hidden = !hasWord;
+    elements.emptyState.hidden = hasWord;
+    if (!word) {
+      renderEmptyState();
+      return;
+    }
+
+    const status = getStatus(word.id);
+    elements.deckPosition.textContent = `Karte ${state.currentIndex + 1} von ${state.deck.length}`;
+    elements.deckStatus.textContent = statusLabel(status);
+    elements.deckProgressBar.style.width = `${((state.currentIndex + 1) / state.deck.length) * 100}%`;
+    elements.frontTags.innerHTML = [
+      `<span class="meta-tag">Kapitel ${word.chapter}</span>`,
+      `<span class="meta-tag meta-tag--level">${escapeHtml(word.cefr || "B2")}</span>`,
+      `<span class="meta-tag">${escapeHtml(word.wordType || "Wortschatz")}</span>`,
+    ].join("");
+
+    if (state.direction === "german") {
+      elements.frontDirection.textContent = "Was bedeutet dieses Wort?";
+      elements.frontPrimary.textContent = word.german;
+      elements.frontSecondary.textContent = "";
+      elements.backPrimary.textContent = word.english;
+    } else {
+      elements.frontDirection.textContent = "Wie heißt das auf Deutsch?";
+      elements.frontPrimary.textContent = word.english;
+      elements.frontSecondary.textContent = word.urdu;
+      elements.backPrimary.textContent = word.german;
+    }
+    elements.backUrdu.textContent = word.urdu;
+    elements.collocationText.textContent = word.collocation || "—";
+    elements.exampleText.textContent = word.example || "—";
+    elements.grammarStrip.innerHTML = grammarChips(word).join("");
+    elements.cardStatusChip.textContent = statusLabel(status);
+    elements.cardStatusChip.dataset.status = status;
+    const isMastered = status === "mastered";
+    elements.ratingPrompt.textContent = isMastered ? "Möchtest du dieses Wort wieder in den Lernstapel aufnehmen?" : "Wie gut kanntest du die Antwort?";
+    elements.learningButtonLabel.textContent = isMastered ? "Wieder lernen" : "Noch üben";
+    elements.masteredButton.hidden = isMastered;
+    elements.favoriteButton.classList.toggle("is-favorite", getRecord(word.id).favorite === true);
+    elements.favoriteButton.setAttribute("aria-label", getRecord(word.id).favorite ? "Favorit entfernen" : "Als Favorit markieren");
+    elements.previousButton.disabled = state.currentIndex <= 0;
+    elements.nextButton.disabled = state.currentIndex >= state.deck.length - 1;
+    setFlipped(state.flipped, false);
+  }
+
+  function renderEmptyState() {
+    if (state.statusFilter === "open") {
+      elements.emptyStateTitle.textContent = "Kapitel geschafft!";
+      elements.emptyStateText.textContent = "Alle Wörter in dieser Auswahl sind als erledigt markiert.";
+      elements.clearFilterButton.textContent = "Erledigte Karten ansehen";
+      elements.clearFilterButton.dataset.targetFilter = "mastered";
+      return;
+    }
+    if (state.statusFilter === "mastered") {
+      elements.emptyStateTitle.textContent = "Noch keine erledigten Karten.";
+      elements.emptyStateText.textContent = "Markiere gelernte Wörter als erledigt. Sie verschwinden dann aus dem offenen Lernstapel.";
+      elements.clearFilterButton.textContent = "Offene Karten lernen";
+      elements.clearFilterButton.dataset.targetFilter = "open";
+      return;
+    }
+    elements.emptyStateTitle.textContent = "Hier ist gerade keine Karte.";
+    elements.emptyStateText.textContent = "Ändere den Filter oder wähle ein anderes Kapitel.";
+    elements.clearFilterButton.textContent = "Offene Karten zeigen";
+    elements.clearFilterButton.dataset.targetFilter = "open";
+  }
+
+  function grammarChips(word) {
+    const items = [
+      ["Typ", word.wordType],
+      ["Niveau", word.cefr],
+      ["Artikel", word.article],
+      ["Plural", word.plural],
+      ["Präp.", word.preposition],
+      ["Kasus / Hilfsverb", word.caseAuxiliary],
+    ].filter(([, value]) => value);
+    return items.map(([label, value]) => `<span class="grammar-chip"><strong>${escapeHtml(label)}:</strong>${escapeHtml(value)}</span>`);
+  }
+
+  function setFlipped(flipped, announce = true) {
+    if (!currentWord()) return;
+    state.flipped = Boolean(flipped);
+    elements.flashcard.classList.toggle("is-flipped", state.flipped);
+    elements.flashcard.setAttribute("aria-pressed", String(state.flipped));
+    elements.flashcard.setAttribute("aria-label", state.flipped ? "Antwort sichtbar; zur Vorderseite umdrehen" : "Lernkarte umdrehen");
+    elements.ratingPanel.classList.toggle("is-ready", state.flipped);
+    elements.flipButton.textContent = state.flipped ? "Vorderseite zeigen" : "Karte umdrehen";
+    if (state.flipped && announce) markSeen(currentWord());
+  }
+
+  function flipCard() {
+    setFlipped(!state.flipped);
+  }
+
+  function markSeen(word) {
+    if (!word) return;
+    const record = { ...getRecord(word.id) };
+    record.seen = (Number(record.seen) || 0) + 1;
+    record.lastSeen = new Date().toISOString();
+    store.cards[word.id] = record;
+    recordActivity();
+    saveStore();
+    renderStats();
+  }
+
+  function recordActivity() {
+    const today = localDateKey(new Date());
+    if (store.activity.lastDate === today) return;
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    store.activity.streak = store.activity.lastDate === localDateKey(yesterday) ? (Number(store.activity.streak) || 0) + 1 : 1;
+    store.activity.lastDate = today;
+  }
+
+  function localDateKey(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  }
+
+  function setCardStatus(status) {
+    const word = currentWord();
+    if (!word || !VALID_STATUSES.has(status)) return;
+    const record = { ...getRecord(word.id), status, lastReviewed: new Date().toISOString() };
+    store.cards[word.id] = record;
+    recordActivity();
+    saveStore();
+    showToast(status === "mastered" ? "Als erledigt markiert und aus dem Lernstapel entfernt." : "Wieder in den Lernstapel aufgenommen.");
+
+    const previousIndex = state.currentIndex;
+    if (!matchesStudyFilter(word, state.statusFilter)) {
+      state.deck.splice(previousIndex, 1);
+      state.currentIndex = Math.min(previousIndex, Math.max(0, state.deck.length - 1));
+    } else if (previousIndex < state.deck.length - 1) {
+      state.currentIndex += 1;
+    }
+    state.flipped = false;
+    renderShell();
+    renderStudy();
+    if (state.view === "list") renderList();
+  }
+
+  function toggleFavorite() {
+    const word = currentWord();
+    if (!word) return;
+    const record = { ...getRecord(word.id), favorite: getRecord(word.id).favorite !== true };
+    if (!record.favorite) delete record.favorite;
+    if (Object.keys(record).length) store.cards[word.id] = record;
+    else delete store.cards[word.id];
+    saveStore();
+    showToast(record.favorite ? "Zu Favoriten hinzugefügt." : "Aus Favoriten entfernt.");
+    if (state.statusFilter === "favorite" && !record.favorite) {
+      rebuildDeck({ preserveIndex: true });
+    } else {
+      renderStudy();
+      renderChapters();
+      if (state.view === "list") renderList();
+    }
+  }
+
+  function moveCard(offset) {
+    const nextIndex = state.currentIndex + offset;
+    if (nextIndex < 0 || nextIndex >= state.deck.length) return;
+    state.currentIndex = nextIndex;
+    state.flipped = false;
+    renderStudy();
+    elements.flashcard.focus({ preventScroll: true });
+  }
+
+  function speakCurrentWord() {
+    const word = currentWord();
+    if (!word || !("speechSynthesis" in window)) {
+      showToast("Vorlesen wird von diesem Browser nicht unterstützt.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(word.german);
+    utterance.lang = "de-DE";
+    utterance.rate = 0.86;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function setChapter(chapter) {
+    const parsed = Number(chapter);
+    if (!Number.isInteger(parsed) || parsed < 0 || parsed > 10) return;
+    state.chapter = parsed;
+    state.shuffled = false;
+    closeSidebar();
+    rebuildDeck();
+  }
+
+  function setStatusFilter(filter) {
+    if (!["open", "new", "learning", "mastered", "favorite"].includes(filter)) return;
+    state.statusFilter = filter;
+    state.shuffled = false;
+    rebuildDeck();
+  }
+
+  function setView(view, persist = true) {
+    state.view = view === "list" ? "list" : "cards";
+    const cardsActive = state.view === "cards";
+    elements.cardsView.hidden = !cardsActive;
+    elements.listView.hidden = cardsActive;
+    elements.cardsTab.classList.toggle("is-active", cardsActive);
+    elements.listTab.classList.toggle("is-active", !cardsActive);
+    elements.cardsTab.setAttribute("aria-selected", String(cardsActive));
+    elements.listTab.setAttribute("aria-selected", String(!cardsActive));
+    if (!cardsActive) renderList();
+    if (persist) saveStore();
+  }
+
+  function renderList() {
+    const query = normalizeSearch(state.search);
+    const words = getScopeWords().filter((word) => {
+      if (!matchesStatus(word, state.listStatus)) return false;
+      if (!query) return true;
+      const haystack = normalizeSearch([word.german, word.english, word.urdu, word.collocation, word.example, word.wordType, word.cefr].join(" "));
+      return haystack.includes(query);
+    });
+    elements.listCount.textContent = `${words.length} ${words.length === 1 ? "Eintrag" : "Einträge"}`;
+    if (!words.length) {
+      elements.wordTableBody.innerHTML = '<tr><td colspan="5" style="padding:38px;text-align:center;color:var(--ink-soft)">Keine passenden Wörter gefunden.</td></tr>';
+      return;
+    }
+    elements.wordTableBody.innerHTML = words.map((word) => {
+      const status = getStatus(word.id);
+      const record = getRecord(word.id);
+      const grammar = [word.cefr, word.wordType, word.article ? `Artikel: ${word.article}` : "", word.plural ? `Plural: ${word.plural}` : ""].filter(Boolean);
+      const statusAction = status === "mastered" ? "Wieder in den Lernstapel aufnehmen" : "Als erledigt markieren";
+      return `
+        <tr data-word-id="${word.id}">
+          <td class="german-cell"><strong>${escapeHtml(word.german)}</strong><span>Kapitel ${word.chapter} · ${escapeHtml(word.collocation || "")}</span></td>
+          <td class="meaning-cell"><strong>${escapeHtml(word.english)}</strong><span class="urdu-inline" dir="rtl">${escapeHtml(word.urdu)}</span></td>
+          <td class="grammar-cell"><strong>${escapeHtml(grammar.slice(0, 2).join(" · "))}</strong><span>${escapeHtml(grammar.slice(2).join(" · "))}</span></td>
+          <td><button class="status-button" type="button" data-action="cycle-status" data-status="${status}" aria-label="${escapeHtml(statusAction)}: ${escapeHtml(word.german)}" title="${escapeHtml(statusAction)}">${statusLabel(status)}</button></td>
+          <td><div class="table-actions"><button class="table-action-button${record.favorite ? " is-favorite" : ""}" type="button" data-action="favorite" aria-label="Favorit umschalten" title="Favorit">★</button><button class="table-action-button" type="button" data-action="study" aria-label="Diese Karte lernen" title="Als Lernkarte öffnen">→</button></div></td>
+        </tr>`;
+    }).join("");
+  }
+
+  function normalizeSearch(value) {
+    return String(value || "").trim().toLocaleLowerCase("de-DE").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function cycleListStatus(wordId) {
+    const current = getStatus(wordId);
+    const record = { ...getRecord(wordId) };
+    record.status = current === "mastered" ? "learning" : "mastered";
+    record.lastReviewed = new Date().toISOString();
+    if (Object.keys(record).length) store.cards[wordId] = record;
+    else delete store.cards[wordId];
+    recordActivity();
+    saveStore();
+    rebuildDeck({ preserveCurrent: true });
+  }
+
+  function toggleListFavorite(wordId) {
+    const record = { ...getRecord(wordId) };
+    record.favorite = record.favorite !== true;
+    if (!record.favorite) delete record.favorite;
+    if (Object.keys(record).length) store.cards[wordId] = record;
+    else delete store.cards[wordId];
+    saveStore();
+    renderList();
+  }
+
+  function openWordFromList(wordId) {
+    const word = dataset.words.find((item) => item.id === wordId);
+    if (!word) return;
+    state.chapter = word.chapter;
+    state.statusFilter = getStatus(word.id) === "mastered" ? "mastered" : "open";
+    state.shuffled = false;
+    state.deck = getScopeWords().filter((item) => matchesStudyFilter(item, state.statusFilter));
+    state.currentIndex = state.deck.findIndex((item) => item.id === wordId);
+    state.flipped = false;
+    renderShell();
+    renderStudy();
+    setView("cards");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function resetProgress() {
+    const scope = getScopeWords();
+    const label = state.chapter === 0 ? "alle Kapitel" : `Kapitel ${state.chapter}`;
+    if (!window.confirm(`Lernstatus für ${label} zurücksetzen? Favoriten bleiben erhalten.`)) return;
+    for (const word of scope) {
+      const favorite = getRecord(word.id).favorite === true;
+      if (favorite) store.cards[word.id] = { favorite: true };
+      else delete store.cards[word.id];
+    }
+    saveStore();
+    rebuildDeck();
+    showToast("Lernstatus wurde zurückgesetzt.");
+  }
+
+  function exportProgress() {
+    const file = {
+      app: "Beruf B2 Lernkarten",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      vocabularyCount: dataset.meta.total,
+      payload: store,
+    };
+    const blob = new Blob([JSON.stringify(file, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `beruf-b2-fortschritt-${localDateKey(new Date())}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showToast("Fortschritt wurde heruntergeladen.");
+  }
+
+  async function importProgress(file) {
+    try {
+      const parsed = JSON.parse(await file.text());
+      store = sanitizeImportedStore(parsed);
+      state.chapter = Number.isInteger(store.prefs.chapter) && store.prefs.chapter >= 0 && store.prefs.chapter <= 10 ? store.prefs.chapter : 1;
+      state.direction = store.prefs.direction === "meaning" ? "meaning" : "german";
+      state.statusFilter = normalizeStudyFilter(store.prefs.statusFilter);
+      state.view = store.prefs.view === "list" ? "list" : "cards";
+      state.shuffled = false;
+      applyTheme();
+      setView(state.view, false);
+      rebuildDeck();
+      showToast("Fortschritt wurde erfolgreich geladen.");
+    } catch (error) {
+      showToast("Diese Datei enthält keinen gültigen Lernfortschritt.");
+    } finally {
+      elements.progressFileInput.value = "";
+    }
+  }
+
+  function applyTheme() {
+    const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+    const theme = store.prefs.theme === "dark" || store.prefs.theme === "light" ? store.prefs.theme : systemDark ? "dark" : "light";
+    elements.root.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#102c38" : "#173c4d");
+  }
+
+  function toggleTheme() {
+    store.prefs.theme = elements.root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    saveStore();
+  }
+
+  function openSidebar() {
+    elements.sidebar.classList.add("is-open");
+    elements.sidebarScrim.hidden = false;
+    elements.menuButton.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeSidebar() {
+    elements.sidebar.classList.remove("is-open");
+    elements.sidebarScrim.hidden = true;
+    elements.menuButton.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+
+  function showToast(message) {
+    clearTimeout(toastTimer);
+    elements.toast.textContent = message;
+    elements.toast.classList.add("is-visible");
+    toastTimer = setTimeout(() => elements.toast.classList.remove("is-visible"), 2600);
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>'"]/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      "'": "&#39;",
+      '"': "&quot;",
+    })[character]);
+  }
+
+  function bindEvents() {
+    elements.menuButton.addEventListener("click", openSidebar);
+    elements.sidebarClose.addEventListener("click", closeSidebar);
+    elements.sidebarScrim.addEventListener("click", closeSidebar);
+    elements.chapterNav.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-chapter]");
+      if (button) setChapter(button.dataset.chapter);
+    });
+    elements.allChaptersButton.addEventListener("click", () => setChapter(0));
+    elements.mobileChapterSelect.addEventListener("change", (event) => setChapter(event.target.value));
+    elements.themeButton.addEventListener("click", toggleTheme);
+    elements.helpButton.addEventListener("click", () => {
+      if (typeof elements.helpDialog.showModal === "function") elements.helpDialog.showModal();
+      else elements.helpDialog.setAttribute("open", "");
+    });
+    elements.cardsTab.addEventListener("click", () => setView("cards"));
+    elements.listTab.addEventListener("click", () => setView("list"));
+    elements.directionSelect.addEventListener("change", (event) => {
+      state.direction = event.target.value === "meaning" ? "meaning" : "german";
+      state.flipped = false;
+      renderStudy();
+      saveStore();
+    });
+    elements.statusFilters.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-filter]");
+      if (button) setStatusFilter(button.dataset.filter);
+    });
+    elements.shuffleButton.addEventListener("click", () => {
+      state.shuffled = true;
+      shuffleArray(state.deck);
+      state.currentIndex = 0;
+      state.flipped = false;
+      renderStudy();
+      showToast("Karten wurden neu gemischt.");
+    });
+    elements.flashcard.addEventListener("click", (event) => {
+      if (!event.target.closest("button")) flipCard();
+    });
+    elements.flashcard.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        flipCard();
+      }
+    });
+    elements.speakButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      speakCurrentWord();
+    });
+    elements.favoriteButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleFavorite();
+    });
+    elements.flipButton.addEventListener("click", flipCard);
+    elements.previousButton.addEventListener("click", () => moveCard(-1));
+    elements.nextButton.addEventListener("click", () => moveCard(1));
+    elements.learningButton.addEventListener("click", () => setCardStatus("learning"));
+    elements.masteredButton.addEventListener("click", () => setCardStatus("mastered"));
+    elements.clearFilterButton.addEventListener("click", () => setStatusFilter(elements.clearFilterButton.dataset.targetFilter || "open"));
+    elements.wordSearch.addEventListener("input", (event) => {
+      state.search = event.target.value;
+      renderList();
+    });
+    elements.listStatusSelect.addEventListener("change", (event) => {
+      state.listStatus = event.target.value;
+      renderList();
+    });
+    elements.wordTableBody.addEventListener("click", (event) => {
+      const action = event.target.closest("[data-action]");
+      const row = event.target.closest("[data-word-id]");
+      if (!action || !row) return;
+      if (action.dataset.action === "cycle-status") cycleListStatus(row.dataset.wordId);
+      if (action.dataset.action === "favorite") toggleListFavorite(row.dataset.wordId);
+      if (action.dataset.action === "study") openWordFromList(row.dataset.wordId);
+    });
+    elements.resetProgressButton.addEventListener("click", resetProgress);
+    elements.exportProgressButton.addEventListener("click", exportProgress);
+    elements.importProgressButton.addEventListener("click", () => elements.progressFileInput.click());
+    elements.progressFileInput.addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (file) importProgress(file);
+    });
+    window.addEventListener("keydown", (event) => {
+      const target = event.target;
+      if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement || elements.helpDialog.open) return;
+      if (state.view !== "cards" || !currentWord()) return;
+      if (event.code === "Space") {
+        event.preventDefault();
+        flipCard();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveCard(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        moveCard(1);
+      } else if (event.key === "1" && state.flipped) {
+        event.preventDefault();
+        setCardStatus("learning");
+      } else if (event.key === "2" && state.flipped) {
+        event.preventDefault();
+        setCardStatus("mastered");
+      } else if (event.key.toLowerCase() === "f") {
+        event.preventDefault();
+        toggleFavorite();
+      } else if (event.key.toLowerCase() === "p") {
+        event.preventDefault();
+        speakCurrentWord();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 820) closeSidebar();
+    });
+  }
+})();
