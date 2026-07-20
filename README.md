@@ -4,7 +4,7 @@ Eine vollständig statische Lernkarten-App für den Wortschatz aus **Aspekte Ber
 
 ## Inhalt
 
-- 774 Lernkarten aus 10 Kapiteln
+- 833 quellengeprüfte Lernkarten aus 10 Kapiteln
 - Deutsch, Englisch und Urdu
 - Wortart, Artikel, Plural, Präposition, Kasus/Hilfsverb und CEFR-Niveau
 - Kollokationen und Beispielsätze
