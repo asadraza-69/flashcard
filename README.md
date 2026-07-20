@@ -13,20 +13,28 @@ Eine vollständig statische Lernkarten-App für den Wortschatz aus **Aspekte Ber
 - Erledigte Wörter verschwinden automatisch aus dem normalen Lernstapel und können über „Erledigt“ wieder aufgenommen werden
 - Suchbare Wortliste
 - Browser-Vorlesen für deutsche Wörter
-- Lokale Fortschrittsspeicherung mit JSON-Sicherung und -Wiederherstellung
-- Responsive Darstellung und Dunkelmodus
+- Automatisch ausgewählte deutsche Systemstimme für die Aussprache
+- Sichtbares Fortschritts-Dashboard sowie lokale Speicherung mit JSON-Sicherung und -Wiederherstellung
+- Responsive Darstellung mit automatischem System-Farbschema (farbig/hell oder dunkel)
+- Installierbare Progressive Web App (PWA) mit App-Logo und Offline-Nutzung
 
 Die App benötigt keinen Server und keine Datenbank. Der Lernfortschritt bleibt im `localStorage` des jeweiligen Browsers.
 
 ## Lokal öffnen
 
-Du kannst `index.html` direkt doppelklicken. Für einen lokalen Webserver kannst du alternativ im App-Ordner ausführen:
+Du kannst `index.html` direkt doppelklicken. Für Installation und Offline-Nutzung muss die App jedoch über HTTPS oder `localhost` geladen werden. Starte dafür im App-Ordner einen lokalen Webserver:
 
 ```bash
 python3 -m http.server 8000
 ```
 
 Danach öffnest du `http://localhost:8000`.
+
+## Als App installieren
+
+Auf unterstützten Browsern erscheint oben die Schaltfläche **Installieren**. Alternativ findest du im Browsermenü **App installieren** oder **Zum Home-Bildschirm**. Auf iPhone und iPad verwendest du in Safari **Teilen → Zum Home-Bildschirm**.
+
+Nach dem ersten vollständigen Online-Aufruf stehen die Lernkarten auch offline zur Verfügung. GitHub Pages liefert die App automatisch über HTTPS aus und unterstützt diese Funktionen ohne zusätzlichen Server.
 
 ## Kostenlos auf GitHub Pages veröffentlichen
 

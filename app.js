@@ -8,9 +8,11 @@
   }
 
   const STORAGE_KEY = "beruf-b2-flashcards-v1";
+  const THEME_MODE_VERSION = 2;
   const VALID_STATUSES = new Set(["learning", "mastered"]);
   const wordIds = new Set(dataset.words.map((word) => word.id));
   const chapterMap = new Map(dataset.meta.chapters.map((chapter) => [chapter.number, chapter]));
+  const systemThemeMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
 
   const elements = {
     root: document.documentElement,
@@ -30,6 +32,15 @@
     learningTotal: document.getElementById("learningTotal"),
     streakCount: document.getElementById("streakCount"),
     overallProgressBar: document.getElementById("overallProgressBar"),
+    courseMastered: document.getElementById("courseMastered"),
+    coursePercent: document.getElementById("coursePercent"),
+    courseProgressBar: document.getElementById("courseProgressBar"),
+    courseNew: document.getElementById("courseNew"),
+    courseLearning: document.getElementById("courseLearning"),
+    courseCompleted: document.getElementById("courseCompleted"),
+    courseStreak: document.getElementById("courseStreak"),
+    courseStreakUnit: document.getElementById("courseStreakUnit"),
+    installButton: document.getElementById("installButton"),
     themeButton: document.getElementById("themeButton"),
     helpButton: document.getElementById("helpButton"),
     helpDialog: document.getElementById("helpDialog"),
@@ -90,6 +101,7 @@
       statusFilter: "open",
       view: "cards",
       theme: "system",
+      themeModeVersion: THEME_MODE_VERSION,
     },
     activity: { lastDate: "", streak: 0 },
   };
@@ -109,6 +121,8 @@
   };
 
   let toastTimer;
+  let germanVoice = null;
+  let deferredInstallPrompt = null;
 
   initialize();
 
@@ -120,6 +134,19 @@
     setView(state.view, false);
     rebuildDeck();
     bindEvents();
+    initializeThemeSync();
+    initializePwa();
+    initializeGermanSpeech();
+  }
+
+  function normalizePrefs(candidate) {
+    const prefs = { ...defaultStore.prefs, ...(candidate || {}) };
+    if (prefs.themeModeVersion !== THEME_MODE_VERSION) {
+      prefs.theme = "system";
+      prefs.themeModeVersion = THEME_MODE_VERSION;
+    }
+    if (!["system", "light", "dark"].includes(prefs.theme)) prefs.theme = "system";
+    return prefs;
   }
 
   function loadStore() {
@@ -128,7 +155,7 @@
       if (!parsed || typeof parsed !== "object") return structuredClone(defaultStore);
       return {
         cards: parsed.cards && typeof parsed.cards === "object" ? parsed.cards : {},
-        prefs: { ...defaultStore.prefs, ...(parsed.prefs || {}) },
+        prefs: normalizePrefs(parsed.prefs),
         activity: { ...defaultStore.activity, ...(parsed.activity || {}) },
       };
     } catch (error) {
@@ -165,7 +192,7 @@
     const source = candidate?.payload || candidate;
     return {
       cards,
-      prefs: { ...defaultStore.prefs, ...(source.prefs || {}) },
+      prefs: normalizePrefs(source.prefs),
       activity: { ...defaultStore.activity, ...(source.activity || {}) },
     };
   }
@@ -271,14 +298,25 @@
   function renderStats() {
     const totalMastered = dataset.words.filter((word) => getStatus(word.id) === "mastered").length;
     const totalLearning = dataset.words.filter((word) => getStatus(word.id) === "learning").length;
+    const totalNew = dataset.words.length - totalMastered - totalLearning;
     const scopeWords = getScopeWords();
     const scopeMastered = scopeWords.filter((word) => getStatus(word.id) === "mastered").length;
     const scopePercent = scopeWords.length ? Math.round((scopeMastered / scopeWords.length) * 100) : 0;
-    const totalPercent = Math.round((totalMastered / dataset.words.length) * 100);
+    const totalPercentExact = (totalMastered / dataset.words.length) * 100;
+    const totalPercent = totalMastered > 0 && totalPercentExact < 1 ? Number(totalPercentExact.toFixed(1)) : Math.round(totalPercentExact);
     elements.masteredTotal.textContent = String(totalMastered);
     elements.learningTotal.textContent = String(totalLearning);
     elements.streakCount.textContent = String(Number(store.activity.streak) || 0);
     elements.overallProgressBar.style.width = `${totalPercent}%`;
+    elements.courseMastered.textContent = String(totalMastered);
+    elements.coursePercent.textContent = `${totalPercent}%`;
+    elements.courseProgressBar.style.width = `${totalPercent}%`;
+    elements.courseNew.textContent = String(totalNew);
+    elements.courseLearning.textContent = String(totalLearning);
+    elements.courseCompleted.textContent = String(totalMastered);
+    const streak = Number(store.activity.streak) || 0;
+    elements.courseStreak.textContent = String(streak);
+    elements.courseStreakUnit.textContent = streak === 1 ? "Tag" : "Tage";
     elements.scopeCount.textContent = String(scopeWords.length);
     elements.scopeMastered.textContent = String(scopeMastered);
     elements.scopePercent.textContent = `${scopePercent}%`;
@@ -477,11 +515,51 @@
       showToast("Vorlesen wird von diesem Browser nicht unterstützt.");
       return;
     }
+    selectGermanVoice();
+    const availableVoices = window.speechSynthesis.getVoices();
+    if (!germanVoice && availableVoices.length) {
+      showToast("Keine deutsche Stimme gefunden. Bitte installiere eine deutsche Systemstimme.");
+      return;
+    }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(word.german);
-    utterance.lang = "de-DE";
-    utterance.rate = 0.86;
+    utterance.lang = germanVoice?.lang || "de-DE";
+    if (germanVoice) utterance.voice = germanVoice;
+    utterance.rate = 0.78;
+    utterance.pitch = 1;
+    utterance.onstart = () => showToast(germanVoice ? `Deutsche Stimme: ${germanVoice.name}` : "Deutsche Aussprache wird abgespielt.");
+    utterance.onerror = () => showToast("Die deutsche Aussprache konnte nicht abgespielt werden.");
     window.speechSynthesis.speak(utterance);
+  }
+
+  function initializeGermanSpeech() {
+    if (!("speechSynthesis" in window)) {
+      elements.speakButton.disabled = true;
+      elements.speakButton.title = "Vorlesen wird von diesem Browser nicht unterstützt";
+      return;
+    }
+    selectGermanVoice();
+    window.speechSynthesis.addEventListener?.("voiceschanged", selectGermanVoice);
+    window.setTimeout(selectGermanVoice, 350);
+  }
+
+  function selectGermanVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    const germanVoices = voices.filter((voice) => /^de(?:-|_|$)/i.test(voice.lang || ""));
+    germanVoices.sort((left, right) => germanVoiceScore(right) - germanVoiceScore(left));
+    germanVoice = germanVoices[0] || null;
+    const voiceDescription = germanVoice ? `${germanVoice.name} (${germanVoice.lang})` : "Deutsch (de-DE)";
+    elements.speakButton.dataset.voiceLanguage = germanVoice?.lang || "de-DE";
+    elements.speakButton.title = `Deutsche Aussprache – ${voiceDescription}`;
+    elements.speakButton.setAttribute("aria-label", `Deutsches Wort vorlesen – ${voiceDescription}`);
+    return germanVoice;
+  }
+
+  function germanVoiceScore(voice) {
+    const language = String(voice.lang || "").replace("_", "-").toLowerCase();
+    const qualityName = /premium|enhanced|natural|neural|google|microsoft/i.test(voice.name || "");
+    return (language === "de-de" ? 100 : 50) + (qualityName ? 20 : 0) + (voice.default ? 10 : 0) + (voice.localService ? 5 : 0);
   }
 
   function setChapter(chapter) {
@@ -638,16 +716,79 @@
   }
 
   function applyTheme() {
-    const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
-    const theme = store.prefs.theme === "dark" || store.prefs.theme === "light" ? store.prefs.theme : systemDark ? "dark" : "light";
+    const mode = ["dark", "light"].includes(store.prefs.theme) ? store.prefs.theme : "system";
+    const theme = mode === "system" ? systemThemeMedia?.matches ? "dark" : "light" : mode;
     elements.root.dataset.theme = theme;
+    elements.root.dataset.themeMode = mode;
+    const displayName = mode === "system" ? `System (${theme === "dark" ? "dunkel" : "farbig"})` : theme === "dark" ? "Dunkel" : "Farbig";
+    elements.themeButton.setAttribute("aria-label", `Farbschema: ${displayName}`);
+    elements.themeButton.title = `Farbschema: ${displayName}`;
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#102c38" : "#173c4d");
   }
 
   function toggleTheme() {
-    store.prefs.theme = elements.root.dataset.theme === "dark" ? "light" : "dark";
+    store.prefs.theme = store.prefs.theme === "system" ? elements.root.dataset.theme === "dark" ? "light" : "dark" : "system";
     applyTheme();
     saveStore();
+  }
+
+  function initializeThemeSync() {
+    const handleSystemThemeChange = () => {
+      if (store.prefs.theme === "system") applyTheme();
+    };
+    if (typeof systemThemeMedia?.addEventListener === "function") systemThemeMedia.addEventListener("change", handleSystemThemeChange);
+    else if (typeof systemThemeMedia?.addListener === "function") systemThemeMedia.addListener(handleSystemThemeChange);
+  }
+
+  function isStandaloneApp() {
+    return window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+
+  function isIosDevice() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  }
+
+  function initializePwa() {
+    const canOfferInstallation = window.isSecureContext || isIosDevice();
+    elements.installButton.hidden = isStandaloneApp() || !canOfferInstallation;
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (!isStandaloneApp()) elements.installButton.hidden = false;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      elements.installButton.hidden = true;
+      showToast("Die App wurde erfolgreich installiert.");
+    });
+
+    if ("serviceWorker" in navigator && window.isSecureContext) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {
+          showToast("Offline-Nutzung konnte nicht aktiviert werden.");
+        });
+      });
+    }
+  }
+
+  async function installApp() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      elements.installButton.hidden = true;
+      if (choice.outcome === "accepted") showToast("Installation wird vorbereitet …");
+      return;
+    }
+
+    if (isIosDevice()) {
+      showToast("In Safari: Teilen → Zum Home-Bildschirm.");
+      return;
+    }
+
+    showToast("Nutze im Browsermenü „App installieren“ oder „Zum Home-Bildschirm“.");
   }
 
   function openSidebar() {
@@ -691,6 +832,7 @@
     });
     elements.allChaptersButton.addEventListener("click", () => setChapter(0));
     elements.mobileChapterSelect.addEventListener("change", (event) => setChapter(event.target.value));
+    elements.installButton.addEventListener("click", installApp);
     elements.themeButton.addEventListener("click", toggleTheme);
     elements.helpButton.addEventListener("click", () => {
       if (typeof elements.helpDialog.showModal === "function") elements.helpDialog.showModal();
