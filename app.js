@@ -136,6 +136,8 @@
   let deferredInstallPrompt = null;
   let swipeStart = null;
   let suppressCardClickUntil = 0;
+  let swipeAnimating = false;
+  let flipAnimationTimer;
 
   initialize();
 
@@ -441,6 +443,11 @@
 
   function flipCard() {
     setFlipped(!state.flipped);
+    clearTimeout(flipAnimationTimer);
+    elements.flashcard.classList.remove("is-flip-animating");
+    void elements.flashcard.offsetWidth;
+    elements.flashcard.classList.add("is-flip-animating");
+    flipAnimationTimer = setTimeout(() => elements.flashcard.classList.remove("is-flip-animating"), 560);
   }
 
   function markSeen(word) {
@@ -860,11 +867,39 @@
     const horizontalSwipe = Math.abs(deltaX) >= 52 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25 && duration < 1000;
     if (!horizontalSwipe) return;
     suppressCardClickUntil = Date.now() + 700;
-    moveCard(deltaX < 0 ? 1 : -1);
+    animateSwipeToCard(deltaX < 0 ? 1 : -1);
   }
 
   function handleCardTouchCancel() {
     swipeStart = null;
+  }
+
+  function animateSwipeToCard(offset) {
+    if (swipeAnimating) return;
+    const nextIndex = state.currentIndex + offset;
+    const direction = offset > 0 ? "left" : "right";
+    if (nextIndex < 0 || nextIndex >= state.deck.length) {
+      const limitClass = `is-swipe-limit-${direction}`;
+      elements.flashcard.classList.add(limitClass);
+      setTimeout(() => elements.flashcard.classList.remove(limitClass), 240);
+      return;
+    }
+
+    swipeAnimating = true;
+    const exitClass = `is-swipe-exit-${direction}`;
+    const enterClass = offset > 0 ? "is-swipe-enter-right" : "is-swipe-enter-left";
+    elements.flashcard.classList.add(exitClass);
+    setTimeout(() => {
+      moveCard(offset);
+      elements.flashcard.classList.remove(exitClass);
+      elements.flashcard.classList.add(enterClass);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        elements.flashcard.classList.remove(enterClass);
+        setTimeout(() => {
+          swipeAnimating = false;
+        }, 220);
+      }));
+    }, 170);
   }
 
   function escapeHtml(value) {
