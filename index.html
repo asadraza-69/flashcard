@@ -13,9 +13,9 @@
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=9">
+    <link rel="stylesheet" href="styles.css?v=10">
     <script defer src="data/vocabulary.js"></script>
-    <script defer src="app.js?v=9"></script>
+    <script defer src="app.js?v=10"></script>
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Zum Lernbereich springen</a>
@@ -51,6 +51,16 @@
             <div><span>Lernserie</span><strong><span id="courseStreak">0</span> <span id="courseStreakUnit">Tage</span></strong></div>
           </div>
           <p class="sidebar-progress-saved"><span aria-hidden="true">●</span> Automatisch gespeichert</p>
+        </section>
+
+        <section class="sidebar-scope-card" aria-labelledby="sidebarScopeHeading">
+          <p class="eyebrow" id="sidebarScopeHeading">Aktuelle Auswahl</p>
+          <p class="sidebar-scope-name" id="sidebarScopeName">Mein Beruf</p>
+          <div class="sidebar-scope-metrics">
+            <div><strong id="scopeCount">116</strong><span>Karten</span></div>
+            <div><strong id="scopeMastered">0</strong><span>erledigt</span></div>
+            <div><strong id="scopePercent">0%</strong><span>Fortschritt</span></div>
+          </div>
         </section>
 
         <nav class="chapter-nav" aria-labelledby="chapterHeading">
@@ -103,19 +113,6 @@
         </header>
 
         <main id="mainContent" class="main-content">
-          <section class="study-heading" aria-labelledby="studyTitle">
-            <div>
-              <p class="kicker">Dein persönlicher Lernraum</p>
-              <h2 id="studyTitle">Wortschatz Schritt für Schritt festigen.</h2>
-              <p id="studySubtitle">Deutsch, Englisch und Urdu – mit Grammatik und Beispielen aus dem Berufsalltag.</p>
-            </div>
-            <div class="mini-stats" aria-label="Aktueller Kapitelstand">
-              <div><strong id="scopeCount">116</strong><span>Karten</span></div>
-              <div><strong id="scopeMastered">0</strong><span>erledigt</span></div>
-              <div><strong id="scopePercent">0%</strong><span>Fortschritt</span></div>
-            </div>
-          </section>
-
           <div class="view-tabs" role="tablist" aria-label="Ansicht wählen">
             <button class="view-tab is-active" id="cardsTab" type="button" role="tab" aria-selected="true" aria-controls="cardsView" data-view="cards">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1"/><path d="M9 8h6M9 12h6"/></svg>
@@ -191,9 +188,10 @@
                       <p class="front-secondary" id="frontSecondary" dir="auto"></p>
                     </div>
                     <div class="flip-hint">
-                      <span class="keycap">Leertaste</span>
-                      <span>oder Karte anklicken</span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M17 7L7 17"/></svg>
+                      <span class="keycap flip-hint__desktop">Leertaste</span>
+                      <span class="flip-hint__desktop">oder Karte anklicken</span>
+                      <svg class="flip-hint__desktop" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M17 7L7 17"/></svg>
+                      <span class="flip-hint__mobile">Tippen zum Umdrehen · Wischen für nächste Karte</span>
                     </div>
                   </section>
 

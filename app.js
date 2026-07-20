@@ -38,6 +38,7 @@
     allChaptersButton: document.getElementById("allChaptersButton"),
     currentScopeLabel: document.getElementById("currentScopeLabel"),
     currentScopeTitle: document.getElementById("currentScopeTitle"),
+    sidebarScopeName: document.getElementById("sidebarScopeName"),
     scopeCount: document.getElementById("scopeCount"),
     scopeMastered: document.getElementById("scopeMastered"),
     scopePercent: document.getElementById("scopePercent"),
@@ -133,6 +134,8 @@
   let toastTimer;
   let germanVoice = null;
   let deferredInstallPrompt = null;
+  let swipeStart = null;
+  let suppressCardClickUntil = 0;
 
   initialize();
 
@@ -295,9 +298,11 @@
     if (chapter) {
       elements.currentScopeLabel.textContent = `Kapitel ${chapter.number}`;
       elements.currentScopeTitle.textContent = chapter.title;
+      elements.sidebarScopeName.textContent = `Kapitel ${chapter.number} · ${chapter.title}`;
     } else {
       elements.currentScopeLabel.textContent = "Gesamter Kurs";
       elements.currentScopeTitle.textContent = "Alle zehn Kapitel";
+      elements.sidebarScopeName.textContent = "Alle zehn Kapitel";
     }
   }
 
@@ -832,6 +837,36 @@
     toastTimer = setTimeout(() => elements.toast.classList.remove("is-visible"), 2600);
   }
 
+  function handleCardTouchStart(event) {
+    const target = event.target;
+    if (!window.matchMedia("(max-width: 620px)").matches || event.touches.length !== 1 || (target instanceof Element && target.closest("button"))) {
+      swipeStart = null;
+      return;
+    }
+    const touch = event.touches[0];
+    swipeStart = { x: touch.clientX, y: touch.clientY, time: Date.now() };
+  }
+
+  function handleCardTouchEnd(event) {
+    if (!swipeStart || event.changedTouches.length !== 1) {
+      swipeStart = null;
+      return;
+    }
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - swipeStart.x;
+    const deltaY = touch.clientY - swipeStart.y;
+    const duration = Date.now() - swipeStart.time;
+    swipeStart = null;
+    const horizontalSwipe = Math.abs(deltaX) >= 52 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25 && duration < 1000;
+    if (!horizontalSwipe) return;
+    suppressCardClickUntil = Date.now() + 700;
+    moveCard(deltaX < 0 ? 1 : -1);
+  }
+
+  function handleCardTouchCancel() {
+    swipeStart = null;
+  }
+
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>'"]/g, (character) => ({
       "&": "&amp;",
@@ -879,8 +914,12 @@
       showToast("Karten wurden neu gemischt.");
     });
     elements.flashcard.addEventListener("click", (event) => {
+      if (Date.now() < suppressCardClickUntil) return;
       if (!event.target.closest("button")) flipCard();
     });
+    elements.flashcard.addEventListener("touchstart", handleCardTouchStart, { passive: true });
+    elements.flashcard.addEventListener("touchend", handleCardTouchEnd, { passive: true });
+    elements.flashcard.addEventListener("touchcancel", handleCardTouchCancel, { passive: true });
     elements.flashcard.addEventListener("keydown", (event) => {
       if (event.key === "Enter") {
         event.preventDefault();
