@@ -14,8 +14,9 @@
     "markus", "martin", "yannick", "viktor", "christoph", "conrad", "killian",
     "klaus", "hans", "stefan", "ralf", "werner", "bernd", "dieter", "karl",
   ];
+  const IOS_MALE_GERMAN_FALLBACK_VOICES = ["reed", "eddy", "rocko", "grandpa"];
   const BLOCKED_SPEECH_VOICES = [
-    "sandy", "shelley", "eddy", "flo", "grandma", "grandpa", "reed", "rocko",
+    "sandy", "shelley", "flo", "grandma",
     "albert", "bad news", "bahh", "bells", "boing", "bubbles", "cellos",
     "good news", "jester", "organ", "superstar", "trinoids", "whisper", "wobble", "zarvox",
   ];
@@ -530,7 +531,7 @@
     }
     selectGermanVoice();
     if (!germanVoice) {
-      showToast("Keine klare deutsche Männerstimme gefunden. Installiere auf dem iPhone die deutsche Stimme „Markus“.");
+      showToast(isIosDevice() ? "Keine iPhone-kompatible deutsche Männerstimme verfügbar." : "Keine klare deutsche Männerstimme gefunden.");
       return;
     }
     window.speechSynthesis.cancel();
@@ -575,12 +576,17 @@
     if (BLOCKED_SPEECH_VOICES.some((name) => identity.includes(name))) return -10000;
 
     const malePreference = PREFERRED_MALE_GERMAN_VOICES.findIndex((name) => identity.includes(name));
+    const iosFallbackPreference = IOS_MALE_GERMAN_FALLBACK_VOICES.findIndex((name) => identity.includes(name));
     const hasMaleLabel = /(^|[^a-z])(male|mannlich|mann|masculin)([^a-z]|$)/.test(identity);
     const isKnownFemale = KNOWN_FEMALE_GERMAN_VOICES.some((name) => identity.includes(name));
-    if (isKnownFemale && malePreference < 0 && !hasMaleLabel) return -5000;
+    if (isKnownFemale && malePreference < 0 && iosFallbackPreference < 0 && !hasMaleLabel) return -5000;
 
     const qualityName = /premium|enhanced|natural|neural|siri|google|microsoft/.test(identity);
-    const maleScore = malePreference >= 0 ? 1000 - malePreference * 20 : hasMaleLabel ? 650 : 0;
+    const maleScore = malePreference >= 0
+      ? 1000 - malePreference * 20
+      : iosFallbackPreference >= 0
+        ? 600 - iosFallbackPreference * 20
+        : hasMaleLabel ? 500 : 0;
     return maleScore + (language === "de-de" ? 200 : 100) + (qualityName ? 80 : 0) + (voice.localService ? 20 : 0) + (voice.default ? 5 : 0);
   }
 
