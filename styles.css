@@ -213,7 +213,7 @@ svg {
   line-height: 1.1;
 }
 
-.overall-number span:last-child {
+.overall-number > span:last-child {
   margin-left: 4px;
   color: rgba(238, 246, 244, 0.52);
   font-size: 14px;
@@ -398,6 +398,111 @@ svg {
   color: #fff;
 }
 
+.text-button.is-active {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.book-group {
+  margin: 0 0 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.book-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 10px 10px 10px 12px;
+  color: #eef6f4;
+  cursor: pointer;
+  list-style: none;
+}
+
+.book-summary::-webkit-details-marker {
+  display: none;
+}
+
+.book-summary:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.book-summary__copy {
+  min-width: 0;
+}
+
+.book-summary__copy strong,
+.book-summary__copy span {
+  display: block;
+}
+
+.book-summary__copy strong {
+  font-size: 12px;
+  font-weight: 760;
+  line-height: 1.25;
+}
+
+.book-summary__copy span {
+  margin-top: 3px;
+  color: rgba(238, 246, 244, 0.5);
+  font-size: 10px;
+}
+
+.book-summary__percent {
+  color: #8cd4c9;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-summary svg {
+  width: 17px;
+  height: 17px;
+  transition: transform 170ms ease;
+}
+
+.book-group[open] .book-summary svg {
+  transform: rotate(180deg);
+}
+
+.book-chapters {
+  padding: 3px 5px 6px 9px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.book-all-button {
+  display: flex;
+  width: calc(100% - 4px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 2px;
+  padding: 8px 9px;
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: rgba(238, 246, 244, 0.68);
+  cursor: pointer;
+  font-size: 11px;
+  text-align: left;
+}
+
+.book-all-button:hover,
+.book-all-button.is-active {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.book-all-button strong {
+  color: #8cd4c9;
+  font-size: 10px;
+}
+
 .chapter-button {
   display: grid;
   width: 100%;
@@ -405,7 +510,7 @@ svg {
   align-items: center;
   gap: 10px;
   margin: 2px 0;
-  padding: 10px 10px;
+  padding: 9px 7px;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;

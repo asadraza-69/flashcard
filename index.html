@@ -4,18 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#173c4d">
-    <meta name="description" content="833 interaktive Beruf-B2-Lernkarten mit Englisch, Urdu, Grammatik, Kollokationen und Beispielsätzen.">
+    <meta name="description" content="1.126 interaktive Lernkarten aus Aspekte Beruf B2 und dem B1/B2-Brückenelement – mit Englisch, Urdu, Grammatik, Kollokationen und Beispielsätzen.">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="B2 Lernkarten">
-    <title>Beruf B2 · Lernkarten</title>
+    <meta name="apple-mobile-web-app-title" content="Beruf Lernkarten">
+    <title>Aspekte Beruf · Lernkarten</title>
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=12">
     <script defer src="data/vocabulary.js"></script>
-    <script defer src="app.js?v=11"></script>
+    <script defer src="app.js?v=12"></script>
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Zum Lernbereich springen</a>
@@ -39,13 +39,13 @@
           <div class="overall-card__top">
             <div>
               <p class="eyebrow" id="overallHeading">Dein Gesamtfortschritt</p>
-              <p class="overall-number"><span id="masteredTotal">0</span><span>/833</span></p>
+              <p class="overall-number"><span id="masteredTotal">0</span><span>/<span id="overallTotal">1126</span></span></p>
             </div>
             <strong class="overall-percent" id="coursePercent">0%</strong>
           </div>
           <div class="progress-track progress-track--dark" aria-hidden="true"><span id="overallProgressBar"></span></div>
           <div class="sidebar-progress-metrics">
-            <div><span>Neu</span><strong id="courseNew">833</strong></div>
+            <div><span>Neu</span><strong id="courseNew">1126</strong></div>
             <div><span>In Übung</span><strong id="courseLearning">0</strong></div>
             <div><span>Erledigt</span><strong id="courseCompleted">0</strong></div>
             <div><span>Lernserie</span><strong><span id="courseStreak">0</span> <span id="courseStreakUnit">Tage</span></strong></div>
@@ -65,8 +65,8 @@
 
         <nav class="chapter-nav" aria-labelledby="chapterHeading">
           <div class="sidebar-section-heading">
-            <p class="eyebrow" id="chapterHeading">Kapitel</p>
-            <button class="text-button" id="allChaptersButton" type="button">Alle lernen</button>
+            <p class="eyebrow" id="chapterHeading">Bücher &amp; Kapitel</p>
+            <button class="text-button" id="allChaptersButton" type="button">Alle Bücher</button>
           </div>
           <div id="chapterNav"></div>
         </nav>
@@ -82,7 +82,11 @@
           </button>
           <a class="sidebar-action" href="assets/Aspekte_Beruf_B2_Complete_Vocabulary.xlsx" download>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h5M9 13h6M9 17h6"/></svg>
-            Excel-Wortschatz
+            Excel · Beruf B2
+          </a>
+          <a class="sidebar-action" href="assets/Aspekte_Beruf_B1_B2_Brueckenelement_Complete_Vocabulary.xlsx" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h5M9 13h6M9 17h6"/></svg>
+            Excel · B1/B2 Brücke
           </a>
         </div>
       </aside>
@@ -315,6 +319,6 @@
 
     <input id="progressFileInput" type="file" accept="application/json,.json" hidden>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <noscript>Bitte aktiviere JavaScript, um die Beruf-B2-Lernkarten zu verwenden.</noscript>
+    <noscript>Bitte aktiviere JavaScript, um die Aspekte-Beruf-Lernkarten zu verwenden.</noscript>
   </body>
 </html>

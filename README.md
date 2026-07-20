@@ -1,14 +1,14 @@
-# Beruf B2 Lernkarten
+# Aspekte Beruf Lernkarten
 
-Eine vollständig statische Lernkarten-App für den Wortschatz aus **Aspekte Beruf B2**.
+Eine vollständig statische Lernkarten-App für den Wortschatz aus **Aspekte Beruf B2** und **Aspekte Beruf B1/B2 – Brückenelement**.
 
 ## Inhalt
 
-- 833 quellengeprüfte Lernkarten aus 10 Kapiteln
+- 1.126 quellengeprüfte Lernkarten aus 2 Büchern und 14 Kapiteln
 - Deutsch, Englisch und Urdu
 - Wortart, Artikel, Plural, Präposition, Kasus/Hilfsverb und CEFR-Niveau
 - Kollokationen und Beispielsätze
-- Kapitelweises Lernen sowie Gesamtstapel
+- Buch- und kapitelweises Lernen mit einklappbarer Navigation sowie Gesamtstapel
 - Filter für offene, neue, zu übende, erledigte und favorisierte Karten
 - Erledigte Wörter verschwinden automatisch aus dem normalen Lernstapel und können über „Erledigt“ wieder aufgenommen werden
 - Suchbare Wortliste
@@ -64,10 +64,10 @@ Aktiviere anschließend GitHub Pages wie oben beschrieben.
 
 ## Wortschatz aktualisieren
 
-Die App-Daten wurden aus `Aspekte_Beruf_B2_Complete_Vocabulary.xlsx` erzeugt. Nach Änderungen an der Arbeitsmappe kann im übergeordneten Projektordner das Extraktionsskript erneut ausgeführt werden:
+Die App-Daten wurden aus `Aspekte_Beruf_B2_Complete_Vocabulary.xlsx` und `Aspekte_Beruf_B1_B2_Brueckenelement_Complete_Vocabulary.xlsx` erzeugt. Nach Änderungen an den Arbeitsmappen kann im übergeordneten Projektordner das kombinierte Exportscript erneut ausgeführt werden:
 
 ```bash
-/Users/lisafetzer/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node work_vocab/export_flashcard_data.mjs
+/Users/lisafetzer/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node work_vocab_b1b2/export_combined_flashcard_data.mjs
 ```
 
 Danach `data/vocabulary.js` und die Excel-Datei unter `assets/` erneut zu GitHub hochladen.

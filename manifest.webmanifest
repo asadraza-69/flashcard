@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Beruf B2 Lernkarten",
-  "short_name": "B2 Lernkarten",
-  "description": "833 quellengeprüfte Beruf-B2-Lernkarten mit Englisch, Urdu, Grammatik und Beispielsätzen.",
+  "name": "Aspekte Beruf Lernkarten",
+  "short_name": "Beruf Karten",
+  "description": "1.126 quellengeprüfte Lernkarten aus Aspekte Beruf B2 und dem B1/B2-Brückenelement.",
   "lang": "de",
   "dir": "ltr",
   "start_url": "./",

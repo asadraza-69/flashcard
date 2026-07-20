@@ -25,7 +25,9 @@
     "elke", "leni", "lea", "ingrid", "heda", "hedwig", "female", "frau", "weiblich",
   ];
   const wordIds = new Set(dataset.words.map((word) => word.id));
-  const chapterMap = new Map(dataset.meta.chapters.map((chapter) => [chapter.number, chapter]));
+  const books = Array.isArray(dataset.meta.books) ? dataset.meta.books : [];
+  const bookMap = new Map(books.map((book) => [book.id, book]));
+  const defaultBookId = bookMap.has("beruf-b2") ? "beruf-b2" : books[0]?.id;
   const systemThemeMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
 
   const elements = {
@@ -50,6 +52,7 @@
     courseCompleted: document.getElementById("courseCompleted"),
     courseStreak: document.getElementById("courseStreak"),
     courseStreakUnit: document.getElementById("courseStreakUnit"),
+    overallTotal: document.getElementById("overallTotal"),
     installButton: document.getElementById("installButton"),
     themeButton: document.getElementById("themeButton"),
     helpButton: document.getElementById("helpButton"),
@@ -107,6 +110,7 @@
   const defaultStore = {
     cards: {},
     prefs: {
+      bookId: defaultBookId,
       chapter: 1,
       direction: "german",
       statusFilter: "open",
@@ -119,7 +123,8 @@
 
   let store = loadStore();
   const state = {
-    chapter: Number.isInteger(store.prefs.chapter) && store.prefs.chapter >= 0 && store.prefs.chapter <= 10 ? store.prefs.chapter : 1,
+    bookId: store.prefs.bookId,
+    chapter: store.prefs.chapter,
     direction: store.prefs.direction === "meaning" ? "meaning" : "german",
     statusFilter: normalizeStudyFilter(store.prefs.statusFilter),
     listStatus: "all",
@@ -160,6 +165,13 @@
       prefs.themeModeVersion = THEME_MODE_VERSION;
     }
     if (!["system", "light", "dark"].includes(prefs.theme)) prefs.theme = "system";
+    if (prefs.bookId !== "all" && !bookMap.has(prefs.bookId)) prefs.bookId = defaultBookId;
+    if (prefs.bookId === "all") {
+      prefs.chapter = 0;
+      return prefs;
+    }
+    const book = bookMap.get(prefs.bookId);
+    if (!Number.isInteger(prefs.chapter) || prefs.chapter < 0 || prefs.chapter > book.chapters.length) prefs.chapter = 1;
     return prefs;
   }
 
@@ -178,6 +190,7 @@
   }
 
   function saveStore() {
+    store.prefs.bookId = state.bookId;
     store.prefs.chapter = state.chapter;
     store.prefs.direction = state.direction;
     store.prefs.statusFilter = state.statusFilter;
@@ -231,7 +244,8 @@
   }
 
   function getScopeWords() {
-    return state.chapter === 0 ? dataset.words : dataset.words.filter((word) => word.chapter === state.chapter);
+    if (state.bookId === "all") return dataset.words;
+    return dataset.words.filter((word) => word.bookId === state.bookId && (state.chapter === 0 || word.chapter === state.chapter));
   }
 
   function matchesStatus(word, filter) {
@@ -296,16 +310,23 @@
   }
 
   function renderHeader() {
-    const chapter = chapterMap.get(state.chapter);
-    if (chapter) {
-      elements.currentScopeLabel.textContent = `Kapitel ${chapter.number}`;
-      elements.currentScopeTitle.textContent = chapter.title;
-      elements.sidebarScopeName.textContent = `Kapitel ${chapter.number} · ${chapter.title}`;
-    } else {
-      elements.currentScopeLabel.textContent = "Gesamter Kurs";
-      elements.currentScopeTitle.textContent = "Alle zehn Kapitel";
-      elements.sidebarScopeName.textContent = "Alle zehn Kapitel";
+    if (state.bookId === "all") {
+      elements.currentScopeLabel.textContent = "Gesamte Bibliothek";
+      elements.currentScopeTitle.textContent = "Beide Aspekte-Beruf-Bücher";
+      elements.sidebarScopeName.textContent = "Alle Bücher und Kapitel";
+      return;
     }
+    const book = bookMap.get(state.bookId);
+    const chapter = book?.chapters.find((item) => item.number === state.chapter);
+    if (chapter) {
+      elements.currentScopeLabel.textContent = `${book.shortTitle} · Kapitel ${chapter.number}`;
+      elements.currentScopeTitle.textContent = chapter.title;
+      elements.sidebarScopeName.textContent = `${book.shortTitle} · Kapitel ${chapter.number}`;
+      return;
+    }
+    elements.currentScopeLabel.textContent = book?.shortTitle || "Aspekte Beruf";
+    elements.currentScopeTitle.textContent = `Alle ${book?.chapters.length || 0} Kapitel`;
+    elements.sidebarScopeName.textContent = `${book?.shortTitle || "Buch"} · Alle Kapitel`;
   }
 
   function renderStats() {
@@ -323,6 +344,7 @@
     elements.courseNew.textContent = String(totalNew);
     elements.courseLearning.textContent = String(totalLearning);
     elements.courseCompleted.textContent = String(totalMastered);
+    elements.overallTotal.textContent = String(dataset.words.length);
     const streak = Number(store.activity.streak) || 0;
     elements.courseStreak.textContent = String(streak);
     elements.courseStreakUnit.textContent = streak === 1 ? "Tag" : "Tage";
@@ -332,18 +354,40 @@
   }
 
   function renderChapters() {
-    elements.chapterNav.innerHTML = dataset.meta.chapters.map((chapter) => {
-      const words = dataset.words.filter((word) => word.chapter === chapter.number);
-      const mastered = words.filter((word) => getStatus(word.id) === "mastered").length;
-      const percent = Math.round((mastered / chapter.count) * 100);
+    elements.chapterNav.innerHTML = books.map((book) => {
+      const bookWords = dataset.words.filter((word) => word.bookId === book.id);
+      const bookMastered = bookWords.filter((word) => getStatus(word.id) === "mastered").length;
+      const bookPercent = book.count ? Math.round((bookMastered / book.count) * 100) : 0;
+      const activeBook = state.bookId === book.id;
+      const chapters = book.chapters.map((chapter) => {
+        const words = bookWords.filter((word) => word.chapter === chapter.number);
+        const mastered = words.filter((word) => getStatus(word.id) === "mastered").length;
+        const percent = chapter.count ? Math.round((mastered / chapter.count) * 100) : 0;
+        const active = activeBook && state.chapter === chapter.number;
+        return `
+          <button class="chapter-button${active ? " is-active" : ""}" type="button" data-book="${escapeHtml(book.id)}" data-chapter="${chapter.number}" aria-current="${active ? "page" : "false"}">
+            <span class="chapter-number">${String(chapter.number).padStart(2, "0")}</span>
+            <span class="chapter-copy"><strong>${escapeHtml(chapter.title)}</strong><span>${chapter.count} Karten · ${mastered} erledigt</span></span>
+            <span class="chapter-percent">${percent}%</span>
+          </button>`;
+      }).join("");
+      const allActive = activeBook && state.chapter === 0;
       return `
-        <button class="chapter-button${state.chapter === chapter.number ? " is-active" : ""}" type="button" data-chapter="${chapter.number}" aria-current="${state.chapter === chapter.number ? "page" : "false"}">
-          <span class="chapter-number">${String(chapter.number).padStart(2, "0")}</span>
-          <span class="chapter-copy"><strong>${escapeHtml(chapter.title)}</strong><span>${chapter.count} Karten · ${mastered} erledigt</span></span>
-          <span class="chapter-percent">${percent}%</span>
-        </button>`;
+        <details class="book-group"${activeBook ? " open" : ""}>
+          <summary class="book-summary">
+            <span class="book-summary__copy"><strong>${escapeHtml(book.title)}</strong><span>${book.count} Karten · ${bookMastered} erledigt</span></span>
+            <span class="book-summary__percent">${bookPercent}%</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+          </summary>
+          <div class="book-chapters">
+            <button class="book-all-button${allActive ? " is-active" : ""}" type="button" data-book="${escapeHtml(book.id)}" data-chapter="0">
+              <span>Alle Kapitel dieses Buchs</span><strong>${book.count}</strong>
+            </button>
+            ${chapters}
+          </div>
+        </details>`;
     }).join("");
-    elements.allChaptersButton.classList.toggle("is-active", state.chapter === 0);
+    elements.allChaptersButton.classList.toggle("is-active", state.bookId === "all");
   }
 
   function renderStudy() {
@@ -363,7 +407,9 @@
     elements.deckPosition.textContent = `Karte ${state.currentIndex + 1} von ${state.deck.length}`;
     elements.deckStatus.textContent = statusLabel(status);
     elements.deckProgressBar.style.width = `${((state.currentIndex + 1) / state.deck.length) * 100}%`;
+    const book = bookMap.get(word.bookId);
     elements.frontTags.innerHTML = [
+      `<span class="meta-tag">${escapeHtml(book?.shortTitle || "Aspekte Beruf")}</span>`,
       `<span class="meta-tag">Kapitel ${word.chapter}</span>`,
       `<span class="meta-tag meta-tag--level">${escapeHtml(word.cefr || "B2")}</span>`,
       `<span class="meta-tag">${escapeHtml(word.wordType || "Wortschatz")}</span>`,
@@ -594,9 +640,19 @@
     return String(value || "").toLocaleLowerCase("de-DE").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
-  function setChapter(chapter) {
+  function setScope(bookId, chapter) {
     const parsed = Number(chapter);
-    if (!Number.isInteger(parsed) || parsed < 0 || parsed > 10) return;
+    if (bookId === "all") {
+      state.bookId = "all";
+      state.chapter = 0;
+      state.shuffled = false;
+      closeSidebar();
+      rebuildDeck();
+      return;
+    }
+    const book = bookMap.get(bookId);
+    if (!book || !Number.isInteger(parsed) || parsed < 0 || parsed > book.chapters.length) return;
+    state.bookId = bookId;
     state.chapter = parsed;
     state.shuffled = false;
     closeSidebar();
@@ -643,7 +699,7 @@
       const statusAction = status === "mastered" ? "Wieder in den Lernstapel aufnehmen" : "Als erledigt markieren";
       return `
         <tr data-word-id="${word.id}">
-          <td class="german-cell"><strong>${escapeHtml(word.german)}</strong><span>Kapitel ${word.chapter} · ${escapeHtml(word.collocation || "")}</span></td>
+          <td class="german-cell"><strong>${escapeHtml(word.german)}</strong><span>${escapeHtml(bookMap.get(word.bookId)?.shortTitle || "Aspekte Beruf")} · Kapitel ${word.chapter} · ${escapeHtml(word.collocation || "")}</span></td>
           <td class="meaning-cell"><strong>${escapeHtml(word.english)}</strong><span class="urdu-inline" dir="rtl">${escapeHtml(word.urdu)}</span></td>
           <td class="grammar-cell"><strong>${escapeHtml(grammar.slice(0, 2).join(" · "))}</strong><span>${escapeHtml(grammar.slice(2).join(" · "))}</span></td>
           <td><button class="status-button" type="button" data-action="cycle-status" data-status="${status}" aria-label="${escapeHtml(statusAction)}: ${escapeHtml(word.german)}" title="${escapeHtml(statusAction)}">${statusLabel(status)}</button></td>
@@ -681,6 +737,7 @@
   function openWordFromList(wordId) {
     const word = dataset.words.find((item) => item.id === wordId);
     if (!word) return;
+    state.bookId = word.bookId;
     state.chapter = word.chapter;
     state.statusFilter = getStatus(word.id) === "mastered" ? "mastered" : "open";
     state.shuffled = false;
@@ -695,7 +752,8 @@
 
   function resetProgress() {
     const scope = getScopeWords();
-    const label = state.chapter === 0 ? "alle Kapitel" : `Kapitel ${state.chapter}`;
+    const book = bookMap.get(state.bookId);
+    const label = state.bookId === "all" ? "alle Bücher" : state.chapter === 0 ? `alle Kapitel in ${book.shortTitle}` : `${book.shortTitle}, Kapitel ${state.chapter}`;
     if (!window.confirm(`Lernstatus für ${label} zurücksetzen? Favoriten bleiben erhalten.`)) return;
     for (const word of scope) {
       const favorite = getRecord(word.id).favorite === true;
@@ -709,8 +767,8 @@
 
   function exportProgress() {
     const file = {
-      app: "Beruf B2 Lernkarten",
-      version: 1,
+      app: "Aspekte Beruf Lernkarten",
+      version: 2,
       exportedAt: new Date().toISOString(),
       vocabularyCount: dataset.meta.total,
       payload: store,
@@ -719,7 +777,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `beruf-b2-fortschritt-${localDateKey(new Date())}.json`;
+    link.download = `aspekte-beruf-fortschritt-${localDateKey(new Date())}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -731,7 +789,8 @@
     try {
       const parsed = JSON.parse(await file.text());
       store = sanitizeImportedStore(parsed);
-      state.chapter = Number.isInteger(store.prefs.chapter) && store.prefs.chapter >= 0 && store.prefs.chapter <= 10 ? store.prefs.chapter : 1;
+      state.bookId = store.prefs.bookId;
+      state.chapter = store.prefs.chapter;
       state.direction = store.prefs.direction === "meaning" ? "meaning" : "german";
       state.statusFilter = normalizeStudyFilter(store.prefs.statusFilter);
       state.view = store.prefs.view === "list" ? "list" : "cards";
@@ -917,10 +976,10 @@
     elements.sidebarClose.addEventListener("click", closeSidebar);
     elements.sidebarScrim.addEventListener("click", closeSidebar);
     elements.chapterNav.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-chapter]");
-      if (button) setChapter(button.dataset.chapter);
+      const button = event.target.closest("[data-book][data-chapter]");
+      if (button) setScope(button.dataset.book, button.dataset.chapter);
     });
-    elements.allChaptersButton.addEventListener("click", () => setChapter(0));
+    elements.allChaptersButton.addEventListener("click", () => setScope("all", 0));
     elements.installButton.addEventListener("click", installApp);
     elements.themeButton.addEventListener("click", toggleTheme);
     elements.helpButton.addEventListener("click", () => {
