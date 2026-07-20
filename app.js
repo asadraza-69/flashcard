@@ -10,6 +10,19 @@
   const STORAGE_KEY = "beruf-b2-flashcards-v1";
   const THEME_MODE_VERSION = 2;
   const VALID_STATUSES = new Set(["learning", "mastered"]);
+  const PREFERRED_MALE_GERMAN_VOICES = [
+    "markus", "martin", "yannick", "viktor", "christoph", "conrad", "killian",
+    "klaus", "hans", "stefan", "ralf", "werner", "bernd", "dieter", "karl",
+  ];
+  const BLOCKED_SPEECH_VOICES = [
+    "sandy", "shelley", "eddy", "flo", "grandma", "grandpa", "reed", "rocko",
+    "albert", "bad news", "bahh", "bells", "boing", "bubbles", "cellos",
+    "good news", "jester", "organ", "superstar", "trinoids", "whisper", "wobble", "zarvox",
+  ];
+  const KNOWN_FEMALE_GERMAN_VOICES = [
+    "anna", "petra", "helena", "marlene", "katja", "vicki", "amala", "seraphina",
+    "elke", "leni", "lea", "ingrid", "heda", "hedwig", "female", "frau", "weiblich",
+  ];
   const wordIds = new Set(dataset.words.map((word) => word.id));
   const chapterMap = new Map(dataset.meta.chapters.map((chapter) => [chapter.number, chapter]));
   const systemThemeMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
@@ -516,17 +529,16 @@
       return;
     }
     selectGermanVoice();
-    const availableVoices = window.speechSynthesis.getVoices();
-    if (!germanVoice && availableVoices.length) {
-      showToast("Keine deutsche Stimme gefunden. Bitte installiere eine deutsche Systemstimme.");
+    if (!germanVoice) {
+      showToast("Keine klare deutsche Männerstimme gefunden. Installiere auf dem iPhone die deutsche Stimme „Markus“.");
       return;
     }
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(word.german);
     utterance.lang = germanVoice?.lang || "de-DE";
     if (germanVoice) utterance.voice = germanVoice;
-    utterance.rate = 0.78;
-    utterance.pitch = 1;
+    utterance.rate = 0.9;
+    utterance.pitch = 0.96;
     utterance.onstart = () => showToast(germanVoice ? `Deutsche Stimme: ${germanVoice.name}` : "Deutsche Aussprache wird abgespielt.");
     utterance.onerror = () => showToast("Die deutsche Aussprache konnte nicht abgespielt werden.");
     window.speechSynthesis.speak(utterance);
@@ -548,9 +560,10 @@
     const voices = window.speechSynthesis.getVoices();
     const germanVoices = voices.filter((voice) => /^de(?:-|_|$)/i.test(voice.lang || ""));
     germanVoices.sort((left, right) => germanVoiceScore(right) - germanVoiceScore(left));
-    germanVoice = germanVoices[0] || null;
-    const voiceDescription = germanVoice ? `${germanVoice.name} (${germanVoice.lang})` : "Deutsch (de-DE)";
+    germanVoice = germanVoices.find((voice) => germanVoiceScore(voice) >= 0) || null;
+    const voiceDescription = germanVoice ? `${germanVoice.name} (${germanVoice.lang})` : "klare deutsche Männerstimme erforderlich";
     elements.speakButton.dataset.voiceLanguage = germanVoice?.lang || "de-DE";
+    elements.speakButton.dataset.voiceName = germanVoice?.name || "";
     elements.speakButton.title = `Deutsche Aussprache – ${voiceDescription}`;
     elements.speakButton.setAttribute("aria-label", `Deutsches Wort vorlesen – ${voiceDescription}`);
     return germanVoice;
@@ -558,8 +571,21 @@
 
   function germanVoiceScore(voice) {
     const language = String(voice.lang || "").replace("_", "-").toLowerCase();
-    const qualityName = /premium|enhanced|natural|neural|google|microsoft/i.test(voice.name || "");
-    return (language === "de-de" ? 100 : 50) + (qualityName ? 20 : 0) + (voice.default ? 10 : 0) + (voice.localService ? 5 : 0);
+    const identity = normalizeVoiceIdentity(`${voice.name || ""} ${voice.voiceURI || ""}`);
+    if (BLOCKED_SPEECH_VOICES.some((name) => identity.includes(name))) return -10000;
+
+    const malePreference = PREFERRED_MALE_GERMAN_VOICES.findIndex((name) => identity.includes(name));
+    const hasMaleLabel = /(^|[^a-z])(male|mannlich|mann|masculin)([^a-z]|$)/.test(identity);
+    const isKnownFemale = KNOWN_FEMALE_GERMAN_VOICES.some((name) => identity.includes(name));
+    if (isKnownFemale && malePreference < 0 && !hasMaleLabel) return -5000;
+
+    const qualityName = /premium|enhanced|natural|neural|siri|google|microsoft/.test(identity);
+    const maleScore = malePreference >= 0 ? 1000 - malePreference * 20 : hasMaleLabel ? 650 : 0;
+    return maleScore + (language === "de-de" ? 200 : 100) + (qualityName ? 80 : 0) + (voice.localService ? 20 : 0) + (voice.default ? 5 : 0);
+  }
+
+  function normalizeVoiceIdentity(value) {
+    return String(value || "").toLocaleLowerCase("de-DE").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
   function setChapter(chapter) {

@@ -13,7 +13,7 @@ Eine vollständig statische Lernkarten-App für den Wortschatz aus **Aspekte Ber
 - Erledigte Wörter verschwinden automatisch aus dem normalen Lernstapel und können über „Erledigt“ wieder aufgenommen werden
 - Suchbare Wortliste
 - Browser-Vorlesen für deutsche Wörter
-- Automatisch ausgewählte deutsche Systemstimme für die Aussprache
+- Automatisch ausgewählte klare deutsche Männerstimme; ungeeignete iPhone-Stimmen wie Sandy werden ausgeschlossen
 - Sichtbares Fortschritts-Dashboard sowie lokale Speicherung mit JSON-Sicherung und -Wiederherstellung
 - Responsive Darstellung mit automatischem System-Farbschema (farbig/hell oder dunkel)
 - Installierbare Progressive Web App (PWA) mit App-Logo und Offline-Nutzung
