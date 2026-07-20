@@ -36,19 +36,14 @@
     menuButton: document.getElementById("menuButton"),
     chapterNav: document.getElementById("chapterNav"),
     allChaptersButton: document.getElementById("allChaptersButton"),
-    mobileChapterSelect: document.getElementById("mobileChapterSelect"),
     currentScopeLabel: document.getElementById("currentScopeLabel"),
     currentScopeTitle: document.getElementById("currentScopeTitle"),
     scopeCount: document.getElementById("scopeCount"),
     scopeMastered: document.getElementById("scopeMastered"),
     scopePercent: document.getElementById("scopePercent"),
     masteredTotal: document.getElementById("masteredTotal"),
-    learningTotal: document.getElementById("learningTotal"),
-    streakCount: document.getElementById("streakCount"),
     overallProgressBar: document.getElementById("overallProgressBar"),
-    courseMastered: document.getElementById("courseMastered"),
     coursePercent: document.getElementById("coursePercent"),
-    courseProgressBar: document.getElementById("courseProgressBar"),
     courseNew: document.getElementById("courseNew"),
     courseLearning: document.getElementById("courseLearning"),
     courseCompleted: document.getElementById("courseCompleted"),
@@ -62,6 +57,7 @@
     listTab: document.getElementById("listTab"),
     cardsView: document.getElementById("cardsView"),
     listView: document.getElementById("listView"),
+    studyControlsSummary: document.getElementById("studyControlsSummary"),
     directionSelect: document.getElementById("directionSelect"),
     statusFilters: document.getElementById("statusFilters"),
     shuffleButton: document.getElementById("shuffleButton"),
@@ -141,7 +137,6 @@
   initialize();
 
   function initialize() {
-    renderChapterSelect();
     applyTheme();
     elements.directionSelect.value = state.direction;
     elements.listStatusSelect.value = state.listStatus;
@@ -276,26 +271,23 @@
     return state.deck[state.currentIndex] || null;
   }
 
-  function renderChapterSelect() {
-    const options = [
-      `<option value="0">Alle Kapitel · ${dataset.meta.total} Karten</option>`,
-      ...dataset.meta.chapters.map((chapter) => `<option value="${chapter.number}">Kapitel ${chapter.number} · ${escapeHtml(chapter.title)} · ${chapter.count} Karten</option>`),
-    ];
-    elements.mobileChapterSelect.innerHTML = options.join("");
-    elements.mobileChapterSelect.value = String(state.chapter);
-  }
-
   function renderShell() {
     renderHeader();
     renderStats();
     renderChapters();
-    elements.mobileChapterSelect.value = String(state.chapter);
     elements.directionSelect.value = state.direction;
     elements.statusFilters.querySelectorAll("[data-filter]").forEach((button) => {
       const active = button.dataset.filter === state.statusFilter;
       button.classList.toggle("is-active", active);
       button.setAttribute("aria-pressed", String(active));
     });
+    renderStudyControlsSummary();
+  }
+
+  function renderStudyControlsSummary() {
+    const directionLabel = state.direction === "meaning" ? "Bedeutung → Deutsch" : "Deutsch → Bedeutung";
+    const filterLabels = { open: "Offen", new: "Neu", learning: "Üben", mastered: "Erledigt", favorite: "★ Favoriten" };
+    elements.studyControlsSummary.textContent = `${directionLabel} · ${filterLabels[state.statusFilter] || "Offen"}`;
   }
 
   function renderHeader() {
@@ -319,12 +311,8 @@
     const totalPercentExact = (totalMastered / dataset.words.length) * 100;
     const totalPercent = totalMastered > 0 && totalPercentExact < 1 ? Number(totalPercentExact.toFixed(1)) : Math.round(totalPercentExact);
     elements.masteredTotal.textContent = String(totalMastered);
-    elements.learningTotal.textContent = String(totalLearning);
-    elements.streakCount.textContent = String(Number(store.activity.streak) || 0);
     elements.overallProgressBar.style.width = `${totalPercent}%`;
-    elements.courseMastered.textContent = String(totalMastered);
     elements.coursePercent.textContent = `${totalPercent}%`;
-    elements.courseProgressBar.style.width = `${totalPercent}%`;
     elements.courseNew.textContent = String(totalNew);
     elements.courseLearning.textContent = String(totalLearning);
     elements.courseCompleted.textContent = String(totalMastered);
@@ -863,7 +851,6 @@
       if (button) setChapter(button.dataset.chapter);
     });
     elements.allChaptersButton.addEventListener("click", () => setChapter(0));
-    elements.mobileChapterSelect.addEventListener("change", (event) => setChapter(event.target.value));
     elements.installButton.addEventListener("click", installApp);
     elements.themeButton.addEventListener("click", toggleTheme);
     elements.helpButton.addEventListener("click", () => {
@@ -875,6 +862,7 @@
     elements.directionSelect.addEventListener("change", (event) => {
       state.direction = event.target.value === "meaning" ? "meaning" : "german";
       state.flipped = false;
+      renderStudyControlsSummary();
       renderStudy();
       saveStore();
     });

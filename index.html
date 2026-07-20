@@ -13,9 +13,9 @@
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=8">
+    <link rel="stylesheet" href="styles.css?v=9">
     <script defer src="data/vocabulary.js"></script>
-    <script defer src="app.js?v=8"></script>
+    <script defer src="app.js?v=9"></script>
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Zum Lernbereich springen</a>
@@ -38,17 +38,19 @@
         <section class="overall-card" aria-labelledby="overallHeading">
           <div class="overall-card__top">
             <div>
-              <p class="eyebrow" id="overallHeading">Gesamtfortschritt</p>
+              <p class="eyebrow" id="overallHeading">Dein Gesamtfortschritt</p>
               <p class="overall-number"><span id="masteredTotal">0</span><span>/774</span></p>
             </div>
-            <div class="streak-badge" title="Aktuelle Lernserie">
-              <span aria-hidden="true">✦</span>
-              <strong id="streakCount">0</strong>
-              <span>Tage</span>
-            </div>
+            <strong class="overall-percent" id="coursePercent">0%</strong>
           </div>
           <div class="progress-track progress-track--dark" aria-hidden="true"><span id="overallProgressBar"></span></div>
-          <p class="overall-note"><span id="learningTotal">0</span> Karten werden noch geübt</p>
+          <div class="sidebar-progress-metrics">
+            <div><span>Neu</span><strong id="courseNew">774</strong></div>
+            <div><span>In Übung</span><strong id="courseLearning">0</strong></div>
+            <div><span>Erledigt</span><strong id="courseCompleted">0</strong></div>
+            <div><span>Lernserie</span><strong><span id="courseStreak">0</span> <span id="courseStreakUnit">Tage</span></strong></div>
+          </div>
+          <p class="sidebar-progress-saved"><span aria-hidden="true">●</span> Automatisch gespeichert</p>
         </section>
 
         <nav class="chapter-nav" aria-labelledby="chapterHeading">
@@ -114,29 +116,6 @@
             </div>
           </section>
 
-          <div class="mobile-chapter-control">
-            <label for="mobileChapterSelect">Kapitel auswählen</label>
-            <select id="mobileChapterSelect"></select>
-          </div>
-
-          <section class="progress-dashboard" aria-label="Gesamter Lernfortschritt">
-            <div class="progress-dashboard__header">
-              <div>
-                <p class="eyebrow">Dein Gesamtfortschritt</p>
-                <p class="progress-dashboard__title"><strong id="courseMastered">0</strong> von 774 Wörtern erledigt</p>
-              </div>
-              <div class="progress-dashboard__percent" id="coursePercent">0%</div>
-            </div>
-            <div class="progress-track progress-dashboard__track" aria-hidden="true"><span id="courseProgressBar"></span></div>
-            <div class="progress-dashboard__metrics">
-              <div><span>Neu</span><strong id="courseNew">774</strong></div>
-              <div><span>In Übung</span><strong id="courseLearning">0</strong></div>
-              <div><span>Erledigt</span><strong id="courseCompleted">0</strong></div>
-              <div><span>Lernserie</span><strong><span id="courseStreak">0</span> <span id="courseStreakUnit">Tage</span></strong></div>
-            </div>
-            <p class="progress-dashboard__saved"><span aria-hidden="true">●</span> Fortschritt wird automatisch in diesem Browser gespeichert</p>
-          </section>
-
           <div class="view-tabs" role="tablist" aria-label="Ansicht wählen">
             <button class="view-tab is-active" id="cardsTab" type="button" role="tab" aria-selected="true" aria-controls="cardsView" data-view="cards">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="1"/><path d="M9 8h6M9 12h6"/></svg>
@@ -149,29 +128,39 @@
           </div>
 
           <section class="view-panel" id="cardsView" role="tabpanel" aria-labelledby="cardsTab">
-            <div class="study-toolbar">
-              <div class="toolbar-group">
-                <label for="directionSelect">Lernrichtung</label>
-                <select id="directionSelect">
-                  <option value="german">Deutsch → Bedeutung</option>
-                  <option value="meaning">Bedeutung → Deutsch</option>
-                </select>
-              </div>
-              <div class="toolbar-group toolbar-group--grow">
-                <span class="toolbar-label">Kartenauswahl</span>
-                <div class="filter-buttons" id="statusFilters" aria-label="Karten nach Lernstatus filtern">
-                  <button type="button" class="filter-button is-active" data-filter="open">Offen</button>
-                  <button type="button" class="filter-button" data-filter="new">Neu</button>
-                  <button type="button" class="filter-button" data-filter="learning">Üben</button>
-                  <button type="button" class="filter-button" data-filter="mastered">Erledigt</button>
-                  <button type="button" class="filter-button" data-filter="favorite">★ Favoriten</button>
+            <details class="study-controls" id="studyControls">
+              <summary>
+                <span class="study-controls__title">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg>
+                  Lernoptionen
+                </span>
+                <span class="study-controls__selection" id="studyControlsSummary">Deutsch → Bedeutung · Offen</span>
+                <svg class="study-controls__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+              </summary>
+              <div class="study-toolbar">
+                <div class="toolbar-group">
+                  <label for="directionSelect">Lernrichtung</label>
+                  <select id="directionSelect">
+                    <option value="german">Deutsch → Bedeutung</option>
+                    <option value="meaning">Bedeutung → Deutsch</option>
+                  </select>
                 </div>
+                <div class="toolbar-group toolbar-group--grow">
+                  <span class="toolbar-label">Kartenauswahl</span>
+                  <div class="filter-buttons" id="statusFilters" aria-label="Karten nach Lernstatus filtern">
+                    <button type="button" class="filter-button is-active" data-filter="open">Offen</button>
+                    <button type="button" class="filter-button" data-filter="new">Neu</button>
+                    <button type="button" class="filter-button" data-filter="learning">Üben</button>
+                    <button type="button" class="filter-button" data-filter="mastered">Erledigt</button>
+                    <button type="button" class="filter-button" data-filter="favorite">★ Favoriten</button>
+                  </div>
+                </div>
+                <button class="secondary-button" id="shuffleButton" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M17 4l3 3-3 3M4 17h3c1.5 0 2.8-1.3 4-3M16 7h4M17 14l3 3-3 3"/></svg>
+                  Mischen
+                </button>
               </div>
-              <button class="secondary-button" id="shuffleButton" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M17 4l3 3-3 3M4 17h3c1.5 0 2.8-1.3 4-3M16 7h4M17 14l3 3-3 3"/></svg>
-                Mischen
-              </button>
-            </div>
+            </details>
 
             <div class="deck-progress" id="deckProgressBlock">
               <div class="deck-progress__labels">
