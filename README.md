@@ -8,17 +8,21 @@ Eine vollständig statische Lernkarten-App für den Wortschatz aus **Aspekte Ber
 - Deutsch, Englisch und Urdu
 - Wortart, Artikel, Plural, Präposition, Kasus/Hilfsverb und CEFR-Niveau
 - Kollokationen und Beispielsätze
+- Eigene Übersetzungsschaltflächen für Kollokationen und Beispielsätze (Deutsch → Englisch über Google Translate)
 - Buch- und kapitelweises Lernen mit einklappbarer Navigation sowie Gesamtstapel
 - Filter für offene, neue, zu übende, erledigte und favorisierte Karten
 - Erledigte Wörter verschwinden automatisch aus dem normalen Lernstapel und können über „Erledigt“ wieder aufgenommen werden
+- Vollständiger Testbereich mit gemischten Tests, Schreiben, Multiple Choice, Hörtest, Grammatik und Bedeutungsabfrage
+- Flexible Bewertung mit „Richtig“, „Fast richtig“ und „Falsch“, Testverlauf, Bestwert, Fehlerwiederholung und optionaler Rückgabe falscher Karten an „Noch üben“
 - Suchbare Wortliste
-- Browser-Vorlesen für deutsche Wörter
-- Automatisch ausgewählte deutsche Männerstimme; Enhanced-Varianten werden bevorzugt, Sandy wird ausgeschlossen und Reed dient auf dem iPhone als kompatible Ersatzstimme
-- Sichtbares Fortschritts-Dashboard sowie lokale Speicherung mit JSON-Sicherung und -Wiederherstellung
+- Einheitliche, vorab erzeugte deutsche Aussprache mit der klaren männlichen Neuralstimme `de-DE-ConradNeural`
+- Dieselbe Aussprache auf iPhone, Android und Desktop, unabhängig von installierten Systemstimmen; bereits abgespielte Dateien werden offline zwischengespeichert
+- Sichtbares Fortschritts-Dashboard sowie lokale Speicherung von Lern- und Testergebnissen mit JSON-Sicherung und -Wiederherstellung
 - Responsive Darstellung mit automatischem System-Farbschema (farbig/hell oder dunkel)
 - Installierbare Progressive Web App (PWA) mit App-Logo und Offline-Nutzung
 
 Die App benötigt keinen Server und keine Datenbank. Der Lernfortschritt bleibt im `localStorage` des jeweiligen Browsers.
+Die Übersetzungsschaltflächen öffnen Google Translate und benötigen deshalb eine Internetverbindung.
 
 ## Lokal öffnen
 
@@ -71,3 +75,14 @@ Die App-Daten wurden aus `Aspekte_Beruf_B2_Complete_Vocabulary.xlsx` und `Aspekt
 ```
 
 Danach `data/vocabulary.js` und die Excel-Datei unter `assets/` erneut zu GitHub hochladen.
+
+## Aussprache-Dateien aktualisieren
+
+Die App verwendet feste MP3-Dateien unter `assets/audio/de-DE-ConradNeural/` und nicht mehr die wechselnden Stimmen des Betriebssystems. Nach neuen oder geänderten Lernkarten erzeugst du fehlende Dateien mit:
+
+```bash
+python3 -m pip install edge-tts
+python3 scripts/generate_pronunciations.py
+```
+
+Das Script ist fortsetzbar: Bereits vollständig erzeugte Dateien werden übersprungen. Mit `--force` lassen sich alle Dateien bewusst neu erzeugen.

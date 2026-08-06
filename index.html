@@ -13,9 +13,9 @@
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=12">
+    <link rel="stylesheet" href="styles.css?v=17">
     <script defer src="data/vocabulary.js"></script>
-    <script defer src="app.js?v=12"></script>
+    <script defer src="app.js?v=18"></script>
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Zum Lernbereich springen</a>
@@ -126,6 +126,10 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
               Wortliste
             </button>
+            <button class="view-tab" id="testTab" type="button" role="tab" aria-selected="false" aria-controls="testView" data-view="test">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4H7zM6 5H4v16h16V5h-2M8 12l2 2 5-5M8 18h8"/></svg>
+              Test
+            </button>
           </div>
 
           <section class="view-panel" id="cardsView" role="tabpanel" aria-labelledby="cardsTab">
@@ -212,11 +216,23 @@
                       <div class="grammar-strip" id="grammarStrip"></div>
                       <div class="detail-grid">
                         <div class="detail-block">
-                          <span>Kollokation</span>
+                          <div class="detail-block__heading">
+                            <span>Kollokation</span>
+                            <a class="translate-button" id="translateCollocationButton" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Kollokation auf Englisch übersetzen" title="Auf Englisch übersetzen">
+                              <span aria-hidden="true">EN</span>
+                              <span>Übersetzen</span>
+                            </a>
+                          </div>
                           <p id="collocationText">einen Beruf ausüben</p>
                         </div>
                         <div class="detail-block detail-block--example">
-                          <span>Beispielsatz</span>
+                          <div class="detail-block__heading">
+                            <span>Beispielsatz</span>
+                            <a class="translate-button" id="translateExampleButton" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" aria-label="Beispielsatz auf Englisch übersetzen" title="Auf Englisch übersetzen">
+                              <span aria-hidden="true">EN</span>
+                              <span>Übersetzen</span>
+                            </a>
+                          </div>
                           <p id="exampleText">Ich möchte meinen Beruf in Deutschland ausüben.</p>
                         </div>
                       </div>
@@ -294,6 +310,157 @@
               </table>
             </div>
           </section>
+
+          <section class="view-panel" id="testView" role="tabpanel" aria-labelledby="testTab" hidden>
+            <div class="test-setup" id="testSetup">
+              <div class="test-intro">
+                <div>
+                  <p class="kicker">Aktiv erinnern</p>
+                  <h2>Wissen testen</h2>
+                  <p>Prüfe erledigte oder noch zu übende Wörter mit Schreiben, Auswahlfragen, Audio und Grammatik.</p>
+                </div>
+                <div class="test-intro__mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M7 3h10v4H7zM6 5H4v16h16V5h-2M8 13l2 2 6-6"/></svg>
+                </div>
+              </div>
+
+              <form class="test-config" id="testSetupForm">
+                <div class="test-config-grid">
+                  <label class="test-field" for="testStatusSelect">
+                    <span>Karten</span>
+                    <select id="testStatusSelect">
+                      <option value="mastered">Nur erledigt</option>
+                      <option value="learning">Nur noch üben</option>
+                      <option value="both">Erledigt + noch üben</option>
+                      <option value="all">Alle Karten</option>
+                    </select>
+                  </label>
+                  <label class="test-field" for="testScopeSelect">
+                    <span>Umfang</span>
+                    <select id="testScopeSelect">
+                      <option value="chapter">Aktuelles Kapitel</option>
+                      <option value="book">Aktuelles Buch</option>
+                      <option value="all">Alle Bücher</option>
+                    </select>
+                  </label>
+                  <label class="test-field" for="testLengthSelect">
+                    <span>Fragen</span>
+                    <select id="testLengthSelect">
+                      <option value="10">10 Fragen</option>
+                      <option value="20" selected>20 Fragen</option>
+                      <option value="50">50 Fragen</option>
+                      <option value="all">Alle verfügbaren</option>
+                    </select>
+                  </label>
+                  <label class="test-field" for="testModeSelect">
+                    <span>Testmodus</span>
+                    <select id="testModeSelect">
+                      <option value="mixed">Gemischter Test</option>
+                      <option value="write">Deutsch schreiben</option>
+                      <option value="choice">Multiple Choice</option>
+                      <option value="listening">Hörtest</option>
+                      <option value="grammar">Grammatik</option>
+                      <option value="reverse">Bedeutung schreiben</option>
+                    </select>
+                  </label>
+                  <label class="test-field" for="testFeedbackSelect">
+                    <span>Feedback</span>
+                    <select id="testFeedbackSelect">
+                      <option value="immediate">Nach jeder Antwort</option>
+                      <option value="end">Erst am Ende</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="test-availability" id="testAvailability" role="status" aria-live="polite"></div>
+                <button class="primary-button test-start-button" id="testStartButton" type="submit">
+                  Test starten
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+                </button>
+              </form>
+
+              <section class="test-history-card" aria-labelledby="testHistoryHeading">
+                <div class="test-section-heading">
+                  <div>
+                    <p class="kicker">Deine Ergebnisse</p>
+                    <h3 id="testHistoryHeading">Letzte Tests</h3>
+                  </div>
+                  <strong id="testBestScore">Noch kein Ergebnis</strong>
+                </div>
+                <div id="testHistoryList"></div>
+              </section>
+            </div>
+
+            <div class="test-session" id="testSession" hidden>
+              <div class="test-session-topline">
+                <div>
+                  <span id="testQuestionPosition">Frage 1 von 20</span>
+                  <strong id="testRunningScore">0 richtig</strong>
+                </div>
+                <button class="text-button" id="testCancelButton" type="button">Test beenden</button>
+              </div>
+              <div class="progress-track"><span id="testProgressBar"></span></div>
+
+              <article class="test-question-card" id="testQuestionCard">
+                <div class="test-question-meta">
+                  <span class="meta-tag" id="testQuestionType">Deutsch schreiben</span>
+                  <span class="meta-tag meta-tag--level" id="testQuestionLevel">B2</span>
+                </div>
+                <p class="test-question-prompt" id="testQuestionPrompt">Wie heißt das auf Deutsch?</p>
+                <h2 class="test-question-cue" id="testQuestionCue"></h2>
+                <p class="test-question-urdu" id="testQuestionUrdu" dir="rtl"></p>
+                <button class="test-audio-button" id="testAudioButton" type="button" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>
+                  Audio abspielen
+                </button>
+
+                <div class="test-answer-area" id="testAnswerArea">
+                  <div class="test-choice-list" id="testChoiceList" role="radiogroup" aria-label="Antwortmöglichkeiten" hidden></div>
+                  <label class="test-answer-field" id="testAnswerField" for="testAnswerInput">
+                    <span id="testAnswerLabel">Deutsche Antwort</span>
+                    <input id="testAnswerInput" type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false">
+                  </label>
+                </div>
+
+                <div class="test-feedback" id="testFeedback" aria-live="polite" hidden>
+                  <div class="test-feedback__heading">
+                    <span id="testFeedbackIcon" aria-hidden="true">✓</span>
+                    <div><strong id="testFeedbackTitle">Richtig</strong><p id="testFeedbackText"></p></div>
+                  </div>
+                  <div class="test-feedback__details" id="testFeedbackDetails"></div>
+                </div>
+
+                <button class="primary-button test-submit-button" id="testSubmitButton" type="button">Antwort prüfen</button>
+              </article>
+            </div>
+
+            <div class="test-results" id="testResults" hidden>
+              <div class="test-result-hero">
+                <p class="kicker">Test abgeschlossen</p>
+                <div class="test-result-score" id="testResultScore">0%</div>
+                <h2 id="testResultHeading">Dein Ergebnis</h2>
+                <p id="testResultSummary"></p>
+                <div class="test-result-metrics">
+                  <div data-quality="correct"><strong id="testCorrectCount">0</strong><span>Richtig</span></div>
+                  <div data-quality="almost"><strong id="testAlmostCount">0</strong><span>Fast richtig</span></div>
+                  <div data-quality="incorrect"><strong id="testIncorrectCount">0</strong><span>Falsch</span></div>
+                </div>
+                <p class="test-score-note">„Fast richtig“ zählt mit einem halben Punkt.</p>
+              </div>
+
+              <section class="test-mistakes-card" aria-labelledby="testMistakesHeading">
+                <div class="test-section-heading">
+                  <div><p class="kicker">Noch einmal ansehen</p><h3 id="testMistakesHeading">Fehler und fast richtige Antworten</h3></div>
+                </div>
+                <div class="test-mistakes-list" id="testMistakesList"></div>
+              </section>
+
+              <div class="test-result-actions">
+                <button class="primary-button" id="testRetestButton" type="button">Fehler erneut testen</button>
+                <button class="secondary-button" id="testMoveMistakesButton" type="button">Fehler zu „Noch üben“</button>
+                <button class="secondary-button" id="testNewButton" type="button">Neuen Test wählen</button>
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -313,7 +480,7 @@
           <div><dt><span class="keycap">F</span></dt><dd>Favorit ein- oder ausschalten</dd></div>
           <div><dt><span class="keycap">P</span></dt><dd>Deutsches Wort vorlesen</dd></div>
         </dl>
-        <p class="dialog-note">Installiere die App über „Installieren“ oder über das Browsermenü. Nach dem ersten Online-Aufruf funktioniert sie auch offline. Dein Fortschritt bleibt in diesem Browser gespeichert; über „Fortschritt sichern“ kannst du eine Sicherungsdatei herunterladen.</p>
+        <p class="dialog-note">Installiere die App über „Installieren“ oder über das Browsermenü. Nach dem ersten Online-Aufruf funktioniert sie auch offline. Dein Lernfortschritt und deine Testergebnisse bleiben in diesem Browser gespeichert; über „Fortschritt sichern“ kannst du eine Sicherungsdatei herunterladen.</p>
       </form>
     </dialog>
 

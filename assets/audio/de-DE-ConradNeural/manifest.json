@@ -1,0 +1,8 @@
+{
+  "voice": "de-DE-ConradNeural",
+  "locale": "de-DE",
+  "rate": "-8%",
+  "format": "MP3, 24 kHz, 48 kbit/s, mono",
+  "cards": 1126,
+  "source": "data/vocabulary.js"
+}

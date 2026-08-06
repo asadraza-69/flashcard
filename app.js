@@ -10,20 +10,18 @@
   const STORAGE_KEY = "beruf-b2-flashcards-v1";
   const THEME_MODE_VERSION = 2;
   const VALID_STATUSES = new Set(["learning", "mastered"]);
-  const PREFERRED_MALE_GERMAN_VOICES = [
-    "markus", "martin", "yannick", "viktor", "christoph", "conrad", "killian",
-    "klaus", "hans", "stefan", "ralf", "werner", "bernd", "dieter", "karl",
-  ];
-  const IOS_MALE_GERMAN_FALLBACK_VOICES = ["reed", "eddy", "rocko", "grandpa"];
-  const BLOCKED_SPEECH_VOICES = [
-    "sandy", "shelley", "flo", "grandma",
-    "albert", "bad news", "bahh", "bells", "boing", "bubbles", "cellos",
-    "good news", "jester", "organ", "superstar", "trinoids", "whisper", "wobble", "zarvox",
-  ];
-  const KNOWN_FEMALE_GERMAN_VOICES = [
-    "anna", "petra", "helena", "marlene", "katja", "vicki", "amala", "seraphina",
-    "elke", "leni", "lea", "ingrid", "heda", "hedwig", "female", "frau", "weiblich",
-  ];
+  const TEST_MODES = new Set(["mixed", "write", "choice", "listening", "grammar", "reverse"]);
+  const TEST_HISTORY_LIMIT = 30;
+  const TEST_MODE_LABELS = {
+    mixed: "Gemischter Test",
+    write: "Deutsch schreiben",
+    choice: "Multiple Choice",
+    listening: "Hörtest",
+    grammar: "Grammatik",
+    reverse: "Bedeutung schreiben",
+  };
+  const PRONUNCIATION_VOICE = "de-DE-ConradNeural";
+  const PRONUNCIATION_BASE_PATH = `./assets/audio/${PRONUNCIATION_VOICE}`;
   const wordIds = new Set(dataset.words.map((word) => word.id));
   const books = Array.isArray(dataset.meta.books) ? dataset.meta.books : [];
   const bookMap = new Map(books.map((book) => [book.id, book]));
@@ -59,8 +57,10 @@
     helpDialog: document.getElementById("helpDialog"),
     cardsTab: document.getElementById("cardsTab"),
     listTab: document.getElementById("listTab"),
+    testTab: document.getElementById("testTab"),
     cardsView: document.getElementById("cardsView"),
     listView: document.getElementById("listView"),
+    testView: document.getElementById("testView"),
     studyControlsSummary: document.getElementById("studyControlsSummary"),
     directionSelect: document.getElementById("directionSelect"),
     statusFilters: document.getElementById("statusFilters"),
@@ -80,6 +80,8 @@
     grammarStrip: document.getElementById("grammarStrip"),
     collocationText: document.getElementById("collocationText"),
     exampleText: document.getElementById("exampleText"),
+    translateCollocationButton: document.getElementById("translateCollocationButton"),
+    translateExampleButton: document.getElementById("translateExampleButton"),
     cardStatusChip: document.getElementById("cardStatusChip"),
     speakButton: document.getElementById("speakButton"),
     favoriteButton: document.getElementById("favoriteButton"),
@@ -101,10 +103,62 @@
     resetProgressButton: document.getElementById("resetProgressButton"),
     listCount: document.getElementById("listCount"),
     wordTableBody: document.getElementById("wordTableBody"),
+    testSetup: document.getElementById("testSetup"),
+    testSetupForm: document.getElementById("testSetupForm"),
+    testStatusSelect: document.getElementById("testStatusSelect"),
+    testScopeSelect: document.getElementById("testScopeSelect"),
+    testLengthSelect: document.getElementById("testLengthSelect"),
+    testModeSelect: document.getElementById("testModeSelect"),
+    testFeedbackSelect: document.getElementById("testFeedbackSelect"),
+    testAvailability: document.getElementById("testAvailability"),
+    testStartButton: document.getElementById("testStartButton"),
+    testBestScore: document.getElementById("testBestScore"),
+    testHistoryList: document.getElementById("testHistoryList"),
+    testSession: document.getElementById("testSession"),
+    testQuestionPosition: document.getElementById("testQuestionPosition"),
+    testRunningScore: document.getElementById("testRunningScore"),
+    testCancelButton: document.getElementById("testCancelButton"),
+    testProgressBar: document.getElementById("testProgressBar"),
+    testQuestionCard: document.getElementById("testQuestionCard"),
+    testQuestionType: document.getElementById("testQuestionType"),
+    testQuestionLevel: document.getElementById("testQuestionLevel"),
+    testQuestionPrompt: document.getElementById("testQuestionPrompt"),
+    testQuestionCue: document.getElementById("testQuestionCue"),
+    testQuestionUrdu: document.getElementById("testQuestionUrdu"),
+    testAudioButton: document.getElementById("testAudioButton"),
+    testChoiceList: document.getElementById("testChoiceList"),
+    testAnswerField: document.getElementById("testAnswerField"),
+    testAnswerLabel: document.getElementById("testAnswerLabel"),
+    testAnswerInput: document.getElementById("testAnswerInput"),
+    testFeedback: document.getElementById("testFeedback"),
+    testFeedbackIcon: document.getElementById("testFeedbackIcon"),
+    testFeedbackTitle: document.getElementById("testFeedbackTitle"),
+    testFeedbackText: document.getElementById("testFeedbackText"),
+    testFeedbackDetails: document.getElementById("testFeedbackDetails"),
+    testSubmitButton: document.getElementById("testSubmitButton"),
+    testResults: document.getElementById("testResults"),
+    testResultScore: document.getElementById("testResultScore"),
+    testResultHeading: document.getElementById("testResultHeading"),
+    testResultSummary: document.getElementById("testResultSummary"),
+    testCorrectCount: document.getElementById("testCorrectCount"),
+    testAlmostCount: document.getElementById("testAlmostCount"),
+    testIncorrectCount: document.getElementById("testIncorrectCount"),
+    testMistakesList: document.getElementById("testMistakesList"),
+    testRetestButton: document.getElementById("testRetestButton"),
+    testMoveMistakesButton: document.getElementById("testMoveMistakesButton"),
+    testNewButton: document.getElementById("testNewButton"),
     exportProgressButton: document.getElementById("exportProgressButton"),
     importProgressButton: document.getElementById("importProgressButton"),
     progressFileInput: document.getElementById("progressFileInput"),
     toast: document.getElementById("toast"),
+  };
+
+  const defaultTestPreferences = {
+    status: "mastered",
+    scope: "chapter",
+    length: "20",
+    mode: "mixed",
+    feedback: "immediate",
   };
 
   const defaultStore = {
@@ -119,6 +173,7 @@
       themeModeVersion: THEME_MODE_VERSION,
     },
     activity: { lastDate: "", streak: 0 },
+    tests: { preferences: { ...defaultTestPreferences }, history: [], cardStats: {} },
   };
 
   let store = loadStore();
@@ -128,7 +183,7 @@
     direction: store.prefs.direction === "meaning" ? "meaning" : "german",
     statusFilter: normalizeStudyFilter(store.prefs.statusFilter),
     listStatus: "all",
-    view: store.prefs.view === "list" ? "list" : "cards",
+    view: ["cards", "list", "test"].includes(store.prefs.view) ? store.prefs.view : "cards",
     search: "",
     deck: [],
     currentIndex: 0,
@@ -136,8 +191,21 @@
     shuffled: false,
   };
 
+  const testState = {
+    phase: "setup",
+    config: { ...store.tests.preferences },
+    questions: [],
+    currentIndex: 0,
+    results: [],
+    scopeLabel: "",
+    mistakesMoved: false,
+    summary: null,
+  };
+
   let toastTimer;
-  let germanVoice = null;
+  let pronunciationAudio = null;
+  let pronunciationWordId = "";
+  let pronunciationButton = null;
   let deferredInstallPrompt = null;
   let swipeStart = null;
   let suppressCardClickUntil = 0;
@@ -155,7 +223,7 @@
     bindEvents();
     initializeThemeSync();
     initializePwa();
-    initializeGermanSpeech();
+    initializePronunciation();
   }
 
   function normalizePrefs(candidate) {
@@ -165,6 +233,7 @@
       prefs.themeModeVersion = THEME_MODE_VERSION;
     }
     if (!["system", "light", "dark"].includes(prefs.theme)) prefs.theme = "system";
+    if (!["cards", "list", "test"].includes(prefs.view)) prefs.view = "cards";
     if (prefs.bookId !== "all" && !bookMap.has(prefs.bookId)) prefs.bookId = defaultBookId;
     if (prefs.bookId === "all") {
       prefs.chapter = 0;
@@ -175,6 +244,45 @@
     return prefs;
   }
 
+  function normalizeTests(candidate) {
+    const source = candidate && typeof candidate === "object" ? candidate : {};
+    const rawPreferences = source.preferences && typeof source.preferences === "object" ? source.preferences : {};
+    const preferences = { ...defaultTestPreferences, ...rawPreferences };
+    if (!["mastered", "learning", "both", "all"].includes(preferences.status)) preferences.status = "mastered";
+    if (!["chapter", "book", "all"].includes(preferences.scope)) preferences.scope = "chapter";
+    if (!["10", "20", "50", "all"].includes(String(preferences.length))) preferences.length = "20";
+    preferences.length = String(preferences.length);
+    if (!TEST_MODES.has(preferences.mode)) preferences.mode = "mixed";
+    if (!["immediate", "end"].includes(preferences.feedback)) preferences.feedback = "immediate";
+
+    const history = Array.isArray(source.history) ? source.history.slice(0, TEST_HISTORY_LIMIT).map((entry) => ({
+      id: String(entry?.id || ""),
+      completedAt: String(entry?.completedAt || ""),
+      scope: String(entry?.scope || "Test"),
+      mode: TEST_MODES.has(entry?.mode) ? entry.mode : "mixed",
+      count: Math.max(0, Number(entry?.count) || 0),
+      correct: Math.max(0, Number(entry?.correct) || 0),
+      almost: Math.max(0, Number(entry?.almost) || 0),
+      incorrect: Math.max(0, Number(entry?.incorrect) || 0),
+      percent: Math.max(0, Math.min(100, Number(entry?.percent) || 0)),
+    })).filter((entry) => entry.count > 0) : [];
+
+    const cardStats = {};
+    if (source.cardStats && typeof source.cardStats === "object") {
+      for (const [id, stats] of Object.entries(source.cardStats)) {
+        if (!wordIds.has(id) || !stats || typeof stats !== "object") continue;
+        cardStats[id] = {
+          attempts: Math.max(0, Number(stats.attempts) || 0),
+          correct: Math.max(0, Number(stats.correct) || 0),
+          almost: Math.max(0, Number(stats.almost) || 0),
+          incorrect: Math.max(0, Number(stats.incorrect) || 0),
+          lastTested: String(stats.lastTested || ""),
+        };
+      }
+    }
+    return { preferences, history, cardStats };
+  }
+
   function loadStore() {
     try {
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -183,6 +291,7 @@
         cards: parsed.cards && typeof parsed.cards === "object" ? parsed.cards : {},
         prefs: normalizePrefs(parsed.prefs),
         activity: { ...defaultStore.activity, ...(parsed.activity || {}) },
+        tests: normalizeTests(parsed.tests),
       };
     } catch (error) {
       return structuredClone(defaultStore);
@@ -221,6 +330,7 @@
       cards,
       prefs: normalizePrefs(source.prefs),
       activity: { ...defaultStore.activity, ...(source.activity || {}) },
+      tests: normalizeTests(source.tests),
     };
   }
 
@@ -275,6 +385,7 @@
     renderShell();
     renderStudy();
     if (state.view === "list") renderList();
+    if (state.view === "test" && testState.phase === "setup") renderTestSetup();
     saveStore();
   }
 
@@ -393,6 +504,7 @@
   function renderStudy() {
     const word = currentWord();
     const hasWord = Boolean(word);
+    if (!hasWord || pronunciationWordId && pronunciationWordId !== word.id) stopPronunciation();
     elements.flashcardStage.hidden = !hasWord;
     elements.deckProgressBlock.hidden = !hasWord;
     elements.ratingPanel.hidden = !hasWord;
@@ -429,6 +541,8 @@
     elements.backUrdu.textContent = word.urdu;
     elements.collocationText.textContent = word.collocation || "—";
     elements.exampleText.textContent = word.example || "—";
+    updateTranslationLink(elements.translateCollocationButton, word.collocation, "Kollokation");
+    updateTranslationLink(elements.translateExampleButton, word.example, "Beispielsatz");
     elements.grammarStrip.innerHTML = grammarChips(word).join("");
     elements.cardStatusChip.textContent = statusLabel(status);
     elements.cardStatusChip.dataset.status = status;
@@ -441,6 +555,25 @@
     elements.previousButton.disabled = state.currentIndex <= 0;
     elements.nextButton.disabled = state.currentIndex >= state.deck.length - 1;
     setFlipped(state.flipped, false);
+  }
+
+  function updateTranslationLink(link, text, label) {
+    const sourceText = String(text || "").trim();
+    const hasText = Boolean(sourceText && sourceText !== "—");
+    link.hidden = !hasText;
+    if (!hasText) {
+      link.removeAttribute("href");
+      return;
+    }
+
+    const params = new URLSearchParams({
+      sl: "de",
+      tl: "en",
+      text: sourceText,
+      op: "translate",
+    });
+    link.href = `https://translate.google.com/?${params.toString()}`;
+    link.setAttribute("aria-label", `${label} auf Englisch übersetzen`);
   }
 
   function renderEmptyState() {
@@ -569,75 +702,74 @@
     elements.flashcard.focus({ preventScroll: true });
   }
 
-  function speakCurrentWord() {
+  async function speakCurrentWord() {
     const word = currentWord();
-    if (!word || !("speechSynthesis" in window)) {
-      showToast("Vorlesen wird von diesem Browser nicht unterstützt.");
+    if (!word || typeof Audio !== "function") {
+      showToast("Die deutsche Aussprache wird von diesem Browser nicht unterstützt.");
       return;
     }
-    selectGermanVoice();
-    if (!germanVoice) {
-      showToast(isIosDevice() ? "Keine iPhone-kompatible deutsche Männerstimme verfügbar." : "Keine klare deutsche Männerstimme gefunden.");
-      return;
-    }
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(word.german);
-    utterance.lang = germanVoice?.lang || "de-DE";
-    if (germanVoice) utterance.voice = germanVoice;
-    utterance.rate = 0.9;
-    utterance.pitch = 0.96;
-    utterance.onstart = () => showToast(germanVoice ? `Deutsche Stimme: ${germanVoice.name}` : "Deutsche Aussprache wird abgespielt.");
-    utterance.onerror = () => showToast("Die deutsche Aussprache konnte nicht abgespielt werden.");
-    window.speechSynthesis.speak(utterance);
+    await playPronunciation(word.id, elements.speakButton);
   }
 
-  function initializeGermanSpeech() {
-    if (!("speechSynthesis" in window)) {
+  async function playPronunciation(wordId, button) {
+    if (!wordId || typeof Audio !== "function") {
+      showToast("Die deutsche Aussprache wird von diesem Browser nicht unterstützt.");
+      return;
+    }
+    stopPronunciation();
+    const audio = new Audio(`${PRONUNCIATION_BASE_PATH}/${encodeURIComponent(wordId)}.mp3`);
+    pronunciationAudio = audio;
+    pronunciationWordId = wordId;
+    pronunciationButton = button || null;
+    audio.preload = "auto";
+    pronunciationButton?.classList.add("is-playing");
+    pronunciationButton?.setAttribute("aria-busy", "true");
+
+    let settled = false;
+    const finish = (failed = false) => {
+      if (settled) return;
+      settled = true;
+      if (pronunciationAudio !== audio) return;
+      pronunciationAudio = null;
+      pronunciationWordId = "";
+      pronunciationButton?.classList.remove("is-playing");
+      pronunciationButton?.removeAttribute("aria-busy");
+      pronunciationButton = null;
+      if (failed) showToast("Die Aussprache-Datei konnte nicht geladen werden.");
+    };
+
+    audio.addEventListener("ended", () => finish(), { once: true });
+    audio.addEventListener("error", () => finish(true), { once: true });
+    try {
+      await audio.play();
+    } catch (error) {
+      finish(true);
+    }
+  }
+
+  function stopPronunciation() {
+    const audio = pronunciationAudio;
+    pronunciationAudio = null;
+    pronunciationWordId = "";
+    pronunciationButton?.classList.remove("is-playing");
+    pronunciationButton?.removeAttribute("aria-busy");
+    pronunciationButton = null;
+    if (!audio) return;
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+  }
+
+  function initializePronunciation() {
+    if (typeof Audio !== "function") {
       elements.speakButton.disabled = true;
-      elements.speakButton.title = "Vorlesen wird von diesem Browser nicht unterstützt";
+      elements.speakButton.title = "Audio-Wiedergabe wird von diesem Browser nicht unterstützt";
       return;
     }
-    selectGermanVoice();
-    window.speechSynthesis.addEventListener?.("voiceschanged", selectGermanVoice);
-    window.setTimeout(selectGermanVoice, 350);
-  }
-
-  function selectGermanVoice() {
-    if (!("speechSynthesis" in window)) return null;
-    const voices = window.speechSynthesis.getVoices();
-    const germanVoices = voices.filter((voice) => /^de(?:-|_|$)/i.test(voice.lang || ""));
-    germanVoices.sort((left, right) => germanVoiceScore(right) - germanVoiceScore(left));
-    germanVoice = germanVoices.find((voice) => germanVoiceScore(voice) >= 0) || null;
-    const voiceDescription = germanVoice ? `${germanVoice.name} (${germanVoice.lang})` : "klare deutsche Männerstimme erforderlich";
-    elements.speakButton.dataset.voiceLanguage = germanVoice?.lang || "de-DE";
-    elements.speakButton.dataset.voiceName = germanVoice?.name || "";
-    elements.speakButton.title = `Deutsche Aussprache – ${voiceDescription}`;
-    elements.speakButton.setAttribute("aria-label", `Deutsches Wort vorlesen – ${voiceDescription}`);
-    return germanVoice;
-  }
-
-  function germanVoiceScore(voice) {
-    const language = String(voice.lang || "").replace("_", "-").toLowerCase();
-    const identity = normalizeVoiceIdentity(`${voice.name || ""} ${voice.voiceURI || ""}`);
-    if (BLOCKED_SPEECH_VOICES.some((name) => identity.includes(name))) return -10000;
-
-    const malePreference = PREFERRED_MALE_GERMAN_VOICES.findIndex((name) => identity.includes(name));
-    const iosFallbackPreference = IOS_MALE_GERMAN_FALLBACK_VOICES.findIndex((name) => identity.includes(name));
-    const hasMaleLabel = /(^|[^a-z])(male|mannlich|mann|masculin)([^a-z]|$)/.test(identity);
-    const isKnownFemale = KNOWN_FEMALE_GERMAN_VOICES.some((name) => identity.includes(name));
-    if (isKnownFemale && malePreference < 0 && iosFallbackPreference < 0 && !hasMaleLabel) return -5000;
-
-    const qualityName = /premium|enhanced|natural|neural|siri|google|microsoft/.test(identity);
-    const maleScore = malePreference >= 0
-      ? 1000 - malePreference * 20
-      : iosFallbackPreference >= 0
-        ? 600 - iosFallbackPreference * 20
-        : hasMaleLabel ? 500 : 0;
-    return maleScore + (language === "de-de" ? 200 : 100) + (qualityName ? 80 : 0) + (voice.localService ? 20 : 0) + (voice.default ? 5 : 0);
-  }
-
-  function normalizeVoiceIdentity(value) {
-    return String(value || "").toLocaleLowerCase("de-DE").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    elements.speakButton.dataset.voiceLanguage = "de-DE";
+    elements.speakButton.dataset.voiceName = PRONUNCIATION_VOICE;
+    elements.speakButton.title = "Deutsche Aussprache – feste Neuralstimme Conrad";
+    elements.speakButton.setAttribute("aria-label", "Deutsches Wort mit der Neuralstimme Conrad vorlesen");
   }
 
   function setScope(bookId, chapter) {
@@ -667,15 +799,23 @@
   }
 
   function setView(view, persist = true) {
-    state.view = view === "list" ? "list" : "cards";
+    const nextView = ["cards", "list", "test"].includes(view) ? view : "cards";
+    if (state.view !== nextView) stopPronunciation();
+    state.view = nextView;
     const cardsActive = state.view === "cards";
+    const listActive = state.view === "list";
+    const testActive = state.view === "test";
     elements.cardsView.hidden = !cardsActive;
-    elements.listView.hidden = cardsActive;
+    elements.listView.hidden = !listActive;
+    elements.testView.hidden = !testActive;
     elements.cardsTab.classList.toggle("is-active", cardsActive);
-    elements.listTab.classList.toggle("is-active", !cardsActive);
+    elements.listTab.classList.toggle("is-active", listActive);
+    elements.testTab.classList.toggle("is-active", testActive);
     elements.cardsTab.setAttribute("aria-selected", String(cardsActive));
-    elements.listTab.setAttribute("aria-selected", String(!cardsActive));
-    if (!cardsActive) renderList();
+    elements.listTab.setAttribute("aria-selected", String(listActive));
+    elements.testTab.setAttribute("aria-selected", String(testActive));
+    if (listActive) renderList();
+    if (testActive) renderTestView();
     if (persist) saveStore();
   }
 
@@ -706,6 +846,527 @@
           <td><div class="table-actions"><button class="table-action-button${record.favorite ? " is-favorite" : ""}" type="button" data-action="favorite" aria-label="Favorit umschalten" title="Favorit">★</button><button class="table-action-button" type="button" data-action="study" aria-label="Diese Karte lernen" title="Als Lernkarte öffnen">→</button></div></td>
         </tr>`;
     }).join("");
+  }
+
+  function renderTestView() {
+    elements.testSetup.hidden = testState.phase !== "setup";
+    elements.testSession.hidden = testState.phase !== "session";
+    elements.testResults.hidden = testState.phase !== "results";
+    if (testState.phase === "setup") renderTestSetup();
+    if (testState.phase === "session") renderTestQuestion();
+    if (testState.phase === "results") renderTestResults();
+  }
+
+  function renderTestSetup() {
+    const hasChapter = state.bookId !== "all" && state.chapter > 0;
+    const hasBook = state.bookId !== "all";
+    const chapterOption = elements.testScopeSelect.querySelector('option[value="chapter"]');
+    const bookOption = elements.testScopeSelect.querySelector('option[value="book"]');
+    const book = bookMap.get(state.bookId);
+    const chapter = book?.chapters.find((item) => item.number === state.chapter);
+    chapterOption.disabled = !hasChapter;
+    chapterOption.textContent = hasChapter ? `Kapitel ${chapter.number}: ${chapter.title}` : "Aktuelles Kapitel (nicht ausgewählt)";
+    bookOption.disabled = !hasBook;
+    bookOption.textContent = hasBook ? `Aktuelles Buch: ${book.shortTitle}` : "Aktuelles Buch (nicht ausgewählt)";
+    if (testState.config.scope === "chapter" && !hasChapter) testState.config.scope = hasBook ? "book" : "all";
+    if (testState.config.scope === "book" && !hasBook) testState.config.scope = "all";
+
+    elements.testStatusSelect.value = testState.config.status;
+    elements.testScopeSelect.value = testState.config.scope;
+    elements.testLengthSelect.value = testState.config.length;
+    elements.testModeSelect.value = testState.config.mode;
+    elements.testFeedbackSelect.value = testState.config.feedback;
+
+    const candidates = getTestCandidates(testState.config);
+    const requestedLength = testState.config.length === "all" ? candidates.length : Number(testState.config.length);
+    const questionCount = Math.min(requestedLength, candidates.length);
+    const statusDescriptions = {
+      mastered: "erledigten",
+      learning: "noch zu übenden",
+      both: "erledigten und noch zu übenden",
+      all: "ungefilterten",
+    };
+    if (candidates.length) {
+      elements.testAvailability.dataset.state = "ready";
+      elements.testAvailability.innerHTML = `<strong>${questionCount} ${questionCount === 1 ? "Frage" : "Fragen"}</strong><span>aus ${candidates.length} ${statusDescriptions[testState.config.status]} Karten verfügbar</span>`;
+    } else {
+      elements.testAvailability.dataset.state = "empty";
+      elements.testAvailability.innerHTML = `<strong>Keine passenden Karten</strong><span>${testState.config.status === "mastered" ? "Markiere zuerst Wörter als erledigt oder ändere die Kartenauswahl." : "Ändere Status, Umfang oder Testmodus."}</span>`;
+    }
+    elements.testStartButton.disabled = candidates.length === 0;
+    renderTestHistory();
+  }
+
+  function readTestConfig() {
+    return {
+      status: ["mastered", "learning", "both", "all"].includes(elements.testStatusSelect.value) ? elements.testStatusSelect.value : "mastered",
+      scope: ["chapter", "book", "all"].includes(elements.testScopeSelect.value) ? elements.testScopeSelect.value : "all",
+      length: ["10", "20", "50", "all"].includes(elements.testLengthSelect.value) ? elements.testLengthSelect.value : "20",
+      mode: TEST_MODES.has(elements.testModeSelect.value) ? elements.testModeSelect.value : "mixed",
+      feedback: ["immediate", "end"].includes(elements.testFeedbackSelect.value) ? elements.testFeedbackSelect.value : "immediate",
+    };
+  }
+
+  function updateTestConfig() {
+    testState.config = readTestConfig();
+    store.tests.preferences = { ...testState.config };
+    saveStore();
+    renderTestSetup();
+  }
+
+  function getTestScopeWords(scope) {
+    if (scope === "all" || state.bookId === "all") return dataset.words;
+    if (scope === "book" || state.chapter === 0) return dataset.words.filter((word) => word.bookId === state.bookId);
+    return dataset.words.filter((word) => word.bookId === state.bookId && word.chapter === state.chapter);
+  }
+
+  function getTestCandidates(config) {
+    return getTestScopeWords(config.scope).filter((word) => {
+      const status = getStatus(word.id);
+      const statusMatches = config.status === "all" || (config.status === "both" ? status === "mastered" || status === "learning" : status === config.status);
+      if (!statusMatches) return false;
+      return config.mode !== "grammar" || getGrammarTestFields(word).length > 0;
+    });
+  }
+
+  function getTestScopeLabel(scope) {
+    if (scope === "all" || state.bookId === "all") return "Alle Bücher";
+    const book = bookMap.get(state.bookId);
+    if (scope === "book" || state.chapter === 0) return book?.shortTitle || "Aktuelles Buch";
+    const chapter = book?.chapters.find((item) => item.number === state.chapter);
+    return `${book?.shortTitle || "Buch"} · Kapitel ${chapter?.number || state.chapter}`;
+  }
+
+  function startTest(customWords = null, customScopeLabel = "") {
+    const config = customWords ? { ...testState.config, length: "all" } : readTestConfig();
+    const candidates = customWords || getTestCandidates(config);
+    if (!candidates.length) {
+      showToast("Für diese Auswahl sind keine Testkarten verfügbar.");
+      return;
+    }
+    if (!customWords) {
+      testState.config = config;
+      store.tests.preferences = { ...config };
+    }
+    const requestedLength = config.length === "all" ? candidates.length : Number(config.length);
+    const selectedWords = shuffleArray([...candidates]).slice(0, Math.min(requestedLength, candidates.length));
+    const distractorPool = getTestScopeWords(config.scope);
+    testState.questions = selectedWords.map((word, index) => buildTestQuestion(word, config.mode, index, distractorPool));
+    testState.currentIndex = 0;
+    testState.results = [];
+    testState.scopeLabel = customScopeLabel || getTestScopeLabel(config.scope);
+    testState.mistakesMoved = false;
+    testState.summary = null;
+    testState.phase = "session";
+    saveStore();
+    renderTestView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function buildTestQuestion(word, selectedMode, index, distractorPool) {
+    const mixedModes = ["write", "choice", "listening", "grammar", "reverse"];
+    let mode = selectedMode === "mixed" ? mixedModes[index % mixedModes.length] : selectedMode;
+    if (mode === "grammar" && getGrammarTestFields(word).length === 0) mode = index % 2 ? "write" : "choice";
+
+    if (mode === "choice") {
+      return {
+        word,
+        mode,
+        prompt: "Welche Bedeutung passt zu diesem Wort?",
+        cue: word.german,
+        urdu: "",
+        answerType: "choice",
+        answers: meaningAnswerVariants(word.english),
+        correctAnswer: word.english,
+        options: buildMeaningOptions(word, distractorPool),
+      };
+    }
+    if (mode === "listening") {
+      return {
+        word,
+        mode,
+        prompt: "Welches deutsche Wort hörst du?",
+        cue: "Höre genau zu und schreibe das Wort.",
+        urdu: "",
+        answerType: "text",
+        answerLabel: "Gehörtes Wort",
+        placeholder: "Deutsches Wort eingeben …",
+        answers: germanAnswerVariants(word.german),
+        correctAnswer: word.german,
+      };
+    }
+    if (mode === "grammar") return buildGrammarQuestion(word, index);
+    if (mode === "reverse") {
+      return {
+        word,
+        mode,
+        prompt: "Was bedeutet dieses Wort auf Englisch?",
+        cue: word.german,
+        urdu: "",
+        answerType: "text",
+        answerLabel: "Englische Bedeutung",
+        placeholder: "Bedeutung eingeben …",
+        answers: meaningAnswerVariants(word.english),
+        correctAnswer: word.english,
+      };
+    }
+    return {
+      word,
+      mode: "write",
+      prompt: "Wie heißt das auf Deutsch?",
+      cue: word.english,
+      urdu: word.urdu,
+      answerType: "text",
+      answerLabel: "Deutsche Antwort",
+      placeholder: "Deutsches Wort mit Artikel eingeben …",
+      answers: germanAnswerVariants(word.german),
+      correctAnswer: word.german,
+    };
+  }
+
+  function getGrammarTestFields(word) {
+    return [
+      word.article ? { key: "article", label: "Artikel", value: word.article } : null,
+      word.plural && word.plural !== "—" ? { key: "plural", label: "Plural", value: word.plural } : null,
+      word.preposition ? { key: "preposition", label: "Präposition / Form", value: word.preposition } : null,
+      word.caseAuxiliary ? { key: "case", label: "Kasus / Hilfsverb", value: word.caseAuxiliary } : null,
+    ].filter(Boolean);
+  }
+
+  function buildGrammarQuestion(word, index) {
+    const fields = getGrammarTestFields(word);
+    const field = fields[index % fields.length];
+    const bareGerman = word.german.replace(/^(der|die|das)\s+/i, "");
+    const prompts = {
+      article: `Welcher Artikel gehört zu „${bareGerman}“?`,
+      plural: `Wie lautet der Plural von „${word.german}“?`,
+      preposition: "Welche Präposition oder feste deutsche Form gehört zu dieser Bedeutung?",
+      case: `Welcher Kasus oder welches Hilfsverb gehört zu „${word.german}“?`,
+    };
+    return {
+      word,
+      mode: "grammar",
+      prompt: prompts[field.key],
+      cue: word.english,
+      urdu: word.urdu,
+      answerType: "text",
+      answerLabel: field.label,
+      placeholder: `${field.label} eingeben …`,
+      answers: grammarAnswerVariants(field.value),
+      correctAnswer: field.value,
+      grammarField: field.label,
+    };
+  }
+
+  function buildMeaningOptions(word, pool) {
+    const tiers = [
+      pool.filter((item) => item.id !== word.id && item.chapter === word.chapter && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && item.chapter === word.chapter),
+      dataset.words.filter((item) => item.id !== word.id),
+    ];
+    const options = [word.english];
+    for (const tier of tiers) {
+      for (const candidate of shuffleArray([...tier])) {
+        if (!candidate.english || options.includes(candidate.english)) continue;
+        options.push(candidate.english);
+        if (options.length === 4) return shuffleArray(options);
+      }
+    }
+    return shuffleArray(options);
+  }
+
+  function germanAnswerVariants(value) {
+    const text = String(value || "").trim();
+    const variants = [text];
+    if (/\s\/\s/.test(text)) variants.push(...text.split(/\s+\/\s+/));
+    return [...new Set(variants.filter(Boolean))];
+  }
+
+  function meaningAnswerVariants(value) {
+    const text = String(value || "").trim();
+    return [...new Set([text, ...text.split(/\s*;\s*|\s*\/\s*/)].filter(Boolean))];
+  }
+
+  function grammarAnswerVariants(value) {
+    const text = String(value || "").trim();
+    return [...new Set([text, ...text.split(/\s*\/\s*/)].filter(Boolean))];
+  }
+
+  function renderTestQuestion() {
+    const question = testState.questions[testState.currentIndex];
+    if (!question) {
+      finishTest();
+      return;
+    }
+    stopPronunciation();
+    const result = testState.results[testState.currentIndex] || null;
+    const answered = Boolean(result);
+    const correctSoFar = testState.results.filter((item) => item.quality === "correct").length;
+    elements.testQuestionPosition.textContent = `Frage ${testState.currentIndex + 1} von ${testState.questions.length}`;
+    elements.testRunningScore.textContent = `${correctSoFar} richtig`;
+    elements.testProgressBar.style.width = `${((testState.currentIndex + (answered ? 1 : 0)) / testState.questions.length) * 100}%`;
+    elements.testQuestionType.textContent = TEST_MODE_LABELS[question.mode];
+    elements.testQuestionLevel.textContent = question.word.cefr || "B2";
+    elements.testQuestionPrompt.textContent = question.prompt;
+    elements.testQuestionCue.textContent = question.cue;
+    elements.testQuestionUrdu.textContent = question.urdu || "";
+    elements.testQuestionUrdu.hidden = !question.urdu;
+    elements.testAudioButton.hidden = question.mode !== "listening";
+    elements.testAudioButton.disabled = answered;
+
+    const isChoice = question.answerType === "choice";
+    elements.testChoiceList.hidden = !isChoice;
+    elements.testAnswerField.hidden = isChoice;
+    if (isChoice) {
+      elements.testChoiceList.innerHTML = question.options.map((option, optionIndex) => {
+        const selected = result?.answer === option;
+        const correct = normalizeTestAnswer(option) === normalizeTestAnswer(question.correctAnswer);
+        const stateClass = answered ? correct ? " is-correct" : selected ? " is-incorrect" : "" : "";
+        return `<label class="test-choice${stateClass}"><input type="radio" name="testChoice" value="${optionIndex}"${selected ? " checked" : ""}${answered ? " disabled" : ""}><span>${String.fromCharCode(65 + optionIndex)}</span><strong>${escapeHtml(option)}</strong></label>`;
+      }).join("");
+    } else {
+      elements.testAnswerLabel.textContent = question.answerLabel;
+      elements.testAnswerInput.placeholder = question.placeholder;
+      elements.testAnswerInput.value = result?.answer || "";
+      elements.testAnswerInput.disabled = answered;
+    }
+
+    elements.testFeedback.hidden = !answered || testState.config.feedback !== "immediate";
+    if (answered && testState.config.feedback === "immediate") renderTestFeedback(question, result);
+    elements.testSubmitButton.textContent = answered
+      ? testState.currentIndex === testState.questions.length - 1 ? "Ergebnis anzeigen" : "Nächste Frage"
+      : testState.config.feedback === "immediate" ? "Antwort prüfen" : "Antwort speichern";
+    elements.testQuestionCard.dataset.answered = String(answered);
+    if (!answered && !isChoice) window.setTimeout(() => elements.testAnswerInput.focus({ preventScroll: true }), 0);
+  }
+
+  function renderTestFeedback(question, result) {
+    const copy = {
+      correct: { icon: "✓", title: "Richtig", text: "Die Antwort stimmt genau." },
+      almost: { icon: "≈", title: "Fast richtig", text: "Nur eine kleine Schreibabweichung." },
+      incorrect: { icon: "×", title: "Nicht richtig", text: "Sieh dir die richtige Lösung noch einmal an." },
+    }[result.quality];
+    elements.testFeedback.dataset.quality = result.quality;
+    elements.testFeedbackIcon.textContent = copy.icon;
+    elements.testFeedbackTitle.textContent = copy.title;
+    elements.testFeedbackText.textContent = copy.text;
+    const grammar = grammarChips(question.word).join("");
+    elements.testFeedbackDetails.innerHTML = `
+      <div><span>Deine Antwort</span><strong>${escapeHtml(result.answer)}</strong></div>
+      <div><span>Richtige Antwort</span><strong>${escapeHtml(question.correctAnswer)}</strong></div>
+      <div class="test-feedback-word"><span>${escapeHtml(question.word.german)} · ${escapeHtml(question.word.english)}</span>${grammar ? `<div class="grammar-strip">${grammar}</div>` : ""}</div>`;
+  }
+
+  function submitTestAnswer() {
+    const question = testState.questions[testState.currentIndex];
+    if (!question) return;
+    const existingResult = testState.results[testState.currentIndex];
+    if (existingResult) {
+      advanceTest();
+      return;
+    }
+    let answer = "";
+    if (question.answerType === "choice") {
+      const selected = elements.testChoiceList.querySelector('input[name="testChoice"]:checked');
+      if (selected) answer = question.options[Number(selected.value)] || "";
+    } else {
+      answer = elements.testAnswerInput.value.trim();
+    }
+    if (!answer) {
+      showToast("Bitte gib zuerst eine Antwort ein.");
+      return;
+    }
+    const quality = evaluateTestAnswer(answer, question.answers, question.answerType === "choice");
+    testState.results[testState.currentIndex] = {
+      wordId: question.word.id,
+      mode: question.mode,
+      answer,
+      correctAnswer: question.correctAnswer,
+      quality,
+    };
+    if (testState.config.feedback === "end") advanceTest();
+    else renderTestQuestion();
+  }
+
+  function advanceTest() {
+    stopPronunciation();
+    if (testState.currentIndex >= testState.questions.length - 1) {
+      finishTest();
+      return;
+    }
+    testState.currentIndex += 1;
+    renderTestQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function evaluateTestAnswer(answer, expectedAnswers, exactOnly = false) {
+    const normalizedAnswer = normalizeTestAnswer(answer);
+    const normalizedExpected = expectedAnswers.map(normalizeTestAnswer).filter(Boolean);
+    if (normalizedExpected.includes(normalizedAnswer)) return "correct";
+    if (exactOnly || !normalizedAnswer) return "incorrect";
+    const distance = Math.min(...normalizedExpected.map((expected) => levenshteinDistance(normalizedAnswer, expected)));
+    const shortest = Math.min(normalizedAnswer.length, ...normalizedExpected.map((expected) => expected.length));
+    const tolerance = shortest <= 5 ? 1 : shortest <= 12 ? 2 : 3;
+    return distance <= tolerance ? "almost" : "incorrect";
+  }
+
+  function normalizeTestAnswer(value) {
+    return String(value || "")
+      .trim()
+      .toLocaleLowerCase("de-DE")
+      .replace(/ä/g, "ae")
+      .replace(/ö/g, "oe")
+      .replace(/ü/g, "ue")
+      .replace(/ß/g, "ss")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[’`]/g, "'")
+      .replace(/[^a-z0-9\s'-]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function levenshteinDistance(left, right) {
+    const previous = Array.from({ length: right.length + 1 }, (_, index) => index);
+    for (let leftIndex = 1; leftIndex <= left.length; leftIndex += 1) {
+      let diagonal = previous[0];
+      previous[0] = leftIndex;
+      for (let rightIndex = 1; rightIndex <= right.length; rightIndex += 1) {
+        const above = previous[rightIndex];
+        previous[rightIndex] = left[leftIndex - 1] === right[rightIndex - 1]
+          ? diagonal
+          : Math.min(diagonal, above, previous[rightIndex - 1]) + 1;
+        diagonal = above;
+      }
+    }
+    return previous[right.length];
+  }
+
+  function finishTest() {
+    if (!testState.results.length) {
+      testState.phase = "setup";
+      renderTestView();
+      return;
+    }
+    const correct = testState.results.filter((result) => result.quality === "correct").length;
+    const almost = testState.results.filter((result) => result.quality === "almost").length;
+    const incorrect = testState.results.filter((result) => result.quality === "incorrect").length;
+    const percent = Math.round(((correct + almost * 0.5) / testState.results.length) * 100);
+    testState.summary = { correct, almost, incorrect, percent, count: testState.results.length };
+    const completedAt = new Date().toISOString();
+    store.tests.history.unshift({
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      completedAt,
+      scope: testState.scopeLabel,
+      mode: testState.config.mode,
+      count: testState.results.length,
+      correct,
+      almost,
+      incorrect,
+      percent,
+    });
+    store.tests.history = store.tests.history.slice(0, TEST_HISTORY_LIMIT);
+    for (const result of testState.results) {
+      const stats = store.tests.cardStats[result.wordId] || { attempts: 0, correct: 0, almost: 0, incorrect: 0, lastTested: "" };
+      stats.attempts += 1;
+      stats[result.quality] += 1;
+      stats.lastTested = completedAt;
+      store.tests.cardStats[result.wordId] = stats;
+    }
+    recordActivity();
+    saveStore();
+    testState.phase = "results";
+    renderTestView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderTestResults() {
+    const summary = testState.summary;
+    if (!summary) {
+      testState.phase = "setup";
+      renderTestView();
+      return;
+    }
+    const weakResults = testState.results.filter((result) => result.quality !== "correct");
+    elements.testResultScore.textContent = `${summary.percent}%`;
+    elements.testResultScore.dataset.band = summary.percent >= 80 ? "strong" : summary.percent >= 60 ? "medium" : "weak";
+    elements.testResultHeading.textContent = summary.percent >= 80 ? "Starkes Ergebnis!" : summary.percent >= 60 ? "Gute Grundlage" : "Weiter üben lohnt sich";
+    elements.testResultSummary.textContent = `${TEST_MODE_LABELS[testState.config.mode]} · ${testState.scopeLabel} · ${summary.count} Fragen`;
+    elements.testCorrectCount.textContent = String(summary.correct);
+    elements.testAlmostCount.textContent = String(summary.almost);
+    elements.testIncorrectCount.textContent = String(summary.incorrect);
+    elements.testRetestButton.disabled = weakResults.length === 0;
+    elements.testMoveMistakesButton.disabled = weakResults.length === 0 || testState.mistakesMoved;
+    elements.testMoveMistakesButton.textContent = testState.mistakesMoved ? "Zu „Noch üben“ hinzugefügt" : `Fehler zu „Noch üben“ (${weakResults.length})`;
+    if (!weakResults.length) {
+      elements.testMistakesList.innerHTML = '<div class="test-perfect-result"><span aria-hidden="true">✓</span><strong>Keine Fehler</strong><p>Alle Antworten waren richtig.</p></div>';
+      return;
+    }
+    elements.testMistakesList.innerHTML = weakResults.map((result) => {
+      const word = dataset.words.find((item) => item.id === result.wordId);
+      return `<article class="test-mistake" data-quality="${result.quality}">
+        <div><span>${result.quality === "almost" ? "Fast richtig" : "Falsch"}</span><strong>${escapeHtml(word?.german || result.correctAnswer)}</strong><small>${escapeHtml(word?.english || "")}</small></div>
+        <div><span>Deine Antwort</span><strong>${escapeHtml(result.answer)}</strong><span>Richtig: ${escapeHtml(result.correctAnswer)}</span></div>
+      </article>`;
+    }).join("");
+  }
+
+  function renderTestHistory() {
+    const history = store.tests.history;
+    if (!history.length) {
+      elements.testBestScore.textContent = "Noch kein Ergebnis";
+      elements.testHistoryList.innerHTML = '<p class="test-history-empty">Dein erster abgeschlossener Test erscheint hier.</p>';
+      return;
+    }
+    const best = Math.max(...history.map((entry) => entry.percent));
+    elements.testBestScore.textContent = `Bestwert ${best}%`;
+    elements.testHistoryList.innerHTML = history.slice(0, 6).map((entry) => `
+      <article class="test-history-entry">
+        <div><strong>${entry.percent}%</strong><span>${entry.correct} richtig · ${entry.almost} fast · ${entry.incorrect} falsch</span></div>
+        <div><strong>${escapeHtml(TEST_MODE_LABELS[entry.mode] || "Test")}</strong><span>${escapeHtml(entry.scope)} · ${formatTestDate(entry.completedAt)}</span></div>
+      </article>`).join("");
+  }
+
+  function formatTestDate(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "Datum unbekannt";
+    return new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }).format(date);
+  }
+
+  function retestMistakes() {
+    const ids = [...new Set(testState.results.filter((result) => result.quality !== "correct").map((result) => result.wordId))];
+    const words = ids.map((id) => dataset.words.find((word) => word.id === id)).filter(Boolean);
+    if (!words.length) return;
+    startTest(words, "Fehler aus dem letzten Test");
+  }
+
+  function moveTestMistakesToLearning() {
+    const ids = [...new Set(testState.results.filter((result) => result.quality !== "correct").map((result) => result.wordId))];
+    if (!ids.length || testState.mistakesMoved) return;
+    const reviewedAt = new Date().toISOString();
+    for (const id of ids) store.cards[id] = { ...getRecord(id), status: "learning", lastReviewed: reviewedAt };
+    testState.mistakesMoved = true;
+    recordActivity();
+    saveStore();
+    rebuildDeck({ preserveCurrent: true });
+    renderTestResults();
+    showToast(`${ids.length} ${ids.length === 1 ? "Karte wurde" : "Karten wurden"} zu „Noch üben“ hinzugefügt.`);
+  }
+
+  function chooseNewTest() {
+    stopPronunciation();
+    testState.phase = "setup";
+    testState.questions = [];
+    testState.results = [];
+    testState.summary = null;
+    renderTestView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function cancelTest() {
+    if (testState.results.length && !window.confirm("Diesen Test wirklich beenden? Das unvollständige Ergebnis wird nicht gespeichert.")) return;
+    chooseNewTest();
   }
 
   function normalizeSearch(value) {
@@ -768,7 +1429,7 @@
   function exportProgress() {
     const file = {
       app: "Aspekte Beruf Lernkarten",
-      version: 2,
+      version: 3,
       exportedAt: new Date().toISOString(),
       vocabularyCount: dataset.meta.total,
       payload: store,
@@ -793,7 +1454,9 @@
       state.chapter = store.prefs.chapter;
       state.direction = store.prefs.direction === "meaning" ? "meaning" : "german";
       state.statusFilter = normalizeStudyFilter(store.prefs.statusFilter);
-      state.view = store.prefs.view === "list" ? "list" : "cards";
+      state.view = ["cards", "list", "test"].includes(store.prefs.view) ? store.prefs.view : "cards";
+      testState.config = { ...store.tests.preferences };
+      testState.phase = "setup";
       state.shuffled = false;
       applyTheme();
       setView(state.view, false);
@@ -988,6 +1651,7 @@
     });
     elements.cardsTab.addEventListener("click", () => setView("cards"));
     elements.listTab.addEventListener("click", () => setView("list"));
+    elements.testTab.addEventListener("click", () => setView("test"));
     elements.directionSelect.addEventListener("change", (event) => {
       state.direction = event.target.value === "meaning" ? "meaning" : "german";
       state.flipped = false;
@@ -1009,12 +1673,13 @@
     });
     elements.flashcard.addEventListener("click", (event) => {
       if (Date.now() < suppressCardClickUntil) return;
-      if (!event.target.closest("button")) flipCard();
+      if (!event.target.closest("button, a")) flipCard();
     });
     elements.flashcard.addEventListener("touchstart", handleCardTouchStart, { passive: true });
     elements.flashcard.addEventListener("touchend", handleCardTouchEnd, { passive: true });
     elements.flashcard.addEventListener("touchcancel", handleCardTouchCancel, { passive: true });
     elements.flashcard.addEventListener("keydown", (event) => {
+      if (event.target.closest("button, a, input, select, textarea")) return;
       if (event.key === "Enter") {
         event.preventDefault();
         flipCard();
@@ -1050,6 +1715,28 @@
       if (action.dataset.action === "favorite") toggleListFavorite(row.dataset.wordId);
       if (action.dataset.action === "study") openWordFromList(row.dataset.wordId);
     });
+    elements.testSetupForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      startTest();
+    });
+    [elements.testStatusSelect, elements.testScopeSelect, elements.testLengthSelect, elements.testModeSelect, elements.testFeedbackSelect].forEach((select) => {
+      select.addEventListener("change", updateTestConfig);
+    });
+    elements.testAudioButton.addEventListener("click", () => {
+      const question = testState.questions[testState.currentIndex];
+      if (question) playPronunciation(question.word.id, elements.testAudioButton);
+    });
+    elements.testSubmitButton.addEventListener("click", submitTestAnswer);
+    elements.testAnswerInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        submitTestAnswer();
+      }
+    });
+    elements.testCancelButton.addEventListener("click", cancelTest);
+    elements.testRetestButton.addEventListener("click", retestMistakes);
+    elements.testMoveMistakesButton.addEventListener("click", moveTestMistakesToLearning);
+    elements.testNewButton.addEventListener("click", chooseNewTest);
     elements.resetProgressButton.addEventListener("click", resetProgress);
     elements.exportProgressButton.addEventListener("click", exportProgress);
     elements.importProgressButton.addEventListener("click", () => elements.progressFileInput.click());
