@@ -11,11 +11,13 @@
   const THEME_MODE_VERSION = 2;
   const VALID_STATUSES = new Set(["learning", "mastered"]);
   const TEST_MODES = new Set(["mixed", "write", "choice", "listening", "grammar", "reverse"]);
+  const TEST_CARD_SELECTIONS = new Set(["mastered", "learning", "both", "verified", "due", "all"]);
   const TEST_HISTORY_LIMIT = 30;
+  const MASTERY_INTERVAL_DAYS = [1, 3, 7, 14, 30];
   const TEST_MODE_LABELS = {
     mixed: "Gemischter Test",
-    write: "Deutsch schreiben",
-    choice: "Multiple Choice",
+    write: "Deutsch auswählen",
+    choice: "Bedeutung auswählen",
     listening: "Hörtest",
     grammar: "Grammatik",
     reverse: "Bedeutung schreiben",
@@ -23,6 +25,7 @@
   const PRONUNCIATION_VOICE = "de-DE-ConradNeural";
   const PRONUNCIATION_BASE_PATH = `./assets/audio/${PRONUNCIATION_VOICE}`;
   const wordIds = new Set(dataset.words.map((word) => word.id));
+  const wordMap = new Map(dataset.words.map((word) => [word.id, word]));
   const books = Array.isArray(dataset.meta.books) ? dataset.meta.books : [];
   const bookMap = new Map(books.map((book) => [book.id, book]));
   const defaultBookId = bookMap.has("beruf-b2") ? "beruf-b2" : books[0]?.id;
@@ -41,6 +44,7 @@
     sidebarScopeName: document.getElementById("sidebarScopeName"),
     scopeCount: document.getElementById("scopeCount"),
     scopeMastered: document.getElementById("scopeMastered"),
+    scopeVerified: document.getElementById("scopeVerified"),
     scopePercent: document.getElementById("scopePercent"),
     masteredTotal: document.getElementById("masteredTotal"),
     overallProgressBar: document.getElementById("overallProgressBar"),
@@ -48,6 +52,7 @@
     courseNew: document.getElementById("courseNew"),
     courseLearning: document.getElementById("courseLearning"),
     courseCompleted: document.getElementById("courseCompleted"),
+    courseVerified: document.getElementById("courseVerified"),
     courseStreak: document.getElementById("courseStreak"),
     courseStreakUnit: document.getElementById("courseStreakUnit"),
     overallTotal: document.getElementById("overallTotal"),
@@ -78,6 +83,7 @@
     backPrimary: document.getElementById("backPrimary"),
     backUrdu: document.getElementById("backUrdu"),
     grammarStrip: document.getElementById("grammarStrip"),
+    masteryNote: document.getElementById("masteryNote"),
     collocationText: document.getElementById("collocationText"),
     exampleText: document.getElementById("exampleText"),
     translateCollocationButton: document.getElementById("translateCollocationButton"),
@@ -143,6 +149,7 @@
     testCorrectCount: document.getElementById("testCorrectCount"),
     testAlmostCount: document.getElementById("testAlmostCount"),
     testIncorrectCount: document.getElementById("testIncorrectCount"),
+    testMasterySummary: document.getElementById("testMasterySummary"),
     testMistakesList: document.getElementById("testMistakesList"),
     testRetestButton: document.getElementById("testRetestButton"),
     testMoveMistakesButton: document.getElementById("testMoveMistakesButton"),
@@ -248,7 +255,7 @@
     const source = candidate && typeof candidate === "object" ? candidate : {};
     const rawPreferences = source.preferences && typeof source.preferences === "object" ? source.preferences : {};
     const preferences = { ...defaultTestPreferences, ...rawPreferences };
-    if (!["mastered", "learning", "both", "all"].includes(preferences.status)) preferences.status = "mastered";
+    if (!TEST_CARD_SELECTIONS.has(preferences.status)) preferences.status = "mastered";
     if (!["chapter", "book", "all"].includes(preferences.scope)) preferences.scope = "chapter";
     if (!["10", "20", "50", "all"].includes(String(preferences.length))) preferences.length = "20";
     preferences.length = String(preferences.length);
@@ -277,10 +284,35 @@
           almost: Math.max(0, Number(stats.almost) || 0),
           incorrect: Math.max(0, Number(stats.incorrect) || 0),
           lastTested: String(stats.lastTested || ""),
+          mastery: normalizeMastery(stats.mastery),
         };
       }
     }
     return { preferences, history, cardStats };
+  }
+
+  function normalizeMastery(candidate) {
+    const source = candidate && typeof candidate === "object" ? candidate : {};
+    const stage = Math.max(0, Math.min(5, Math.floor(Number(source.stage) || 0)));
+    const correctDays = Array.isArray(source.correctDays)
+      ? [...new Set(source.correctDays.map(String).filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort().slice(-20)
+      : [];
+    const modes = Array.isArray(source.modes)
+      ? [...new Set(source.modes.filter((mode) => TEST_MODES.has(mode) && mode !== "mixed"))]
+      : [];
+    const recentQualities = Array.isArray(source.recentQualities)
+      ? source.recentQualities.filter((quality) => ["correct", "almost", "incorrect"].includes(quality)).slice(-2)
+      : [];
+    return {
+      stage,
+      correctDays,
+      modes,
+      recentQualities,
+      nextReviewDate: /^\d{4}-\d{2}-\d{2}$/.test(String(source.nextReviewDate || "")) ? String(source.nextReviewDate) : "",
+      lastAttemptDate: /^\d{4}-\d{2}-\d{2}$/.test(String(source.lastAttemptDate || "")) ? String(source.lastAttemptDate) : "",
+      articleEvidence: source.articleEvidence === true,
+      verifiedAt: String(source.verifiedAt || ""),
+    };
   }
 
   function loadStore() {
@@ -342,7 +374,33 @@
     return VALID_STATUSES.has(getRecord(id).status) ? getRecord(id).status : "new";
   }
 
+  function getMastery(id) {
+    return normalizeMastery(store.tests.cardStats[id]?.mastery);
+  }
+
+  function masteryQualifies(mastery, word) {
+    const hasTwoRecentCorrect = mastery.recentQualities.length === 2 && mastery.recentQualities.every((quality) => quality === "correct");
+    const hasArticleEvidence = !word?.article || mastery.articleEvidence;
+    return mastery.stage >= 3 && mastery.correctDays.length >= 3 && mastery.modes.length >= 2 && hasTwoRecentCorrect && hasArticleEvidence;
+  }
+
+  function isVerifiedMastery(id) {
+    if (getStatus(id) !== "mastered") return false;
+    const word = wordMap.get(id);
+    return masteryQualifies(getMastery(id), word);
+  }
+
+  function getDisplayStatus(id) {
+    return isVerifiedMastery(id) ? "verified" : getStatus(id);
+  }
+
+  function isMasteryReviewDue(id, date = new Date()) {
+    const mastery = getMastery(id);
+    return mastery.stage > 0 && Boolean(mastery.nextReviewDate && mastery.nextReviewDate <= localDateKey(date));
+  }
+
   function statusLabel(status) {
+    if (status === "verified") return "Beherrscht";
     if (status === "mastered") return "Erledigt";
     if (status === "learning") return "Noch üben";
     return "Neu";
@@ -350,7 +408,7 @@
 
   function normalizeStudyFilter(filter) {
     if (filter === "all") return "open";
-    return ["open", "new", "learning", "mastered", "favorite"].includes(filter) ? filter : "open";
+    return ["open", "new", "learning", "mastered", "verified", "favorite"].includes(filter) ? filter : "open";
   }
 
   function getScopeWords() {
@@ -364,7 +422,8 @@
     if (filter === "open") return getStatus(word.id) !== "mastered";
     if (filter === "new") return getStatus(word.id) === "new";
     if (filter === "learning") return getStatus(word.id) === "learning";
-    if (filter === "mastered") return getStatus(word.id) === "mastered";
+    if (filter === "mastered") return getStatus(word.id) === "mastered" && !isVerifiedMastery(word.id);
+    if (filter === "verified") return isVerifiedMastery(word.id);
     return true;
   }
 
@@ -416,7 +475,7 @@
 
   function renderStudyControlsSummary() {
     const directionLabel = state.direction === "meaning" ? "Bedeutung → Deutsch" : "Deutsch → Bedeutung";
-    const filterLabels = { open: "Offen", new: "Neu", learning: "Üben", mastered: "Erledigt", favorite: "★ Favoriten" };
+    const filterLabels = { open: "Offen", new: "Neu", learning: "Üben", mastered: "Erledigt", verified: "Beherrscht", favorite: "★ Favoriten" };
     elements.studyControlsSummary.textContent = `${directionLabel} · ${filterLabels[state.statusFilter] || "Offen"}`;
   }
 
@@ -441,44 +500,54 @@
   }
 
   function renderStats() {
-    const totalMastered = dataset.words.filter((word) => getStatus(word.id) === "mastered").length;
+    const totalCompleted = dataset.words.filter((word) => getStatus(word.id) === "mastered").length;
+    const totalVerified = dataset.words.filter((word) => isVerifiedMastery(word.id)).length;
+    const totalMastered = totalCompleted - totalVerified;
     const totalLearning = dataset.words.filter((word) => getStatus(word.id) === "learning").length;
-    const totalNew = dataset.words.length - totalMastered - totalLearning;
+    const totalNew = dataset.words.length - totalCompleted - totalLearning;
     const scopeWords = getScopeWords();
-    const scopeMastered = scopeWords.filter((word) => getStatus(word.id) === "mastered").length;
-    const scopePercent = scopeWords.length ? Math.round((scopeMastered / scopeWords.length) * 100) : 0;
-    const totalPercentExact = (totalMastered / dataset.words.length) * 100;
-    const totalPercent = totalMastered > 0 && totalPercentExact < 1 ? Number(totalPercentExact.toFixed(1)) : Math.round(totalPercentExact);
-    elements.masteredTotal.textContent = String(totalMastered);
+    const scopeCompleted = scopeWords.filter((word) => getStatus(word.id) === "mastered").length;
+    const scopeVerified = scopeWords.filter((word) => isVerifiedMastery(word.id)).length;
+    const scopeMastered = scopeCompleted - scopeVerified;
+    const scopePercent = scopeWords.length ? Math.round((scopeCompleted / scopeWords.length) * 100) : 0;
+    const totalPercentExact = (totalCompleted / dataset.words.length) * 100;
+    const totalPercent = totalCompleted > 0 && totalPercentExact < 1 ? Number(totalPercentExact.toFixed(1)) : Math.round(totalPercentExact);
+    elements.masteredTotal.textContent = String(totalCompleted);
     elements.overallProgressBar.style.width = `${totalPercent}%`;
     elements.coursePercent.textContent = `${totalPercent}%`;
     elements.courseNew.textContent = String(totalNew);
     elements.courseLearning.textContent = String(totalLearning);
     elements.courseCompleted.textContent = String(totalMastered);
+    elements.courseVerified.textContent = String(totalVerified);
     elements.overallTotal.textContent = String(dataset.words.length);
     const streak = Number(store.activity.streak) || 0;
     elements.courseStreak.textContent = String(streak);
     elements.courseStreakUnit.textContent = streak === 1 ? "Tag" : "Tage";
     elements.scopeCount.textContent = String(scopeWords.length);
     elements.scopeMastered.textContent = String(scopeMastered);
+    elements.scopeVerified.textContent = String(scopeVerified);
     elements.scopePercent.textContent = `${scopePercent}%`;
   }
 
   function renderChapters() {
     elements.chapterNav.innerHTML = books.map((book) => {
       const bookWords = dataset.words.filter((word) => word.bookId === book.id);
-      const bookMastered = bookWords.filter((word) => getStatus(word.id) === "mastered").length;
-      const bookPercent = book.count ? Math.round((bookMastered / book.count) * 100) : 0;
+      const bookCompleted = bookWords.filter((word) => getStatus(word.id) === "mastered").length;
+      const bookVerified = bookWords.filter((word) => isVerifiedMastery(word.id)).length;
+      const bookMastered = bookCompleted - bookVerified;
+      const bookPercent = book.count ? Math.round((bookCompleted / book.count) * 100) : 0;
       const activeBook = state.bookId === book.id;
       const chapters = book.chapters.map((chapter) => {
         const words = bookWords.filter((word) => word.chapter === chapter.number);
-        const mastered = words.filter((word) => getStatus(word.id) === "mastered").length;
-        const percent = chapter.count ? Math.round((mastered / chapter.count) * 100) : 0;
+        const completed = words.filter((word) => getStatus(word.id) === "mastered").length;
+        const verified = words.filter((word) => isVerifiedMastery(word.id)).length;
+        const mastered = completed - verified;
+        const percent = chapter.count ? Math.round((completed / chapter.count) * 100) : 0;
         const active = activeBook && state.chapter === chapter.number;
         return `
           <button class="chapter-button${active ? " is-active" : ""}" type="button" data-book="${escapeHtml(book.id)}" data-chapter="${chapter.number}" aria-current="${active ? "page" : "false"}">
             <span class="chapter-number">${String(chapter.number).padStart(2, "0")}</span>
-            <span class="chapter-copy"><strong>${escapeHtml(chapter.title)}</strong><span>${chapter.count} Karten · ${mastered} erledigt</span></span>
+            <span class="chapter-copy"><strong>${escapeHtml(chapter.title)}</strong><span>${chapter.count} Karten · ${mastered} erledigt · ${verified} beherrscht</span></span>
             <span class="chapter-percent">${percent}%</span>
           </button>`;
       }).join("");
@@ -486,7 +555,7 @@
       return `
         <details class="book-group"${activeBook ? " open" : ""}>
           <summary class="book-summary">
-            <span class="book-summary__copy"><strong>${escapeHtml(book.title)}</strong><span>${book.count} Karten · ${bookMastered} erledigt</span></span>
+            <span class="book-summary__copy"><strong>${escapeHtml(book.title)}</strong><span>${book.count} Karten · ${bookMastered} erledigt · ${bookVerified} beherrscht</span></span>
             <span class="book-summary__percent">${bookPercent}%</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
           </summary>
@@ -516,8 +585,9 @@
     }
 
     const status = getStatus(word.id);
+    const displayStatus = getDisplayStatus(word.id);
     elements.deckPosition.textContent = `Karte ${state.currentIndex + 1} von ${state.deck.length}`;
-    elements.deckStatus.textContent = statusLabel(status);
+    elements.deckStatus.textContent = statusLabel(displayStatus);
     elements.deckProgressBar.style.width = `${((state.currentIndex + 1) / state.deck.length) * 100}%`;
     const book = bookMap.get(word.bookId);
     elements.frontTags.innerHTML = [
@@ -544,8 +614,12 @@
     updateTranslationLink(elements.translateCollocationButton, word.collocation, "Kollokation");
     updateTranslationLink(elements.translateExampleButton, word.example, "Beispielsatz");
     elements.grammarStrip.innerHTML = grammarChips(word).join("");
-    elements.cardStatusChip.textContent = statusLabel(status);
-    elements.cardStatusChip.dataset.status = status;
+    elements.cardStatusChip.textContent = statusLabel(displayStatus);
+    elements.cardStatusChip.dataset.status = displayStatus;
+    const masteryText = masteryProgressText(word.id);
+    elements.cardStatusChip.title = masteryText;
+    elements.masteryNote.textContent = masteryText;
+    elements.masteryNote.dataset.status = displayStatus;
     const isMastered = status === "mastered";
     elements.ratingPrompt.textContent = isMastered ? "Möchtest du dieses Wort wieder in den Lernstapel aufnehmen?" : "Wie gut kanntest du die Antwort?";
     elements.learningButtonLabel.textContent = isMastered ? "Wieder lernen" : "Noch üben";
@@ -591,6 +665,13 @@
       elements.clearFilterButton.dataset.targetFilter = "open";
       return;
     }
+    if (state.statusFilter === "verified") {
+      elements.emptyStateTitle.textContent = "Noch kein Wort ist sicher beherrscht.";
+      elements.emptyStateText.textContent = "Dafür brauchst du drei exakt richtige Antworten an verschiedenen Tagen und mindestens zwei Testarten.";
+      elements.clearFilterButton.textContent = "Offene Karten lernen";
+      elements.clearFilterButton.dataset.targetFilter = "open";
+      return;
+    }
     elements.emptyStateTitle.textContent = "Hier ist gerade keine Karte.";
     elements.emptyStateText.textContent = "Ändere den Filter oder wähle ein anderes Kapitel.";
     elements.clearFilterButton.textContent = "Offene Karten zeigen";
@@ -607,6 +688,34 @@
       ["Kasus / Hilfsverb", word.caseAuxiliary],
     ].filter(([, value]) => value);
     return items.map(([label, value]) => `<span class="grammar-chip"><strong>${escapeHtml(label)}:</strong>${escapeHtml(value)}</span>`);
+  }
+
+  function masteryProgressText(id, masteryOverride = null) {
+    const word = wordMap.get(id);
+    const mastery = masteryOverride ? normalizeMastery(masteryOverride) : getMastery(id);
+    if (masteryQualifies(mastery, word)) {
+      const due = mastery.nextReviewDate && mastery.nextReviewDate <= localDateKey(new Date());
+      return due
+        ? "Beherrscht · Wiederholung jetzt fällig"
+        : `Beherrscht · nächste Wiederholung ${formatDateKey(mastery.nextReviewDate)}`;
+    }
+    const articlePart = word?.article ? ` · Artikel ${mastery.articleEvidence ? "bestätigt" : "noch offen"}` : "";
+    const duePart = mastery.stage > 0 && mastery.nextReviewDate
+      ? mastery.nextReviewDate <= localDateKey(new Date()) ? " · Wiederholung fällig" : ` · weiter ab ${formatDateKey(mastery.nextReviewDate)}`
+      : "";
+    return `Lernnachweis: ${Math.min(mastery.stage, 3)}/3 Tage · ${Math.min(mastery.modes.length, 2)}/2 Testarten${articlePart}${duePart}`;
+  }
+
+  function formatDateKey(value) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return "noch nicht geplant";
+    const [year, month, day] = value.split("-").map(Number);
+    return new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(year, month - 1, day));
+  }
+
+  function clearMasteryProgress(id) {
+    const stats = store.tests.cardStats[id];
+    if (!stats) return;
+    stats.mastery = normalizeMastery(null);
   }
 
   function setFlipped(flipped, announce = true) {
@@ -658,6 +767,7 @@
     if (!word || !VALID_STATUSES.has(status)) return;
     const record = { ...getRecord(word.id), status, lastReviewed: new Date().toISOString() };
     store.cards[word.id] = record;
+    if (status === "learning") clearMasteryProgress(word.id);
     recordActivity();
     saveStore();
     showToast(status === "mastered" ? "Als erledigt markiert und aus dem Lernstapel entfernt." : "Wieder in den Lernstapel aufgenommen.");
@@ -792,7 +902,7 @@
   }
 
   function setStatusFilter(filter) {
-    if (!["open", "new", "learning", "mastered", "favorite"].includes(filter)) return;
+    if (!["open", "new", "learning", "mastered", "verified", "favorite"].includes(filter)) return;
     state.statusFilter = filter;
     state.shuffled = false;
     rebuildDeck();
@@ -834,6 +944,7 @@
     }
     elements.wordTableBody.innerHTML = words.map((word) => {
       const status = getStatus(word.id);
+      const displayStatus = getDisplayStatus(word.id);
       const record = getRecord(word.id);
       const grammar = [word.cefr, word.wordType, word.article ? `Artikel: ${word.article}` : "", word.plural ? `Plural: ${word.plural}` : ""].filter(Boolean);
       const statusAction = status === "mastered" ? "Wieder in den Lernstapel aufnehmen" : "Als erledigt markieren";
@@ -842,7 +953,7 @@
           <td class="german-cell"><strong>${escapeHtml(word.german)}</strong><span>${escapeHtml(bookMap.get(word.bookId)?.shortTitle || "Aspekte Beruf")} · Kapitel ${word.chapter} · ${escapeHtml(word.collocation || "")}</span></td>
           <td class="meaning-cell"><strong>${escapeHtml(word.english)}</strong><span class="urdu-inline" dir="rtl">${escapeHtml(word.urdu)}</span></td>
           <td class="grammar-cell"><strong>${escapeHtml(grammar.slice(0, 2).join(" · "))}</strong><span>${escapeHtml(grammar.slice(2).join(" · "))}</span></td>
-          <td><button class="status-button" type="button" data-action="cycle-status" data-status="${status}" aria-label="${escapeHtml(statusAction)}: ${escapeHtml(word.german)}" title="${escapeHtml(statusAction)}">${statusLabel(status)}</button></td>
+          <td><button class="status-button" type="button" data-action="cycle-status" data-status="${displayStatus}" aria-label="${escapeHtml(statusAction)}: ${escapeHtml(word.german)}" title="${escapeHtml(masteryProgressText(word.id))}">${statusLabel(displayStatus)}</button></td>
           <td><div class="table-actions"><button class="table-action-button${record.favorite ? " is-favorite" : ""}" type="button" data-action="favorite" aria-label="Favorit umschalten" title="Favorit">★</button><button class="table-action-button" type="button" data-action="study" aria-label="Diese Karte lernen" title="Als Lernkarte öffnen">→</button></div></td>
         </tr>`;
     }).join("");
@@ -884,6 +995,8 @@
       mastered: "erledigten",
       learning: "noch zu übenden",
       both: "erledigten und noch zu übenden",
+      verified: "beherrschten",
+      due: "zur Wiederholung fälligen",
       all: "ungefilterten",
     };
     if (candidates.length) {
@@ -891,7 +1004,12 @@
       elements.testAvailability.innerHTML = `<strong>${questionCount} ${questionCount === 1 ? "Frage" : "Fragen"}</strong><span>aus ${candidates.length} ${statusDescriptions[testState.config.status]} Karten verfügbar</span>`;
     } else {
       elements.testAvailability.dataset.state = "empty";
-      elements.testAvailability.innerHTML = `<strong>Keine passenden Karten</strong><span>${testState.config.status === "mastered" ? "Markiere zuerst Wörter als erledigt oder ändere die Kartenauswahl." : "Ändere Status, Umfang oder Testmodus."}</span>`;
+      const emptyHint = testState.config.status === "mastered"
+        ? "Markiere zuerst Wörter als erledigt oder ändere die Kartenauswahl."
+        : testState.config.status === "due"
+          ? "Im gewählten Umfang ist gerade keine Wiederholung fällig."
+          : "Ändere Status, Umfang oder Testmodus.";
+      elements.testAvailability.innerHTML = `<strong>Keine passenden Karten</strong><span>${emptyHint}</span>`;
     }
     elements.testStartButton.disabled = candidates.length === 0;
     renderTestHistory();
@@ -899,7 +1017,7 @@
 
   function readTestConfig() {
     return {
-      status: ["mastered", "learning", "both", "all"].includes(elements.testStatusSelect.value) ? elements.testStatusSelect.value : "mastered",
+      status: TEST_CARD_SELECTIONS.has(elements.testStatusSelect.value) ? elements.testStatusSelect.value : "mastered",
       scope: ["chapter", "book", "all"].includes(elements.testScopeSelect.value) ? elements.testScopeSelect.value : "all",
       length: ["10", "20", "50", "all"].includes(elements.testLengthSelect.value) ? elements.testLengthSelect.value : "20",
       mode: TEST_MODES.has(elements.testModeSelect.value) ? elements.testModeSelect.value : "mixed",
@@ -922,8 +1040,11 @@
 
   function getTestCandidates(config) {
     return getTestScopeWords(config.scope).filter((word) => {
-      const status = getStatus(word.id);
-      const statusMatches = config.status === "all" || (config.status === "both" ? status === "mastered" || status === "learning" : status === config.status);
+      const status = getDisplayStatus(word.id);
+      const statusMatches = config.status === "all"
+        || config.status === "due" && isMasteryReviewDue(word.id)
+        || config.status === "both" && (status === "mastered" || status === "learning")
+        || config.status === status;
       if (!statusMatches) return false;
       return config.mode !== "grammar" || getGrammarTestFields(word).length > 0;
     });
@@ -1013,14 +1134,13 @@
     return {
       word,
       mode: "write",
-      prompt: "Wie heißt das auf Deutsch?",
+      prompt: "Welches deutsche Wort passt?",
       cue: word.english,
       urdu: word.urdu,
-      answerType: "text",
-      answerLabel: "Deutsche Antwort",
-      placeholder: "Deutsches Wort mit Artikel eingeben …",
+      answerType: "choice",
       answers: germanAnswerVariants(word.german),
       correctAnswer: word.german,
+      options: buildGermanOptions(word, distractorPool),
     };
   }
 
@@ -1070,6 +1190,24 @@
       for (const candidate of shuffleArray([...tier])) {
         if (!candidate.english || options.includes(candidate.english)) continue;
         options.push(candidate.english);
+        if (options.length === 4) return shuffleArray(options);
+      }
+    }
+    return shuffleArray(options);
+  }
+
+  function buildGermanOptions(word, pool) {
+    const tiers = [
+      pool.filter((item) => item.id !== word.id && item.chapter === word.chapter && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && item.chapter === word.chapter),
+      dataset.words.filter((item) => item.id !== word.id),
+    ];
+    const options = [word.german];
+    for (const tier of tiers) {
+      for (const candidate of shuffleArray([...tier])) {
+        if (!candidate.german || options.includes(candidate.german)) continue;
+        options.push(candidate.german);
         if (options.length === 4) return shuffleArray(options);
       }
     }
@@ -1152,10 +1290,15 @@
     elements.testFeedbackTitle.textContent = copy.title;
     elements.testFeedbackText.textContent = copy.text;
     const grammar = grammarChips(question.word).join("");
+    const projectedMastery = buildUpdatedMastery(getMastery(question.word.id), result, question.word, new Date().toISOString());
+    const masteryText = result.quality === "incorrect"
+      ? "Lernnachweis zurückgesetzt · die Karte geht zu „Noch üben“."
+      : masteryProgressText(question.word.id, projectedMastery);
     elements.testFeedbackDetails.innerHTML = `
       <div><span>Deine Antwort</span><strong>${escapeHtml(result.answer)}</strong></div>
       <div><span>Richtige Antwort</span><strong>${escapeHtml(question.correctAnswer)}</strong></div>
-      <div class="test-feedback-word"><span>${escapeHtml(question.word.german)} · ${escapeHtml(question.word.english)}</span>${grammar ? `<div class="grammar-strip">${grammar}</div>` : ""}</div>`;
+      <div class="test-feedback-word"><span>${escapeHtml(question.word.german)} · ${escapeHtml(question.word.english)}</span>${grammar ? `<div class="grammar-strip">${grammar}</div>` : ""}</div>
+      <div class="test-feedback-mastery"><span>Beherrschungsnachweis</span><strong>${escapeHtml(masteryText)}</strong></div>`;
   }
 
   function submitTestAnswer() {
@@ -1184,6 +1327,7 @@
       answer,
       correctAnswer: question.correctAnswer,
       quality,
+      grammarField: question.grammarField || "",
     };
     if (testState.config.feedback === "end") advanceTest();
     else renderTestQuestion();
@@ -1243,6 +1387,51 @@
     return previous[right.length];
   }
 
+  function addDaysToDateKey(dateKey, days) {
+    const [year, month, day] = dateKey.split("-").map(Number);
+    const date = new Date(year, month - 1, day);
+    date.setDate(date.getDate() + days);
+    return localDateKey(date);
+  }
+
+  function buildUpdatedMastery(currentMastery, result, word, attemptedAt) {
+    const mastery = normalizeMastery(currentMastery);
+    const attemptDate = new Date(attemptedAt);
+    const today = localDateKey(Number.isNaN(attemptDate.getTime()) ? new Date() : attemptDate);
+    mastery.lastAttemptDate = today;
+    mastery.recentQualities = [...mastery.recentQualities, result.quality].slice(-2);
+
+    if (result.quality === "incorrect") {
+      return {
+        ...normalizeMastery(null),
+        recentQualities: ["incorrect"],
+        lastAttemptDate: today,
+      };
+    }
+
+    if (result.quality === "almost") {
+      mastery.verifiedAt = "";
+      return mastery;
+    }
+
+    if (TEST_MODES.has(result.mode) && result.mode !== "mixed" && !mastery.modes.includes(result.mode)) mastery.modes.push(result.mode);
+    const provesArticle = result.mode === "write" || result.mode === "listening" || result.mode === "grammar" && result.grammarField === "Artikel";
+    if (word.article && provesArticle) mastery.articleEvidence = true;
+
+    const alreadyCountedToday = mastery.correctDays.includes(today);
+    const reviewIsDue = mastery.stage === 0 || !mastery.nextReviewDate || today >= mastery.nextReviewDate;
+    if (!alreadyCountedToday && reviewIsDue) {
+      mastery.stage = Math.min(5, mastery.stage + 1);
+      mastery.correctDays.push(today);
+      mastery.correctDays = [...new Set(mastery.correctDays)].sort().slice(-20);
+      const interval = MASTERY_INTERVAL_DAYS[Math.min(mastery.stage - 1, MASTERY_INTERVAL_DAYS.length - 1)];
+      mastery.nextReviewDate = addDaysToDateKey(today, interval);
+    }
+
+    if (masteryQualifies(mastery, word) && !mastery.verifiedAt) mastery.verifiedAt = attemptedAt;
+    return mastery;
+  }
+
   function finishTest() {
     if (!testState.results.length) {
       testState.phase = "setup";
@@ -1253,7 +1442,7 @@
     const almost = testState.results.filter((result) => result.quality === "almost").length;
     const incorrect = testState.results.filter((result) => result.quality === "incorrect").length;
     const percent = Math.round(((correct + almost * 0.5) / testState.results.length) * 100);
-    testState.summary = { correct, almost, incorrect, percent, count: testState.results.length };
+    testState.summary = { correct, almost, incorrect, percent, count: testState.results.length, newlyVerified: 0, returnedToLearning: 0, lostVerification: 0 };
     const completedAt = new Date().toISOString();
     store.tests.history.unshift({
       id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -1268,15 +1457,32 @@
     });
     store.tests.history = store.tests.history.slice(0, TEST_HISTORY_LIMIT);
     for (const result of testState.results) {
-      const stats = store.tests.cardStats[result.wordId] || { attempts: 0, correct: 0, almost: 0, incorrect: 0, lastTested: "" };
+      const word = wordMap.get(result.wordId);
+      if (!word) continue;
+      const stats = store.tests.cardStats[result.wordId] || { attempts: 0, correct: 0, almost: 0, incorrect: 0, lastTested: "", mastery: normalizeMastery(null) };
+      const wasVerified = isVerifiedMastery(result.wordId);
+      const previousStatus = getStatus(result.wordId);
       stats.attempts += 1;
       stats[result.quality] += 1;
       stats.lastTested = completedAt;
+      stats.mastery = buildUpdatedMastery(stats.mastery, result, word, completedAt);
       store.tests.cardStats[result.wordId] = stats;
+
+      const nowQualifies = masteryQualifies(stats.mastery, word);
+      if (result.quality === "incorrect") {
+        store.cards[result.wordId] = { ...getRecord(result.wordId), status: "learning", lastReviewed: completedAt };
+        if (previousStatus !== "learning") testState.summary.returnedToLearning += 1;
+      } else if (nowQualifies) {
+        store.cards[result.wordId] = { ...getRecord(result.wordId), status: "mastered", lastReviewed: completedAt };
+        if (!wasVerified) testState.summary.newlyVerified += 1;
+      } else if (wasVerified) {
+        testState.summary.lostVerification += 1;
+      }
     }
     recordActivity();
-    saveStore();
     testState.phase = "results";
+    saveStore();
+    rebuildDeck({ preserveCurrent: true });
     renderTestView();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -1296,9 +1502,15 @@
     elements.testCorrectCount.textContent = String(summary.correct);
     elements.testAlmostCount.textContent = String(summary.almost);
     elements.testIncorrectCount.textContent = String(summary.incorrect);
+    const masteryMessages = [];
+    if (summary.newlyVerified) masteryMessages.push(`${summary.newlyVerified} ${summary.newlyVerified === 1 ? "Wort ist jetzt" : "Wörter sind jetzt"} beherrscht`);
+    if (summary.returnedToLearning) masteryMessages.push(`${summary.returnedToLearning} ${summary.returnedToLearning === 1 ? "Wort wurde" : "Wörter wurden"} automatisch zu „Noch üben“ verschoben`);
+    if (summary.lostVerification) masteryMessages.push(`${summary.lostVerification} ${summary.lostVerification === 1 ? "Wort braucht" : "Wörter brauchen"} wieder exakte Bestätigung`);
+    elements.testMasterySummary.textContent = masteryMessages.length ? masteryMessages.join(" · ") : "Der Beherrschungsnachweis wurde mit diesem Test aktualisiert.";
     elements.testRetestButton.disabled = weakResults.length === 0;
-    elements.testMoveMistakesButton.disabled = weakResults.length === 0 || testState.mistakesMoved;
-    elements.testMoveMistakesButton.textContent = testState.mistakesMoved ? "Zu „Noch üben“ hinzugefügt" : `Fehler zu „Noch üben“ (${weakResults.length})`;
+    const movableIds = [...new Set(weakResults.map((result) => result.wordId))].filter((id) => getStatus(id) !== "learning");
+    elements.testMoveMistakesButton.disabled = movableIds.length === 0 || testState.mistakesMoved;
+    elements.testMoveMistakesButton.textContent = testState.mistakesMoved ? "Zu „Noch üben“ hinzugefügt" : `Unsichere zu „Noch üben“ (${movableIds.length})`;
     if (!weakResults.length) {
       elements.testMistakesList.innerHTML = '<div class="test-perfect-result"><span aria-hidden="true">✓</span><strong>Keine Fehler</strong><p>Alle Antworten waren richtig.</p></div>';
       return;
@@ -1342,10 +1554,13 @@
   }
 
   function moveTestMistakesToLearning() {
-    const ids = [...new Set(testState.results.filter((result) => result.quality !== "correct").map((result) => result.wordId))];
+    const ids = [...new Set(testState.results.filter((result) => result.quality !== "correct").map((result) => result.wordId))].filter((id) => getStatus(id) !== "learning");
     if (!ids.length || testState.mistakesMoved) return;
     const reviewedAt = new Date().toISOString();
-    for (const id of ids) store.cards[id] = { ...getRecord(id), status: "learning", lastReviewed: reviewedAt };
+    for (const id of ids) {
+      store.cards[id] = { ...getRecord(id), status: "learning", lastReviewed: reviewedAt };
+      clearMasteryProgress(id);
+    }
     testState.mistakesMoved = true;
     recordActivity();
     saveStore();
@@ -1378,6 +1593,7 @@
     const record = { ...getRecord(wordId) };
     record.status = current === "mastered" ? "learning" : "mastered";
     record.lastReviewed = new Date().toISOString();
+    if (record.status === "learning") clearMasteryProgress(wordId);
     if (Object.keys(record).length) store.cards[wordId] = record;
     else delete store.cards[wordId];
     recordActivity();
@@ -1400,7 +1616,7 @@
     if (!word) return;
     state.bookId = word.bookId;
     state.chapter = word.chapter;
-    state.statusFilter = getStatus(word.id) === "mastered" ? "mastered" : "open";
+    state.statusFilter = isVerifiedMastery(word.id) ? "verified" : getStatus(word.id) === "mastered" ? "mastered" : "open";
     state.shuffled = false;
     state.deck = getScopeWords().filter((item) => matchesStudyFilter(item, state.statusFilter));
     state.currentIndex = state.deck.findIndex((item) => item.id === wordId);
@@ -1420,6 +1636,7 @@
       const favorite = getRecord(word.id).favorite === true;
       if (favorite) store.cards[word.id] = { favorite: true };
       else delete store.cards[word.id];
+      clearMasteryProgress(word.id);
     }
     saveStore();
     rebuildDeck();
@@ -1429,7 +1646,7 @@
   function exportProgress() {
     const file = {
       app: "Aspekte Beruf Lernkarten",
-      version: 3,
+      version: 4,
       exportedAt: new Date().toISOString(),
       vocabularyCount: dataset.meta.total,
       payload: store,

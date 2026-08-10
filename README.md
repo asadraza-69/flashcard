@@ -10,10 +10,12 @@ Eine vollständig statische Lernkarten-App für den Wortschatz aus **Aspekte Ber
 - Kollokationen und Beispielsätze
 - Eigene Übersetzungsschaltflächen für Kollokationen und Beispielsätze (Deutsch → Englisch über Google Translate)
 - Buch- und kapitelweises Lernen mit einklappbarer Navigation sowie Gesamtstapel
-- Filter für offene, neue, zu übende, erledigte und favorisierte Karten
+- Filter für offene, neue, zu übende, erledigte, beherrschte und favorisierte Karten
 - Erledigte Wörter verschwinden automatisch aus dem normalen Lernstapel und können über „Erledigt“ wieder aufgenommen werden
-- Vollständiger Testbereich mit gemischten Tests, Schreiben, Multiple Choice, Hörtest, Grammatik und Bedeutungsabfrage
-- Flexible Bewertung mit „Richtig“, „Fast richtig“ und „Falsch“, Testverlauf, Bestwert, Fehlerwiederholung und optionaler Rückgabe falscher Karten an „Noch üben“
+- Vollständiger Testbereich mit deutscher Wortauswahl, Bedeutungsauswahl, Hörtest, Grammatik und Bedeutungsabfrage
+- Flexible Bewertung mit „Richtig“, „Fast richtig“ und „Falsch“, Testverlauf, Bestwert, Fehlerwiederholung und optionaler Rückgabe fast richtiger Karten an „Noch üben“
+- Getrennter, testbasierter Status „Beherrscht“: drei exakt richtige Antworten an verschiedenen Tagen, mindestens zwei Testarten, die letzten zwei Antworten richtig und bei Nomen ein bestätigter Artikel
+- Fällige Wiederholungen nach einem 1-, 3-, 7-, 14- und 30-Tage-Plan; falsche Antworten setzen den Nachweis zurück und verschieben das Wort automatisch zu „Noch üben“
 - Suchbare Wortliste
 - Einheitliche, vorab erzeugte deutsche Aussprache mit der klaren männlichen Neuralstimme `de-DE-ConradNeural`
 - Dieselbe Aussprache auf iPhone, Android und Desktop, unabhängig von installierten Systemstimmen; bereits abgespielte Dateien werden offline zwischengespeichert
