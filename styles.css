@@ -1969,6 +1969,11 @@ a:focus-visible,
   line-height: 1.14;
 }
 
+.test-question-card[data-mode="sentence"] .test-question-cue {
+  font-size: clamp(24px, 3.5vw, 34px);
+  line-height: 1.32;
+}
+
 .test-question-urdu {
   margin: 9px 0 0;
   color: var(--ink-soft);
@@ -2756,6 +2761,10 @@ a:focus-visible,
 
   .test-question-prompt {
     margin-top: 31px;
+  }
+
+  .test-question-card[data-mode="sentence"] .test-question-cue {
+    font-size: clamp(21px, 6.5vw, 28px);
   }
 
   .test-choice-list,

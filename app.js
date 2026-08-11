@@ -10,22 +10,45 @@
   const STORAGE_KEY = "beruf-b2-flashcards-v1";
   const THEME_MODE_VERSION = 2;
   const VALID_STATUSES = new Set(["learning", "mastered"]);
-  const TEST_MODES = new Set(["mixed", "write", "choice", "listening", "grammar", "reverse"]);
+  const TEST_MODES = new Set(["mixed", "write", "choice", "listening", "grammar", "verbforms", "sentence"]);
+  const STORED_TEST_MODES = new Set([...TEST_MODES, "reverse"]);
   const TEST_CARD_SELECTIONS = new Set(["mastered", "learning", "both", "verified", "due", "all"]);
   const TEST_HISTORY_LIMIT = 30;
   const MASTERY_INTERVAL_DAYS = [1, 3, 7, 14, 30];
+  const ASSESSMENT_EVIDENCE_LABELS = {
+    meaning: "Bedeutung",
+    german: "deutsches Wort",
+    listening: "Hören & Schreiben",
+    sentenceChoice: "Satz-Auswahl",
+    sentenceWrite: "Satz schreiben",
+    article: "Artikel / Genus",
+    plural: "Plural",
+    preposition: "Präposition",
+    case: "Kasus",
+    auxiliary: "Hilfsverb",
+    preterite: "Präteritum",
+    perfect: "Perfekt",
+  };
+  const ASSESSMENT_EVIDENCE_KEYS = new Set(Object.keys(ASSESSMENT_EVIDENCE_LABELS));
+  const CLOZE_STOP_WORDS = new Set([
+    "aber", "als", "am", "an", "auf", "aus", "bei", "das", "dem", "den", "der", "des", "die", "ein", "eine", "einem", "einen", "einer", "eines", "er", "es", "für", "hat", "haben", "im", "in", "ist", "man", "mit", "oder", "sein", "sich", "sie", "und", "vom", "von", "war", "werden", "wird", "zu", "zum", "zur",
+  ]);
   const TEST_MODE_LABELS = {
-    mixed: "Gemischter Test",
+    mixed: "Adaptive Gesamtprüfung",
     write: "Deutsch auswählen",
     choice: "Bedeutung auswählen",
     listening: "Hörtest",
     grammar: "Grammatik",
-    reverse: "Bedeutung schreiben",
+    verbforms: "Präteritum & Perfekt",
+    sentence: "Beispielsatz ergänzen",
+    reverse: "Bedeutung schreiben (früher)",
   };
   const PRONUNCIATION_VOICE = "de-DE-ConradNeural";
   const PRONUNCIATION_BASE_PATH = `./assets/audio/${PRONUNCIATION_VOICE}`;
+  const duplicateAliases = dataset.meta.duplicateAliases && typeof dataset.meta.duplicateAliases === "object" ? dataset.meta.duplicateAliases : {};
   const wordIds = new Set(dataset.words.map((word) => word.id));
   const wordMap = new Map(dataset.words.map((word) => [word.id, word]));
+  const sentenceClozeCache = new Map();
   const books = Array.isArray(dataset.meta.books) ? dataset.meta.books : [];
   const bookMap = new Map(books.map((book) => [book.id, book]));
   const defaultBookId = bookMap.has("beruf-b2") ? "beruf-b2" : books[0]?.id;
@@ -251,6 +274,83 @@
     return prefs;
   }
 
+  function canonicalWordId(id) {
+    let current = String(id || "");
+    const visited = new Set();
+    while (duplicateAliases[current] && !visited.has(current)) {
+      visited.add(current);
+      current = String(duplicateAliases[current]);
+    }
+    return current;
+  }
+
+  function laterValue(left, right) {
+    const leftValue = String(left || "");
+    const rightValue = String(right || "");
+    return rightValue > leftValue ? rightValue : leftValue;
+  }
+
+  function earlierDateKey(left, right) {
+    const values = [left, right].map(String).filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value));
+    return values.length ? values.sort()[0] : "";
+  }
+
+  function normalizeCards(candidate) {
+    const cards = {};
+    if (!candidate || typeof candidate !== "object") return cards;
+    for (const [id, record] of Object.entries(candidate)) {
+      const canonicalId = canonicalWordId(id);
+      if (!wordIds.has(canonicalId) || !record || typeof record !== "object") continue;
+      const clean = {};
+      if (VALID_STATUSES.has(record.status)) clean.status = record.status;
+      if (record.favorite === true) clean.favorite = true;
+      if (Number.isFinite(Number(record.seen))) clean.seen = Math.max(0, Number(record.seen));
+      if (record.lastSeen) clean.lastSeen = String(record.lastSeen);
+      if (record.lastReviewed) clean.lastReviewed = String(record.lastReviewed);
+      if (!Object.keys(clean).length) continue;
+      const previous = cards[canonicalId] || {};
+      const statuses = [previous.status, clean.status].filter(Boolean);
+      cards[canonicalId] = {
+        ...(statuses.length ? { status: statuses.includes("learning") ? "learning" : "mastered" } : {}),
+        ...(previous.favorite || clean.favorite ? { favorite: true } : {}),
+        ...(previous.seen !== undefined || clean.seen !== undefined ? { seen: Math.max(Number(previous.seen) || 0, Number(clean.seen) || 0) } : {}),
+        ...(laterValue(previous.lastSeen, clean.lastSeen) ? { lastSeen: laterValue(previous.lastSeen, clean.lastSeen) } : {}),
+        ...(laterValue(previous.lastReviewed, clean.lastReviewed) ? { lastReviewed: laterValue(previous.lastReviewed, clean.lastReviewed) } : {}),
+      };
+    }
+    return cards;
+  }
+
+  function mergeTestStats(existing, incoming) {
+    if (!existing) return incoming;
+    const latest = String(incoming.lastTested || "") >= String(existing.lastTested || "") ? incoming.mastery : existing.mastery;
+    const left = normalizeMastery(existing.mastery);
+    const right = normalizeMastery(incoming.mastery);
+    const evidence = {};
+    for (const key of ASSESSMENT_EVIDENCE_KEYS) {
+      if (left.evidence[key] || right.evidence[key]) evidence[key] = true;
+    }
+    const mastery = normalizeMastery({
+      ...latest,
+      stage: Math.max(left.stage, right.stage),
+      correctDays: [...new Set([...left.correctDays, ...right.correctDays])].sort().slice(-20),
+      modes: [...new Set([...left.modes, ...right.modes])],
+      nextReviewDate: earlierDateKey(left.nextReviewDate, right.nextReviewDate),
+      lastAttemptDate: laterValue(left.lastAttemptDate, right.lastAttemptDate),
+      evidence,
+      articleEvidence: evidence.article === true,
+      verifiedAt: laterValue(left.verifiedAt, right.verifiedAt),
+    });
+    return {
+      attempts: existing.attempts + incoming.attempts,
+      correct: existing.correct + incoming.correct,
+      almost: existing.almost + incoming.almost,
+      incorrect: existing.incorrect + incoming.incorrect,
+      lastTested: laterValue(existing.lastTested, incoming.lastTested),
+      mastery,
+    };
+  }
+
   function normalizeTests(candidate) {
     const source = candidate && typeof candidate === "object" ? candidate : {};
     const rawPreferences = source.preferences && typeof source.preferences === "object" ? source.preferences : {};
@@ -259,6 +359,7 @@
     if (!["chapter", "book", "all"].includes(preferences.scope)) preferences.scope = "chapter";
     if (!["10", "20", "50", "all"].includes(String(preferences.length))) preferences.length = "20";
     preferences.length = String(preferences.length);
+    if (preferences.mode === "reverse") preferences.mode = "sentence";
     if (!TEST_MODES.has(preferences.mode)) preferences.mode = "mixed";
     if (!["immediate", "end"].includes(preferences.feedback)) preferences.feedback = "immediate";
 
@@ -266,7 +367,7 @@
       id: String(entry?.id || ""),
       completedAt: String(entry?.completedAt || ""),
       scope: String(entry?.scope || "Test"),
-      mode: TEST_MODES.has(entry?.mode) ? entry.mode : "mixed",
+      mode: STORED_TEST_MODES.has(entry?.mode) ? entry.mode : "mixed",
       count: Math.max(0, Number(entry?.count) || 0),
       correct: Math.max(0, Number(entry?.correct) || 0),
       almost: Math.max(0, Number(entry?.almost) || 0),
@@ -277,8 +378,9 @@
     const cardStats = {};
     if (source.cardStats && typeof source.cardStats === "object") {
       for (const [id, stats] of Object.entries(source.cardStats)) {
-        if (!wordIds.has(id) || !stats || typeof stats !== "object") continue;
-        cardStats[id] = {
+        const canonicalId = canonicalWordId(id);
+        if (!wordIds.has(canonicalId) || !stats || typeof stats !== "object") continue;
+        const normalizedStats = {
           attempts: Math.max(0, Number(stats.attempts) || 0),
           correct: Math.max(0, Number(stats.correct) || 0),
           almost: Math.max(0, Number(stats.almost) || 0),
@@ -286,6 +388,7 @@
           lastTested: String(stats.lastTested || ""),
           mastery: normalizeMastery(stats.mastery),
         };
+        cardStats[canonicalId] = mergeTestStats(cardStats[canonicalId], normalizedStats);
       }
     }
     return { preferences, history, cardStats };
@@ -298,11 +401,27 @@
       ? [...new Set(source.correctDays.map(String).filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort().slice(-20)
       : [];
     const modes = Array.isArray(source.modes)
-      ? [...new Set(source.modes.filter((mode) => TEST_MODES.has(mode) && mode !== "mixed"))]
+      ? [...new Set(source.modes.filter((mode) => STORED_TEST_MODES.has(mode) && mode !== "mixed"))]
       : [];
     const recentQualities = Array.isArray(source.recentQualities)
       ? source.recentQualities.filter((quality) => ["correct", "almost", "incorrect"].includes(quality)).slice(-2)
       : [];
+    const evidence = {};
+    const hasStoredEvidence = source.evidence && typeof source.evidence === "object";
+    if (hasStoredEvidence) {
+      for (const key of ASSESSMENT_EVIDENCE_KEYS) {
+        if (source.evidence[key] === true) evidence[key] = true;
+      }
+    }
+    // Older app versions stored only broad test modes. Keep credit where the
+    // recorded mode proves a skill, but leave ambiguous grammar fields open.
+    if (!hasStoredEvidence) {
+      if (modes.includes("choice") || modes.includes("reverse")) evidence.meaning = true;
+      if (modes.includes("write")) evidence.german = true;
+      if (modes.includes("listening")) evidence.listening = true;
+      if (modes.includes("sentence")) evidence.sentenceChoice = true;
+      if (source.articleEvidence === true) evidence.article = true;
+    }
     return {
       stage,
       correctDays,
@@ -310,7 +429,8 @@
       recentQualities,
       nextReviewDate: /^\d{4}-\d{2}-\d{2}$/.test(String(source.nextReviewDate || "")) ? String(source.nextReviewDate) : "",
       lastAttemptDate: /^\d{4}-\d{2}-\d{2}$/.test(String(source.lastAttemptDate || "")) ? String(source.lastAttemptDate) : "",
-      articleEvidence: source.articleEvidence === true,
+      evidence,
+      articleEvidence: evidence.article === true,
       verifiedAt: String(source.verifiedAt || ""),
     };
   }
@@ -320,7 +440,7 @@
       const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (!parsed || typeof parsed !== "object") return structuredClone(defaultStore);
       return {
-        cards: parsed.cards && typeof parsed.cards === "object" ? parsed.cards : {},
+        cards: normalizeCards(parsed.cards),
         prefs: normalizePrefs(parsed.prefs),
         activity: { ...defaultStore.activity, ...(parsed.activity || {}) },
         tests: normalizeTests(parsed.tests),
@@ -346,17 +466,7 @@
   function sanitizeImportedStore(candidate) {
     const importedCards = candidate?.payload?.cards || candidate?.cards;
     if (!importedCards || typeof importedCards !== "object") throw new Error("Keine Kartendaten gefunden");
-    const cards = {};
-    for (const [id, record] of Object.entries(importedCards)) {
-      if (!wordIds.has(id) || !record || typeof record !== "object") continue;
-      const clean = {};
-      if (VALID_STATUSES.has(record.status)) clean.status = record.status;
-      if (record.favorite === true) clean.favorite = true;
-      if (Number.isFinite(Number(record.seen))) clean.seen = Math.max(0, Number(record.seen));
-      if (record.lastSeen) clean.lastSeen = String(record.lastSeen);
-      if (record.lastReviewed) clean.lastReviewed = String(record.lastReviewed);
-      if (Object.keys(clean).length) cards[id] = clean;
-    }
+    const cards = normalizeCards(importedCards);
     const source = candidate?.payload || candidate;
     return {
       cards,
@@ -367,7 +477,7 @@
   }
 
   function getRecord(id) {
-    return store.cards[id] || {};
+    return store.cards[canonicalWordId(id)] || {};
   }
 
   function getStatus(id) {
@@ -378,10 +488,38 @@
     return normalizeMastery(store.tests.cardStats[id]?.mastery);
   }
 
+  function hasNounGrammar(word) {
+    return word?.wordType === "Noun" || word?.wordType === "Noun plural";
+  }
+
+  function assessmentRequirements(word) {
+    if (!word) return [];
+    const hasSentenceTest = Boolean(buildSentenceCloze(word));
+    const nounGrammar = hasNounGrammar(word);
+    return [
+      { key: "meaning", label: ASSESSMENT_EVIDENCE_LABELS.meaning },
+      { key: "german", label: ASSESSMENT_EVIDENCE_LABELS.german },
+      { key: "listening", label: ASSESSMENT_EVIDENCE_LABELS.listening },
+      nounGrammar && word.article ? { key: "article", label: ASSESSMENT_EVIDENCE_LABELS.article } : null,
+      nounGrammar && word.plural ? { key: "plural", label: ASSESSMENT_EVIDENCE_LABELS.plural } : null,
+      word.preposition ? { key: "preposition", label: ASSESSMENT_EVIDENCE_LABELS.preposition } : null,
+      word.case ? { key: "case", label: ASSESSMENT_EVIDENCE_LABELS.case } : null,
+      word.auxiliary ? { key: "auxiliary", label: ASSESSMENT_EVIDENCE_LABELS.auxiliary } : null,
+      word.preterite ? { key: "preterite", label: ASSESSMENT_EVIDENCE_LABELS.preterite } : null,
+      word.perfect ? { key: "perfect", label: ASSESSMENT_EVIDENCE_LABELS.perfect } : null,
+      hasSentenceTest ? { key: "sentenceChoice", label: ASSESSMENT_EVIDENCE_LABELS.sentenceChoice } : null,
+      hasSentenceTest ? { key: "sentenceWrite", label: ASSESSMENT_EVIDENCE_LABELS.sentenceWrite } : null,
+    ].filter(Boolean);
+  }
+
+  function missingAssessmentRequirements(mastery, word) {
+    return assessmentRequirements(word).filter((requirement) => mastery.evidence[requirement.key] !== true);
+  }
+
   function masteryQualifies(mastery, word) {
     const hasTwoRecentCorrect = mastery.recentQualities.length === 2 && mastery.recentQualities.every((quality) => quality === "correct");
-    const hasArticleEvidence = !word?.article || mastery.articleEvidence;
-    return mastery.stage >= 3 && mastery.correctDays.length >= 3 && mastery.modes.length >= 2 && hasTwoRecentCorrect && hasArticleEvidence;
+    const hasAllEvidence = missingAssessmentRequirements(mastery, word).length === 0;
+    return mastery.stage >= 3 && mastery.correctDays.length >= 3 && hasTwoRecentCorrect && hasAllEvidence;
   }
 
   function isVerifiedMastery(id) {
@@ -411,9 +549,50 @@
     return ["open", "new", "learning", "mastered", "verified", "favorite"].includes(filter) ? filter : "open";
   }
 
+  function wordOccurrences(word) {
+    return Array.isArray(word?.occurrences) && word.occurrences.length
+      ? word.occurrences
+      : [{ id: word.id, bookId: word.bookId, chapter: word.chapter, order: 0 }];
+  }
+
+  function wordOccursIn(word, bookId, chapter = 0) {
+    return wordOccurrences(word).some((item) => item.bookId === bookId && (!chapter || item.chapter === chapter));
+  }
+
+  function occurrenceFor(word, bookId = state.bookId, chapter = state.chapter) {
+    const occurrences = wordOccurrences(word);
+    if (bookId !== "all") {
+      return occurrences.find((item) => item.bookId === bookId && (!chapter || item.chapter === chapter))
+        || occurrences.find((item) => item.bookId === bookId)
+        || occurrences[0];
+    }
+    return occurrences[0];
+  }
+
+  function occurrenceOrder(word, bookId, chapter = 0) {
+    return occurrenceFor(word, bookId, chapter)?.order ?? Number.MAX_SAFE_INTEGER;
+  }
+
+  function sharesOccurrenceChapter(left, right) {
+    const rightLocations = new Set(wordOccurrences(right).map((item) => `${item.bookId}:${item.chapter}`));
+    return wordOccurrences(left).some((item) => rightLocations.has(`${item.bookId}:${item.chapter}`));
+  }
+
+  function wordLocationText(word) {
+    const occurrence = occurrenceFor(word);
+    const book = bookMap.get(occurrence.bookId);
+    const relevantOccurrences = state.bookId === "all"
+      ? wordOccurrences(word)
+      : wordOccurrences(word).filter((item) => item.bookId === state.bookId);
+    const otherCount = relevantOccurrences.length - 1;
+    return `${book?.shortTitle || "Aspekte Beruf"} · Kapitel ${occurrence.chapter}${otherCount ? ` · +${otherCount} weitere Fundstelle${otherCount === 1 ? "" : "n"}` : ""}`;
+  }
+
   function getScopeWords() {
     if (state.bookId === "all") return dataset.words;
-    return dataset.words.filter((word) => word.bookId === state.bookId && (state.chapter === 0 || word.chapter === state.chapter));
+    return dataset.words
+      .filter((word) => wordOccursIn(word, state.bookId, state.chapter))
+      .sort((left, right) => occurrenceOrder(left, state.bookId, state.chapter) - occurrenceOrder(right, state.bookId, state.chapter));
   }
 
   function matchesStatus(word, filter) {
@@ -531,14 +710,14 @@
 
   function renderChapters() {
     elements.chapterNav.innerHTML = books.map((book) => {
-      const bookWords = dataset.words.filter((word) => word.bookId === book.id);
+      const bookWords = dataset.words.filter((word) => wordOccursIn(word, book.id));
       const bookCompleted = bookWords.filter((word) => getStatus(word.id) === "mastered").length;
       const bookVerified = bookWords.filter((word) => isVerifiedMastery(word.id)).length;
       const bookMastered = bookCompleted - bookVerified;
       const bookPercent = book.count ? Math.round((bookCompleted / book.count) * 100) : 0;
       const activeBook = state.bookId === book.id;
       const chapters = book.chapters.map((chapter) => {
-        const words = bookWords.filter((word) => word.chapter === chapter.number);
+        const words = bookWords.filter((word) => wordOccursIn(word, book.id, chapter.number));
         const completed = words.filter((word) => getStatus(word.id) === "mastered").length;
         const verified = words.filter((word) => isVerifiedMastery(word.id)).length;
         const mastered = completed - verified;
@@ -589,13 +768,16 @@
     elements.deckPosition.textContent = `Karte ${state.currentIndex + 1} von ${state.deck.length}`;
     elements.deckStatus.textContent = statusLabel(displayStatus);
     elements.deckProgressBar.style.width = `${((state.currentIndex + 1) / state.deck.length) * 100}%`;
-    const book = bookMap.get(word.bookId);
+    const occurrence = occurrenceFor(word);
+    const book = bookMap.get(occurrence.bookId);
+    const occurrenceCount = wordOccurrences(word).length;
     elements.frontTags.innerHTML = [
       `<span class="meta-tag">${escapeHtml(book?.shortTitle || "Aspekte Beruf")}</span>`,
-      `<span class="meta-tag">Kapitel ${word.chapter}</span>`,
+      `<span class="meta-tag">Kapitel ${occurrence.chapter}</span>`,
+      occurrenceCount > 1 ? `<span class="meta-tag">${occurrenceCount} Fundstellen · 1 Karte</span>` : "",
       `<span class="meta-tag meta-tag--level">${escapeHtml(word.cefr || "B2")}</span>`,
       `<span class="meta-tag">${escapeHtml(word.wordType || "Wortschatz")}</span>`,
-    ].join("");
+    ].filter(Boolean).join("");
 
     if (state.direction === "german") {
       elements.frontDirection.textContent = "Was bedeutet dieses Wort?";
@@ -667,7 +849,7 @@
     }
     if (state.statusFilter === "verified") {
       elements.emptyStateTitle.textContent = "Noch kein Wort ist sicher beherrscht.";
-      elements.emptyStateText.textContent = "Dafür brauchst du drei exakt richtige Antworten an verschiedenen Tagen und mindestens zwei Testarten.";
+      elements.emptyStateText.textContent = "Dafür müssen alle Wissensbereiche der Karte exakt bestätigt sein, verteilt auf mindestens drei Lerntage.";
       elements.clearFilterButton.textContent = "Offene Karten lernen";
       elements.clearFilterButton.dataset.targetFilter = "open";
       return;
@@ -685,7 +867,10 @@
       ["Artikel", word.article],
       ["Plural", word.plural],
       ["Präp.", word.preposition],
-      ["Kasus / Hilfsverb", word.caseAuxiliary],
+      ["Kasus", word.case],
+      ["Hilfsverb", word.auxiliary],
+      ["Präteritum", word.preterite],
+      ["Perfekt", word.perfect],
     ].filter(([, value]) => value);
     return items.map(([label, value]) => `<span class="grammar-chip"><strong>${escapeHtml(label)}:</strong>${escapeHtml(value)}</span>`);
   }
@@ -699,11 +884,19 @@
         ? "Beherrscht · Wiederholung jetzt fällig"
         : `Beherrscht · nächste Wiederholung ${formatDateKey(mastery.nextReviewDate)}`;
     }
-    const articlePart = word?.article ? ` · Artikel ${mastery.articleEvidence ? "bestätigt" : "noch offen"}` : "";
+    const requirements = assessmentRequirements(word);
+    const missing = missingAssessmentRequirements(mastery, word);
+    const evidenceCount = requirements.length - missing.length;
+    const missingLabels = missing.slice(0, 3).map((item) => item.label);
+    const remainingCount = missing.length - missingLabels.length;
+    const evidencePart = ` · ${evidenceCount}/${requirements.length} Wissensbereiche`;
+    const openPart = missing.length
+      ? ` · offen: ${missingLabels.join(", ")}${remainingCount > 0 ? ` +${remainingCount}` : ""}`
+      : "";
     const duePart = mastery.stage > 0 && mastery.nextReviewDate
       ? mastery.nextReviewDate <= localDateKey(new Date()) ? " · Wiederholung fällig" : ` · weiter ab ${formatDateKey(mastery.nextReviewDate)}`
       : "";
-    return `Lernnachweis: ${Math.min(mastery.stage, 3)}/3 Tage · ${Math.min(mastery.modes.length, 2)}/2 Testarten${articlePart}${duePart}`;
+    return `Lernnachweis: ${Math.min(mastery.stage, 3)}/3 Tage${evidencePart}${openPart}${duePart}`;
   }
 
   function formatDateKey(value) {
@@ -934,7 +1127,10 @@
     const words = getScopeWords().filter((word) => {
       if (!matchesStatus(word, state.listStatus)) return false;
       if (!query) return true;
-      const haystack = normalizeSearch([word.german, word.english, word.urdu, word.collocation, word.example, word.wordType, word.cefr].join(" "));
+      const haystack = normalizeSearch([
+        word.german, word.english, word.urdu, word.collocation, word.example, word.wordType, word.cefr,
+        word.plural, word.preposition, word.case, word.auxiliary, word.preterite, word.perfect,
+      ].join(" "));
       return haystack.includes(query);
     });
     elements.listCount.textContent = `${words.length} ${words.length === 1 ? "Eintrag" : "Einträge"}`;
@@ -946,11 +1142,15 @@
       const status = getStatus(word.id);
       const displayStatus = getDisplayStatus(word.id);
       const record = getRecord(word.id);
-      const grammar = [word.cefr, word.wordType, word.article ? `Artikel: ${word.article}` : "", word.plural ? `Plural: ${word.plural}` : ""].filter(Boolean);
+      const grammar = [
+        word.cefr, word.wordType, word.article ? `Artikel: ${word.article}` : "", word.plural ? `Plural: ${word.plural}` : "",
+        word.auxiliary ? `Hilfsverb: ${word.auxiliary}` : "", word.preterite ? `Präteritum: ${word.preterite}` : "",
+        word.perfect ? `Perfekt: ${word.perfect}` : "",
+      ].filter(Boolean);
       const statusAction = status === "mastered" ? "Wieder in den Lernstapel aufnehmen" : "Als erledigt markieren";
       return `
         <tr data-word-id="${word.id}">
-          <td class="german-cell"><strong>${escapeHtml(word.german)}</strong><span>${escapeHtml(bookMap.get(word.bookId)?.shortTitle || "Aspekte Beruf")} · Kapitel ${word.chapter} · ${escapeHtml(word.collocation || "")}</span></td>
+          <td class="german-cell"><strong>${escapeHtml(word.german)}</strong><span>${escapeHtml(wordLocationText(word))} · ${escapeHtml(word.collocation || "")}</span></td>
           <td class="meaning-cell"><strong>${escapeHtml(word.english)}</strong><span class="urdu-inline" dir="rtl">${escapeHtml(word.urdu)}</span></td>
           <td class="grammar-cell"><strong>${escapeHtml(grammar.slice(0, 2).join(" · "))}</strong><span>${escapeHtml(grammar.slice(2).join(" · "))}</span></td>
           <td><button class="status-button" type="button" data-action="cycle-status" data-status="${displayStatus}" aria-label="${escapeHtml(statusAction)}: ${escapeHtml(word.german)}" title="${escapeHtml(masteryProgressText(word.id))}">${statusLabel(displayStatus)}</button></td>
@@ -1034,8 +1234,14 @@
 
   function getTestScopeWords(scope) {
     if (scope === "all" || state.bookId === "all") return dataset.words;
-    if (scope === "book" || state.chapter === 0) return dataset.words.filter((word) => word.bookId === state.bookId);
-    return dataset.words.filter((word) => word.bookId === state.bookId && word.chapter === state.chapter);
+    if (scope === "book" || state.chapter === 0) {
+      return dataset.words
+        .filter((word) => wordOccursIn(word, state.bookId))
+        .sort((left, right) => occurrenceOrder(left, state.bookId) - occurrenceOrder(right, state.bookId));
+    }
+    return dataset.words
+      .filter((word) => wordOccursIn(word, state.bookId, state.chapter))
+      .sort((left, right) => occurrenceOrder(left, state.bookId, state.chapter) - occurrenceOrder(right, state.bookId, state.chapter));
   }
 
   function getTestCandidates(config) {
@@ -1046,7 +1252,10 @@
         || config.status === "both" && (status === "mastered" || status === "learning")
         || config.status === status;
       if (!statusMatches) return false;
-      return config.mode !== "grammar" || getGrammarTestFields(word).length > 0;
+      if (config.mode === "grammar") return getGrammarTestFields(word).length > 0;
+      if (config.mode === "verbforms") return hasCompleteVerbForms(word);
+      if (config.mode === "sentence") return Boolean(buildSentenceCloze(word));
+      return true;
     });
   }
 
@@ -1085,9 +1294,11 @@
   }
 
   function buildTestQuestion(word, selectedMode, index, distractorPool) {
-    const mixedModes = ["write", "choice", "listening", "grammar", "reverse"];
-    let mode = selectedMode === "mixed" ? mixedModes[index % mixedModes.length] : selectedMode;
+    const adaptiveTarget = selectedMode === "mixed" ? getAdaptiveAssessmentTarget(word, index) : null;
+    let mode = adaptiveTarget?.mode || selectedMode;
     if (mode === "grammar" && getGrammarTestFields(word).length === 0) mode = index % 2 ? "write" : "choice";
+    if (mode === "verbforms" && !hasCompleteVerbForms(word)) mode = buildSentenceCloze(word) ? "sentence" : "write";
+    if (mode === "sentence" && !buildSentenceCloze(word)) mode = hasCompleteVerbForms(word) ? "verbforms" : "write";
 
     if (mode === "choice") {
       return {
@@ -1100,6 +1311,7 @@
         answers: meaningAnswerVariants(word.english),
         correctAnswer: word.english,
         options: buildMeaningOptions(word, distractorPool),
+        evidenceKey: "meaning",
       };
     }
     if (mode === "listening") {
@@ -1114,23 +1326,12 @@
         placeholder: "Deutsches Wort eingeben …",
         answers: germanAnswerVariants(word.german),
         correctAnswer: word.german,
+        evidenceKey: "listening",
       };
     }
-    if (mode === "grammar") return buildGrammarQuestion(word, index);
-    if (mode === "reverse") {
-      return {
-        word,
-        mode,
-        prompt: "Was bedeutet dieses Wort auf Englisch?",
-        cue: word.german,
-        urdu: "",
-        answerType: "text",
-        answerLabel: "Englische Bedeutung",
-        placeholder: "Bedeutung eingeben …",
-        answers: meaningAnswerVariants(word.english),
-        correctAnswer: word.english,
-      };
-    }
+    if (mode === "grammar") return buildGrammarQuestion(word, index, adaptiveTarget?.key);
+    if (mode === "verbforms") return buildVerbFormQuestion(word, index, distractorPool, adaptiveTarget?.key);
+    if (mode === "sentence") return buildSentenceQuestion(word, distractorPool, adaptiveTarget?.key);
     return {
       word,
       mode: "write",
@@ -1141,27 +1342,56 @@
       answers: germanAnswerVariants(word.german),
       correctAnswer: word.german,
       options: buildGermanOptions(word, distractorPool),
+      evidenceKey: "german",
     };
   }
 
+  function getAdaptiveAssessmentTarget(word, index) {
+    const mastery = getMastery(word.id);
+    const requirements = assessmentRequirements(word);
+    const missing = missingAssessmentRequirements(mastery, word);
+    const eligibleMissing = missing.filter((item) => item.key !== "sentenceWrite" || mastery.evidence.sentenceChoice === true);
+    const candidates = eligibleMissing.length ? eligibleMissing : missing.length ? missing : requirements;
+    const requirement = candidates[index % candidates.length];
+    const grammarKeys = new Set(["article", "plural", "preposition", "case", "auxiliary"]);
+    const mode = requirement.key === "meaning"
+      ? "choice"
+      : requirement.key === "german"
+        ? "write"
+        : requirement.key === "listening"
+          ? "listening"
+          : grammarKeys.has(requirement.key)
+            ? "grammar"
+            : ["preterite", "perfect"].includes(requirement.key)
+              ? "verbforms"
+              : "sentence";
+    return { ...requirement, mode };
+  }
+
   function getGrammarTestFields(word) {
+    const nounGrammar = hasNounGrammar(word);
     return [
-      word.article ? { key: "article", label: "Artikel", value: word.article } : null,
-      word.plural && word.plural !== "—" ? { key: "plural", label: "Plural", value: word.plural } : null,
+      nounGrammar && word.article ? { key: "article", label: "Artikel", value: word.article } : null,
+      nounGrammar && word.plural ? { key: "plural", label: "Plural", value: word.plural === "—" ? "kein Plural" : word.plural } : null,
       word.preposition ? { key: "preposition", label: "Präposition / Form", value: word.preposition } : null,
-      word.caseAuxiliary ? { key: "case", label: "Kasus / Hilfsverb", value: word.caseAuxiliary } : null,
+      word.case ? { key: "case", label: "Kasus", value: word.case } : null,
+      word.auxiliary ? { key: "auxiliary", label: "Hilfsverb", value: word.auxiliary } : null,
     ].filter(Boolean);
   }
 
-  function buildGrammarQuestion(word, index) {
+  function buildGrammarQuestion(word, index, preferredKey = "") {
     const fields = getGrammarTestFields(word);
-    const field = fields[index % fields.length];
+    const mastery = getMastery(word.id);
+    const preferred = fields.find((item) => item.key === preferredKey);
+    const missingFields = fields.filter((item) => mastery.evidence[item.key] !== true);
+    const field = preferred || missingFields[index % Math.max(1, missingFields.length)] || fields[index % fields.length];
     const bareGerman = word.german.replace(/^(der|die|das)\s+/i, "");
     const prompts = {
       article: `Welcher Artikel gehört zu „${bareGerman}“?`,
-      plural: `Wie lautet der Plural von „${word.german}“?`,
+      plural: word.plural === "—" ? `Hat „${word.german}“ eine Pluralform?` : `Wie lautet der Plural von „${word.german}“?`,
       preposition: "Welche Präposition oder feste deutsche Form gehört zu dieser Bedeutung?",
-      case: `Welcher Kasus oder welches Hilfsverb gehört zu „${word.german}“?`,
+      case: `Welcher Kasus gehört zu „${word.german}“?`,
+      auxiliary: `Wird das Perfekt von „${word.german}“ mit „haben“ oder „sein“ gebildet?`,
     };
     return {
       word,
@@ -1172,17 +1402,200 @@
       answerType: "text",
       answerLabel: field.label,
       placeholder: `${field.label} eingeben …`,
-      answers: grammarAnswerVariants(field.value),
+      answers: field.key === "plural" && word.plural === "—"
+        ? ["kein Plural", "ohne Plural", "keine Pluralform", "—", "-"]
+        : grammarAnswerVariants(field.value),
       correctAnswer: field.value,
       grammarField: field.label,
+      evidenceKey: field.key,
+    };
+  }
+
+  function hasCompleteVerbForms(word) {
+    return Boolean(word.preterite && word.perfect);
+  }
+
+  function buildVerbFormQuestion(word, index, distractorPool, preferredKey = "") {
+    const fields = [
+      { key: "preterite", label: "Präteritum", value: word.preterite },
+      { key: "perfect", label: "Perfekt", value: word.perfect },
+    ];
+    const mastery = getMastery(word.id);
+    const preferred = fields.find((item) => item.key === preferredKey);
+    const missingFields = fields.filter((item) => mastery.evidence[item.key] !== true);
+    const field = preferred || missingFields[index % Math.max(1, missingFields.length)] || fields[index % fields.length];
+    return {
+      word,
+      mode: "verbforms",
+      prompt: `Welche ${field.label}-Form gehört zu diesem Wort?`,
+      cue: word.german,
+      urdu: "",
+      answerType: "choice",
+      answers: grammarAnswerVariants(field.value),
+      correctAnswer: field.value,
+      options: buildFieldOptions(word, distractorPool, field.key),
+      grammarField: field.label,
+      evidenceKey: field.key,
+    };
+  }
+
+  function buildFieldOptions(word, pool, fieldKey) {
+    const tiers = [
+      pool.filter((item) => item.id !== word.id && sharesOccurrenceChapter(item, word) && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && sharesOccurrenceChapter(item, word)),
+      dataset.words.filter((item) => item.id !== word.id),
+    ];
+    const options = [word[fieldKey]];
+    for (const tier of tiers) {
+      for (const candidate of shuffleArray([...tier])) {
+        const value = String(candidate[fieldKey] || "").trim();
+        if (!value || options.some((option) => normalizeTestAnswer(option) === normalizeTestAnswer(value))) continue;
+        options.push(value);
+        if (options.length === 4) return shuffleArray(options);
+      }
+    }
+    return shuffleArray(options);
+  }
+
+  function clozeComparable(value) {
+    return normalizeTestAnswer(value).replace(/[^a-z0-9]/g, "");
+  }
+
+  function clozeStem(value) {
+    let token = clozeComparable(value);
+    if (token.length > 7 && token.startsWith("ge")) token = token.slice(2);
+    for (const ending of ["est", "ern", "eln", "em", "er", "es", "en", "te", "e", "n", "s", "t"]) {
+      if (token.length - ending.length >= 4 && token.endsWith(ending)) {
+        token = token.slice(0, -ending.length);
+        break;
+      }
+    }
+    return token;
+  }
+
+  function clozeCandidateTokens(word) {
+    const sources = [word.german, word.plural, word.preterite, word.participle, word.perfect];
+    const candidates = [];
+    for (const [sourceIndex, source] of sources.entries()) {
+      for (const match of String(source || "").matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)) {
+        const normalized = normalizeTestAnswer(match[0]);
+        if (normalized.length < 3 || CLOZE_STOP_WORDS.has(normalized)) continue;
+        candidates.push({ text: match[0], normalized, stem: clozeStem(match[0]), priority: sourceIndex });
+        if (sourceIndex === 0) {
+          const separablePrefixes = ["zurueck", "zusammen", "weiter", "auf", "aus", "ein", "fest", "fort", "nach", "vor", "weg", "ab", "an", "bei", "her", "hin", "los", "mit", "zu"];
+          const prefix = separablePrefixes.find((item) => normalized.startsWith(item) && normalized.length - item.length >= 4);
+          if (prefix) {
+            const core = normalized.slice(prefix.length);
+            candidates.push({ text: core, normalized: core, stem: clozeStem(core), priority: sourceIndex + 1 });
+          }
+        }
+      }
+    }
+    return candidates;
+  }
+
+  function buildSentenceCloze(word) {
+    if (sentenceClozeCache.has(word.id)) return sentenceClozeCache.get(word.id);
+    const cloze = calculateSentenceCloze(word);
+    sentenceClozeCache.set(word.id, cloze);
+    return cloze;
+  }
+
+  function calculateSentenceCloze(word) {
+    const sentence = String(word.example || "").trim();
+    if (!sentence) return null;
+    if (/\bA und O\b/i.test(String(word.german || ""))) {
+      const fixedPhrase = /\bA und O\b/i.exec(sentence);
+      if (fixedPhrase) {
+        return {
+          sentence: `${sentence.slice(0, fixedPhrase.index)}_____${sentence.slice(fixedPhrase.index + fixedPhrase[0].length)}`,
+          answer: fixedPhrase[0],
+        };
+      }
+    }
+    const candidates = clozeCandidateTokens(word);
+    if (!candidates.length) return null;
+    let best = null;
+    for (const match of sentence.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)) {
+      const normalized = normalizeTestAnswer(match[0]);
+      if (CLOZE_STOP_WORDS.has(normalized)) continue;
+      const stem = clozeStem(match[0]);
+      for (const candidate of candidates) {
+        const exact = normalized === candidate.normalized;
+        const compound = normalized.length >= 4 && candidate.normalized.length >= 4
+          && (normalized.includes(candidate.normalized) || candidate.normalized.includes(normalized));
+        const sameStem = stem.length >= 4 && candidate.stem.length >= 4
+          && (stem.startsWith(candidate.stem) || candidate.stem.startsWith(stem));
+        const inflected = stem.length >= 4 && candidate.stem.length >= 4
+          && Math.abs(stem.length - candidate.stem.length) <= 2
+          && levenshteinDistance(stem, candidate.stem) <= 2;
+        const related = compound || sameStem || inflected;
+        if (!exact && !related) continue;
+        const score = (exact ? 1000 : compound ? 750 : sameStem ? 500 : 300) - candidate.priority * 25 + Math.min(normalized.length, 40);
+        if (!best || score > best.score) best = { index: match.index, answer: match[0], score };
+      }
+    }
+    if (!best && word.plural) {
+      const occupation = /\bBeschäftigten\b/iu.exec(sentence);
+      if (occupation) best = { index: occupation.index, answer: word.plural, sourceLength: occupation[0].length, score: 100 };
+    }
+    if (!best) return null;
+    const gap = "_____";
+    return {
+      sentence: `${sentence.slice(0, best.index)}${gap}${sentence.slice(best.index + (best.sourceLength || best.answer.length))}`,
+      answer: best.answer,
+    };
+  }
+
+  function buildSentenceOptions(word, pool, correctAnswer) {
+    const tiers = [
+      pool.filter((item) => item.id !== word.id && sharesOccurrenceChapter(item, word) && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && sharesOccurrenceChapter(item, word)),
+      dataset.words.filter((item) => item.id !== word.id),
+    ];
+    const options = [correctAnswer];
+    for (const tier of tiers) {
+      for (const candidate of shuffleArray([...tier])) {
+        const value = buildSentenceCloze(candidate)?.answer;
+        if (!value || options.some((option) => normalizeTestAnswer(option) === normalizeTestAnswer(value))) continue;
+        options.push(value);
+        if (options.length === 4) return shuffleArray(options);
+      }
+    }
+    return shuffleArray(options);
+  }
+
+  function buildSentenceQuestion(word, distractorPool, preferredKey = "") {
+    const cloze = buildSentenceCloze(word);
+    const mastery = getMastery(word.id);
+    const useWritingStage = preferredKey === "sentenceWrite"
+      || preferredKey !== "sentenceChoice" && mastery.evidence.sentenceChoice === true;
+    return {
+      word,
+      mode: "sentence",
+      prompt: useWritingStage
+        ? "Ergänze das fehlende deutsche Wort im Beispielsatz."
+        : "Welches deutsche Wort ergänzt den Beispielsatz?",
+      cue: cloze.sentence,
+      urdu: "",
+      answerType: useWritingStage ? "text" : "choice",
+      answerLabel: "Fehlendes Wort",
+      placeholder: "Fehlendes Wort eingeben …",
+      answers: [cloze.answer],
+      correctAnswer: cloze.answer,
+      options: useWritingStage ? [] : buildSentenceOptions(word, distractorPool, cloze.answer),
+      sentenceStage: useWritingStage ? "write" : "choice",
+      evidenceKey: useWritingStage ? "sentenceWrite" : "sentenceChoice",
     };
   }
 
   function buildMeaningOptions(word, pool) {
     const tiers = [
-      pool.filter((item) => item.id !== word.id && item.chapter === word.chapter && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && sharesOccurrenceChapter(item, word) && item.wordType === word.wordType),
       pool.filter((item) => item.id !== word.id && item.wordType === word.wordType),
-      pool.filter((item) => item.id !== word.id && item.chapter === word.chapter),
+      pool.filter((item) => item.id !== word.id && sharesOccurrenceChapter(item, word)),
       dataset.words.filter((item) => item.id !== word.id),
     ];
     const options = [word.english];
@@ -1198,9 +1611,9 @@
 
   function buildGermanOptions(word, pool) {
     const tiers = [
-      pool.filter((item) => item.id !== word.id && item.chapter === word.chapter && item.wordType === word.wordType),
+      pool.filter((item) => item.id !== word.id && sharesOccurrenceChapter(item, word) && item.wordType === word.wordType),
       pool.filter((item) => item.id !== word.id && item.wordType === word.wordType),
-      pool.filter((item) => item.id !== word.id && item.chapter === word.chapter),
+      pool.filter((item) => item.id !== word.id && sharesOccurrenceChapter(item, word)),
       dataset.words.filter((item) => item.id !== word.id),
     ];
     const options = [word.german];
@@ -1276,6 +1689,7 @@
       ? testState.currentIndex === testState.questions.length - 1 ? "Ergebnis anzeigen" : "Nächste Frage"
       : testState.config.feedback === "immediate" ? "Antwort prüfen" : "Antwort speichern";
     elements.testQuestionCard.dataset.answered = String(answered);
+    elements.testQuestionCard.dataset.mode = question.mode;
     if (!answered && !isChoice) window.setTimeout(() => elements.testAnswerInput.focus({ preventScroll: true }), 0);
   }
 
@@ -1292,7 +1706,7 @@
     const grammar = grammarChips(question.word).join("");
     const projectedMastery = buildUpdatedMastery(getMastery(question.word.id), result, question.word, new Date().toISOString());
     const masteryText = result.quality === "incorrect"
-      ? "Lernnachweis zurückgesetzt · die Karte geht zu „Noch üben“."
+      ? `Wissensbereich „${ASSESSMENT_EVIDENCE_LABELS[result.evidenceKey] || "Antwort"}“ wieder offen · die Karte geht zu „Noch üben“.`
       : masteryProgressText(question.word.id, projectedMastery);
     elements.testFeedbackDetails.innerHTML = `
       <div><span>Deine Antwort</span><strong>${escapeHtml(result.answer)}</strong></div>
@@ -1328,6 +1742,8 @@
       correctAnswer: question.correctAnswer,
       quality,
       grammarField: question.grammarField || "",
+      sentenceStage: question.sentenceStage || "",
+      evidenceKey: question.evidenceKey || "",
     };
     if (testState.config.feedback === "end") advanceTest();
     else renderTestQuestion();
@@ -1400,23 +1816,27 @@
     const today = localDateKey(Number.isNaN(attemptDate.getTime()) ? new Date() : attemptDate);
     mastery.lastAttemptDate = today;
     mastery.recentQualities = [...mastery.recentQualities, result.quality].slice(-2);
+    const evidenceKey = ASSESSMENT_EVIDENCE_KEYS.has(result.evidenceKey) ? result.evidenceKey : "";
 
     if (result.quality === "incorrect") {
-      return {
-        ...normalizeMastery(null),
-        recentQualities: ["incorrect"],
-        lastAttemptDate: today,
-      };
+      if (evidenceKey) delete mastery.evidence[evidenceKey];
+      mastery.articleEvidence = mastery.evidence.article === true;
+      mastery.stage = Math.max(0, mastery.stage - 1);
+      mastery.nextReviewDate = today;
+      mastery.verifiedAt = "";
+      return mastery;
     }
 
     if (result.quality === "almost") {
+      if (evidenceKey) delete mastery.evidence[evidenceKey];
+      mastery.articleEvidence = mastery.evidence.article === true;
       mastery.verifiedAt = "";
       return mastery;
     }
 
     if (TEST_MODES.has(result.mode) && result.mode !== "mixed" && !mastery.modes.includes(result.mode)) mastery.modes.push(result.mode);
-    const provesArticle = result.mode === "write" || result.mode === "listening" || result.mode === "grammar" && result.grammarField === "Artikel";
-    if (word.article && provesArticle) mastery.articleEvidence = true;
+    if (evidenceKey) mastery.evidence[evidenceKey] = true;
+    mastery.articleEvidence = mastery.evidence.article === true;
 
     const alreadyCountedToday = mastery.correctDays.includes(today);
     const reviewIsDue = mastery.stage === 0 || !mastery.nextReviewDate || today >= mastery.nextReviewDate;
@@ -1428,7 +1848,11 @@
       mastery.nextReviewDate = addDaysToDateKey(today, interval);
     }
 
-    if (masteryQualifies(mastery, word) && !mastery.verifiedAt) mastery.verifiedAt = attemptedAt;
+    if (masteryQualifies(mastery, word)) {
+      if (!mastery.verifiedAt) mastery.verifiedAt = attemptedAt;
+    } else {
+      mastery.verifiedAt = "";
+    }
     return mastery;
   }
 
@@ -1614,8 +2038,9 @@
   function openWordFromList(wordId) {
     const word = dataset.words.find((item) => item.id === wordId);
     if (!word) return;
-    state.bookId = word.bookId;
-    state.chapter = word.chapter;
+    const occurrence = occurrenceFor(word);
+    state.bookId = occurrence.bookId;
+    state.chapter = occurrence.chapter;
     state.statusFilter = isVerifiedMastery(word.id) ? "verified" : getStatus(word.id) === "mastered" ? "mastered" : "open";
     state.shuffled = false;
     state.deck = getScopeWords().filter((item) => matchesStudyFilter(item, state.statusFilter));
