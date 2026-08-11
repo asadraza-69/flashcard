@@ -1,9 +1,9 @@
-const CACHE_NAME = "beruf-b2-pwa-v33";
+const CACHE_NAME = "beruf-b2-pwa-v35";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css?v=19",
-  "./app.js?v=28",
+  "./app.js?v=30",
   "./data/vocabulary.js?v=26",
   "./manifest.webmanifest",
   "./assets/images/logo.png",

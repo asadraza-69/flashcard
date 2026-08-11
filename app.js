@@ -241,6 +241,7 @@
   let suppressCardClickUntil = 0;
   let swipeAnimating = false;
   let flipAnimationTimer;
+  let testAutoAdvanceTimer;
 
   initialize();
 
@@ -1104,6 +1105,7 @@
   function setView(view, persist = true) {
     const nextView = ["cards", "list", "test"].includes(view) ? view : "cards";
     if (state.view !== nextView) stopPronunciation();
+    if (nextView !== "test") clearTestAutoAdvance();
     state.view = nextView;
     const cardsActive = state.view === "cards";
     const listActive = state.view === "list";
@@ -1268,6 +1270,7 @@
   }
 
   function startTest(customWords = null, customScopeLabel = "") {
+    clearTestAutoAdvance();
     const config = customWords ? { ...testState.config, length: "all" } : readTestConfig();
     const candidates = customWords || getTestCandidates(config);
     if (!candidates.length) {
@@ -1688,6 +1691,7 @@
     elements.testSubmitButton.textContent = answered
       ? testState.currentIndex === testState.questions.length - 1 ? "Ergebnis anzeigen" : "Nächste Frage"
       : testState.config.feedback === "immediate" ? "Antwort prüfen" : "Antwort speichern";
+    elements.testSubmitButton.hidden = isChoice && !answered;
     elements.testQuestionCard.dataset.answered = String(answered);
     elements.testQuestionCard.dataset.mode = question.mode;
     if (!answered && !isChoice) window.setTimeout(() => elements.testAnswerInput.focus({ preventScroll: true }), 0);
@@ -1702,7 +1706,16 @@
     elements.testFeedback.dataset.quality = result.quality;
     elements.testFeedbackIcon.textContent = copy.icon;
     elements.testFeedbackTitle.textContent = copy.title;
-    elements.testFeedbackText.textContent = copy.text;
+    const correctAdvanceText = result.quality === "correct"
+      ? testState.currentIndex === testState.questions.length - 1 ? " Ergebnis in 3 Sekunden." : " Nächste Frage in 3 Sekunden."
+      : "";
+    elements.testFeedbackText.textContent = `${copy.text}${correctAdvanceText}`;
+    const showDetails = result.quality !== "correct";
+    elements.testFeedbackDetails.hidden = !showDetails;
+    if (!showDetails) {
+      elements.testFeedbackDetails.innerHTML = "";
+      return;
+    }
     const grammar = grammarChips(question.word).join("");
     const projectedMastery = buildUpdatedMastery(getMastery(question.word.id), result, question.word, new Date().toISOString());
     const masteryText = result.quality === "incorrect"
@@ -1745,11 +1758,33 @@
       sentenceStage: question.sentenceStage || "",
       evidenceKey: question.evidenceKey || "",
     };
-    if (testState.config.feedback === "end") advanceTest();
-    else renderTestQuestion();
+    if (testState.config.feedback === "end") {
+      advanceTest();
+    } else {
+      renderTestQuestion();
+      if (quality === "correct") scheduleTestAutoAdvance();
+    }
+  }
+
+  function clearTestAutoAdvance() {
+    if (!testAutoAdvanceTimer) return;
+    window.clearTimeout(testAutoAdvanceTimer);
+    testAutoAdvanceTimer = undefined;
+  }
+
+  function scheduleTestAutoAdvance() {
+    clearTestAutoAdvance();
+    const scheduledIndex = testState.currentIndex;
+    testAutoAdvanceTimer = window.setTimeout(() => {
+      testAutoAdvanceTimer = undefined;
+      const result = testState.results[scheduledIndex];
+      if (testState.phase !== "session" || testState.currentIndex !== scheduledIndex || result?.quality !== "correct") return;
+      advanceTest();
+    }, 3000);
   }
 
   function advanceTest() {
+    clearTestAutoAdvance();
     stopPronunciation();
     if (testState.currentIndex >= testState.questions.length - 1) {
       finishTest();
@@ -1857,6 +1892,7 @@
   }
 
   function finishTest() {
+    clearTestAutoAdvance();
     if (!testState.results.length) {
       testState.phase = "setup";
       renderTestView();
@@ -1994,6 +2030,7 @@
   }
 
   function chooseNewTest() {
+    clearTestAutoAdvance();
     stopPronunciation();
     testState.phase = "setup";
     testState.questions = [];
@@ -2367,6 +2404,11 @@
     elements.testAudioButton.addEventListener("click", () => {
       const question = testState.questions[testState.currentIndex];
       if (question) playPronunciation(question.word.id, elements.testAudioButton);
+    });
+    elements.testChoiceList.addEventListener("change", (event) => {
+      if (!event.target.closest('input[name="testChoice"]')) return;
+      if (testState.results[testState.currentIndex]) return;
+      submitTestAnswer();
     });
     elements.testSubmitButton.addEventListener("click", submitTestAnswer);
     elements.testAnswerInput.addEventListener("keydown", (event) => {
