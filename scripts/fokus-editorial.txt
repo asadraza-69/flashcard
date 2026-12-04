@@ -1,0 +1,633 @@
+# Headword without article | English | German collocation | German example | exact cloze answer
+Abgebildete|person pictured|die abgebildete Person erkennen|Die Bildunterschrift erklärt, wer die Abgebildete ist.|Abgebildete
+abgelten|to compensate for; to settle|Überstunden mit Freizeit abgelten|Die Firma kann die geleisteten Überstunden mit Freizeit abgelten.|abgelten
+abklopfen auf|to check for; to sound out|einen Entwurf auf Schwachstellen abklopfen|Wir sollten den Entwurf auf mögliche Schwachstellen abklopfen.|abklopfen
+Absatzanalyse|sales analysis|eine Absatzanalyse durchführen||
+Absatzplanung|sales planning|die Absatzplanung überarbeiten||
+zum Abschluss kommen|to come to a close|allmählich zum Abschluss kommen|Wir kommen jetzt zum Abschluss und fassen die wichtigsten Beschlüsse zusammen.|zum Abschluss
+abzielen, auf|to aim at; to be aimed at|auf eine dauerhafte Entlastung abzielen|Die Maßnahmen zielen auf eine dauerhafte Entlastung des Personals ab.|zielen
+Aktiengesellschaft|joint-stock company|eine Aktiengesellschaft gründen|Die Gründer wollen ihr Unternehmen als Aktiengesellschaft weiterführen.|Aktiengesellschaft
+Akademisierungswahn|obsession with university degrees|den Akademisierungswahn kritisieren|Der Verband kritisiert den Akademisierungswahn und wirbt für die duale Ausbildung.|Akademisierungswahn
+aktualisieren|to update|eine Datei regelmäßig aktualisieren|Bitte aktualisieren Sie die Kontaktdaten vor der Veröffentlichung.|aktualisieren
+Alkoholabhängige|person with alcohol dependence|Alkoholabhängige bei der Behandlung unterstützen|Die Beratungsstelle unterstützt Alkoholabhängige auf dem Weg in die Behandlung.|Alkoholabhängige
+Alltagstrick|everyday tip; life hack|einen nützlichen Alltagstrick ausprobieren|Dieser Alltagstrick verhindert, dass die Kabel ständig vom Schreibtisch rutschen.|Alltagstrick
+Anbaubedingung|growing condition|günstige Anbaubedingungen für Baumwolle|Die Trockenheit verschlechtert die Anbaubedingungen für Baumwolle.|Anbaubedingungen
+Anbauland|country where a crop is grown|Kaffee direkt aus dem Anbauland beziehen|Die Rösterei bezieht den Kaffee direkt aus dem Anbauland.|Anbauland
+Angerufene|person being called; call recipient|den Angerufenen um Rückruf bitten|Der Angerufene konnte die Frage beantworten und schickte die Unterlagen per E-Mail.|Angerufene
+Ankleiden|getting dressed; dressing|beim Ankleiden helfen|Die Pflegekraft hilft der Bewohnerin morgens beim Ankleiden.|Ankleiden
+Anlagebau|industrial plant construction|im Anlagebau tätig sein|Das Unternehmen ist auf den Anlagebau für die chemische Industrie spezialisiert.|Anlagebau
+Anwaltsgebühr|lawyer's fee|eine Anwaltsgebühr berechnen|Die Anwaltsgebühr richtet sich unter anderem nach dem Streitwert.|Anwaltsgebühr
+zur Anwendung kommen|to be applied; to be put into use|unter bestimmten Bedingungen zur Anwendung kommen|Die neue Regelung kommt erst zum nächsten Jahreswechsel zur Anwendung.|zur Anwendung
+Anwendungsorientierung|practical orientation; focus on application|starke Anwendungsorientierung im Studium|Die Anwendungsorientierung des Studiengangs zeigt sich in den vielen Praxisprojekten.|Anwendungsorientierung
+zur Anzeige bringen|to report to the authorities|einen Verstoß zur Anzeige bringen|Der Betrieb brachte den Verdacht auf Betrug bei der Polizei zur Anzeige.|zur Anzeige
+Arbeitsbesprechung|work meeting|eine kurze Arbeitsbesprechung abhalten|Die Teamleiterin stellte den neuen Ablauf in der Arbeitsbesprechung vor.|Arbeitsbesprechung
+Arbeitskontext|work context|einen Begriff im Arbeitskontext verwenden|Im Arbeitskontext kann das Wort eine andere Bedeutung haben als im Alltag.|Arbeitskontext
+Arbeitsmarktforschung|labour market research|Ergebnisse der Arbeitsmarktforschung|Die Arbeitsmarktforschung untersucht, in welchen Berufen besonders viele Stellen unbesetzt bleiben.|Arbeitsmarktforschung
+Arbeitsschutzgesetz|Occupational Health and Safety Act|Vorgaben des Arbeitsschutzgesetzes|Das Arbeitsschutzgesetz verpflichtet den Arbeitgeber, Risiken am Arbeitsplatz zu beurteilen.|Arbeitsschutzgesetz
+Arbeitsvergütung|remuneration for work|die Arbeitsvergütung vertraglich festlegen|Im Arbeitsvertrag ist die Höhe der Arbeitsvergütung festgelegt.|Arbeitsvergütung
+die Arme verschränken|to fold one's arms|die Arme vor der Brust verschränken|Sie verschränkte die Arme und hörte sich den Vorschlag schweigend an.|die Arme
+ausformulieren|to put into complete sentences; to draw up|einen Entwurf ausformulieren|Bis zur nächsten Sitzung wollen wir den Vorschlag ausformulieren.|ausformulieren
+Assoziationsstrang|chain of associations|einen Assoziationsstrang weiterverfolgen|Bei der Mindmap führte ein Assoziationsstrang vom Thema Pflege zur Barrierefreiheit.|Assoziationsstrang
+Assoziogramm|word association map|ein Assoziogramm erstellen|Das Team erstellte ein Assoziogramm, um Ideen für das Projekt zu sammeln.|Assoziogramm
+in Aussicht stellen|to hold out the prospect of|eine Beförderung in Aussicht stellen|Die Geschäftsleitung stellte ihr für das kommende Jahr eine Beförderung in Aussicht.|in Aussicht
+Autorität genießen|to command authority|im Team große Autorität genießen|Sie genießt im Team große Autorität, weil sie Entscheidungen nachvollziehbar begründet.|Autorität
+Barriquefass|oak wine barrel; barrique barrel|Wein im Barriquefass reifen lassen|Der Rotwein reift mehrere Monate in einem Barriquefass.|Barriquefass
+Baumwollanbau|cotton cultivation|nachhaltiger Baumwollanbau|Der Baumwollanbau verbraucht in der Region viel Wasser.|Baumwollanbau
+Bedeutungsnuance|nuance of meaning|eine feine Bedeutungsnuance erkennen|Die beiden Formulierungen unterscheiden sich nur in einer kleinen Bedeutungsnuance.|Bedeutungsnuance
+der Schriftform bedürfen|to be required to be in writing|gesetzlich der Schriftform bedürfen|Kündigungen von Arbeitsverhältnissen bedürfen der Schriftform.|der Schriftform
+befugt zu|authorized to; entitled to|zur Unterschrift befugt sein|Nur die Geschäftsführerin ist befugt, den Vertrag zu unterzeichnen.|befugt
+einen Beitrag leisten|to make a contribution|einen Beitrag zum Klimaschutz leisten|Zum Klimaschutz kann auch ein kleiner Betrieb einen Beitrag leisten.|einen Beitrag leisten
+einen Beleg vorlegen|to provide supporting documentation|einen Beleg für die Ausgaben vorlegen|Für die Erstattung müssen Sie einen Beleg für die Fahrtkosten vorlegen.|einen Beleg
+Berufseintritt|entry into working life|den Berufseintritt erleichtern|Das Mentoring soll jungen Fachkräften den Berufseintritt erleichtern.|Berufseintritt
+berufsrelevant|relevant to the profession|berufsrelevante Kenntnisse erwerben|Im Praktikum erwerben die Teilnehmenden berufsrelevante Kenntnisse.|berufsrelevante
+beruhen auf|to be based on|auf einer Vereinbarung beruhen|Die Entscheidung beruht auf einer Vereinbarung mit dem Betriebsrat.|beruht
+Bestechungsskandal|bribery scandal|einen Bestechungsskandal aufdecken|Interne Ermittlungen deckten einen Bestechungsskandal bei der Auftragsvergabe auf.|Bestechungsskandal
+Betreuungsbedürftige|person in need of care|Betreuungsbedürftige im Alltag begleiten|Der Dienst begleitet Betreuungsbedürftige bei Einkäufen und Behördengängen.|Betreuungsbedürftige
+Betriebsfrieden|peace in the workplace; harmonious workplace relations|den Betriebsfrieden stören|Wiederholte Beleidigungen können den Betriebsfrieden erheblich stören.|Betriebsfrieden
+Bewerbende|applicant; candidate|Bewerbende zum Gespräch einladen|Die Personalabteilung lud drei Bewerbende zum Gespräch ein.|Bewerbende
+Bewerbungsunterlagen|application documents|vollständige Bewerbungsunterlagen einreichen|Bitte reichen Sie Ihre Bewerbungsunterlagen über das Onlineportal ein.|Bewerbungsunterlagen
+Bildungsfreistellung|educational leave; paid leave for training|Bildungsfreistellung beantragen|Für diesen anerkannten Kurs können Beschäftigte Bildungsfreistellung beantragen.|Bildungsfreistellung
+hindern|to prevent; to stop someone from doing something|jemanden an der Teilnahme hindern|Eine kurzfristige Erkrankung hinderte ihn daran, an der Sitzung teilzunehmen.|hinderte
+übertreffen|to exceed; to surpass|die Erwartungen übertreffen|Die Nachfrage übertraf schon im ersten Monat unsere Erwartungen.|übertraf
+Abfindung|severance payment; settlement|eine Abfindung aushandeln|Der Betriebsrat half dem Arbeitnehmer, eine angemessene Abfindung auszuhandeln.|Abfindung
+Abkürzung|abbreviation; shortcut|eine Abkürzung erläutern|Im Protokoll sollte jede Abkürzung bei der ersten Verwendung erläutert werden.|Abkürzung
+Abwicklung|processing; handling; completion|die Abwicklung von Aufträgen|Das neue Programm beschleunigt die Abwicklung von Aufträgen.|Abwicklung
+abwickeln|to handle; to process|eine Bestellung abwickeln|Der Kundendienst kann die Bestellung noch heute abwickeln.|abwickeln
+abschrecken|to deter; to put off|Kunden mit hohen Preisen abschrecken|Zu hohe Gebühren können potenzielle Kunden abschrecken.|abschrecken
+absetzen|to sell; to deduct|Kosten steuerlich absetzen|Selbstständige können bestimmte berufliche Ausgaben steuerlich absetzen.|absetzen
+abrechnen|to bill; to settle accounts|geleistete Stunden abrechnen|Die Agentur rechnet die geleisteten Stunden am Monatsende ab.|rechnet
+abnutzen|to wear out; to wear down|sich durch Reibung abnutzen|Die Lager können sich bei starker Belastung schneller abnutzen.|abnutzen
+abdecken|to cover; to cater for|den Bedarf abdecken|Der aktuelle Personalbestand reicht aus, um den Bedarf im Sommer abzudecken.|abzudecken
+Berufsorientierung|career guidance; career orientation|Angebote zur Berufsorientierung|Die Schule bietet Jugendlichen mehrere Möglichkeiten zur Berufsorientierung.|Berufsorientierung
+Selbstreflexion|self-reflection|die Selbstreflexion fördern|Gezielte Rückfragen können im Mitarbeitergespräch die Selbstreflexion fördern.|Selbstreflexion
+Augmented reality (AR)|augmented reality (AR)|Augmented Reality in der Produktion einsetzen|Die Technikerin blendet mit Augmented Reality die Montageanleitung direkt am Gerät ein.|Augmented Reality
+Blended-Learning|blended learning|Blended Learning im Betrieb einführen|Beim Blended Learning wechseln sich Onlineaufgaben und Unterricht vor Ort ab.|Blended Learning
+Diversity Management|diversity management|Diversity Management im Unternehmen verankern|Beim Diversity Management geht es darum, Chancengleichheit im Betrieb systematisch zu fördern.|Diversity Management
+Eye-Tracker|eye tracker|mit einem Eye-Tracker Blickbewegungen erfassen|Ein Eye-Tracker zeigt, welche Bereiche der Webseite zuerst betrachtet werden.|Eye-Tracker
+geltend machen, hier: steuerlich geltend machen|to claim; here: to claim as a tax deduction|Fahrtkosten steuerlich geltend machen|Unter bestimmten Voraussetzungen lassen sich die Fahrtkosten steuerlich geltend machen.|steuerlich geltend machen
+organisational|organizational|organisationale Veränderungen begleiten|Die Personalabteilung begleitet organisationale Veränderungen mit gezielten Schulungen.|organisationale
+textil|textile; made of fabric|textile Abfälle verwerten|Das Unternehmen versucht, textile Abfälle wiederzuverwerten.|textile
+Virtual Reality (VR)|virtual reality (VR)|Virtual Reality zu Schulungszwecken einsetzen|Mit Virtual Reality können Beschäftigte gefährliche Situationen gefahrlos üben.|Virtual Reality
+Cloud-Computing|cloud computing|Cloud-Computing für die Datenspeicherung nutzen|Dank Cloud-Computing kann das Team von verschiedenen Standorten auf dieselben Daten zugreifen.|Cloud-Computing
+paraverbal|paraverbal; relating to how speech sounds|paraverbale Signale wahrnehmen|Lautstärke, Sprechtempo und Betonung sind paraverbale Signale.|paraverbale
+sich aufraffen zu|to get oneself to do something; to make the effort to do something|sich zu einem klärenden Gespräch aufraffen|Nach langem Zögern konnte sie sich zu einem klärenden Gespräch aufraffen.|aufraffen
+brüten über|to pore over; to puzzle over|über einem schwierigen Entwurf brüten|Die Projektleiterin brütete noch lange über dem neuen Zeitplan.|brütete
+eingehen auf|to address; to respond to|auf einen Einwand eingehen|Im Gespräch ging die Teamleiterin auf die Einwände der Beschäftigten ein.|ging
+den Einstand feiern|to celebrate joining a new team or workplace|mit den Kollegen den Einstand feiern|Am Freitag möchte die neue Kollegin mit dem Team ihren Einstand feiern.|Einstand feiern
+überfachlich|cross-disciplinary; transferable across fields|überfachliche Kompetenzen fördern|Durch Gruppenarbeit lassen sich überfachliche Kompetenzen wie Teamfähigkeit fördern.|überfachliche
+umfunktionieren|to repurpose; to convert to a different use|ein Büro zum Schulungsraum umfunktionieren|Das Team will den kleinen Lagerraum zum Schulungsraum umfunktionieren.|umfunktionieren
+jmdm. unterstehen|to report to someone; to be subordinate to someone|der Geschäftsleitung direkt unterstehen|Die Abteilung untersteht direkt der Geschäftsleitung.|untersteht
+warten, hier: eine Maschine warten|to service or maintain a machine|eine Maschine regelmäßig warten|Die Techniker warten die Maschine einmal im Monat.|warten
+ins Wort fallen|to interrupt someone|jemandem ständig ins Wort fallen|Bitte lassen Sie mich ausreden und fallen Sie mir nicht ins Wort.|ins Wort
+die Kirche im Dorf lassen|to keep things in perspective; to avoid overreacting|die Kirche im Dorf lassen|Das ist ein kleiner Fehler, also lassen wir die Kirche im Dorf.|Kirche im Dorf
+toxisch (wirken)|toxic; to have a toxic effect|auf Wasserorganismen toxisch wirken|Der Stoff kann in hoher Konzentration toxisch wirken.|toxisch
+schmackhaft machen|to make something appealing to someone|jemandem ein Angebot schmackhaft machen|Mit zusätzlichen Urlaubstagen wollte man ihr den Wechsel schmackhaft machen.|schmackhaft machen
+von Grund auf|from the ground up; thoroughly|einen Prozess von Grund auf neu gestalten|Das Team hat die interne Kommunikation von Grund auf neu organisiert.|von Grund auf
+Cloud Computing|cloud computing|auf Cloud Computing umstellen|Viele Betriebe setzen für die gemeinsame Dateiverwaltung auf Cloud Computing.|Cloud Computing
+Schreibblockade|writer's block|eine Schreibblockade überwinden|Eine kurze Gliederung kann helfen, eine Schreibblockade zu überwinden.|Schreibblockade
+Projektnutzen|project benefit; value of a project|den Projektnutzen bewerten|Die Geschäftsführung will den Projektnutzen anhand der eingesparten Arbeitszeit bewerten.|Projektnutzen
+Lebenshaltungskosten|cost of living|steigende Lebenshaltungskosten|Die Beschäftigten begründeten ihre Lohnforderung mit den steigenden Lebenshaltungskosten.|Lebenshaltungskosten
+GmbH: Gesellschaft mit beschränkter Haftung|limited liability company (GmbH)|eine GmbH gründen|Die beiden Gründer entschieden sich für die Rechtsform einer GmbH.|GmbH
+Stegreifpräsentation|impromptu presentation|eine Stegreifpräsentation halten|Im Bewerbungsgespräch sollten die Kandidaten eine kurze Stegreifpräsentation halten.|Stegreifpräsentation
+Produktsicherheitsgesetz|Product Safety Act|Vorgaben des Produktsicherheitsgesetzes einhalten|Die Herstellerin prüft, ob das Gerät die Vorgaben des Produktsicherheitsgesetzes erfüllt.|Produktsicherheitsgesetzes
+Schindluder|mischief; misuse, especially in the expression Schindluder treiben|mit Kundendaten Schindluder treiben|Wer mit Kundendaten Schindluder treibt, setzt das Vertrauen der Kunden aufs Spiel.|Schindluder
+Anhänger/in|supporter; follower|Anhänger einer Position gewinnen|Mit einem überzeugenden Vorschlag gewann sie neue Anhänger für das Projekt.|Anhänger
+(sich) anlächeln|to smile at someone; to smile at each other|sich freundlich anlächeln|Die beiden Kollegen lächelten sich zur Begrüßung kurz an.|lächelten
+Schindluder treiben|to misuse something; to play dirty|mit vertraulichen Daten Schindluder treiben|Mit den persönlichen Daten der Kunden darf niemand Schindluder treiben.|Schindluder treiben
+in aller Munde sein|to be on everyone's lips; to be widely talked about|seit Tagen in aller Munde sein|Das neue Arbeitszeitmodell ist in der Abteilung seit Tagen in aller Munde.|in aller Munde
+rechtlos|without legal rights; without legal protection|einen Menschen rechtlos stellen|Auch ohne gültige Aufenthaltspapiere ist ein Mensch in Deutschland nicht rechtlos.|rechtlos
+freistellen|to release from duties; to grant time off|jemanden für eine Weiterbildung freistellen|Der Betrieb kann Beschäftigte für eine anerkannte Weiterbildung freistellen.|freistellen
+sich etw. anrechnen lassen|to have something credited; to get credit for something|sich frühere Berufserfahrung anrechnen lassen|Für die Ausbildung kann sie sich ihre bisherige Berufserfahrung anrechnen lassen.|anrechnen lassen
+agil|agile; able to adapt quickly|agil auf Veränderungen reagieren|Mit kurzen Entscheidungswegen kann das Team agil auf neue Anforderungen reagieren.|agil
+wünschenswert|desirable|eine wünschenswerte Verbesserung|Ein barrierefreier Zugang wäre für die Teilnehmenden wünschenswert.|wünschenswert
+Einstand|celebration when joining a new team; debut|seinen Einstand feiern||
+Mobilitätseingeschränkte|person with limited mobility|einen Service für Mobilitätseingeschränkte anbieten|Der Bahnhof bietet Mobilitätseingeschränkten Hilfe beim Umsteigen an.|Mobilitätseingeschränkten
+sich verweigern|to refuse to cooperate; to resist|sich einer Zusammenarbeit verweigern|Die Belegschaft wollte sich dem Gespräch über den neuen Schichtplan nicht verweigern.|verweigern
+einsetzen für|to stand up for; to advocate for|sich für bessere Arbeitsbedingungen einsetzen|Die Gewerkschaft will sich für bessere Arbeitsbedingungen einsetzen.|einsetzen
+Abbaubarkeit|degradability|die biologische Abbaubarkeit prüfen|Das Labor prüft die Abbaubarkeit des Materials unter verschiedenen Bedingungen.|Abbaubarkeit
+Abstract|abstract; short summary of a paper|ein Abstract verfassen|Für die Tagung müssen die Referierenden ein kurzes Abstract verfassen.|Abstract
+Altenpflege|care for older people; elder care|in der Altenpflege arbeiten|In der Altenpflege sind zuverlässige Absprachen zwischen den Schichten besonders wichtig.|Altenpflege
+Arbeitsgericht|labour court|Klage beim Arbeitsgericht erheben|Sie reichte beim Arbeitsgericht Klage gegen ihre Kündigung ein.|Arbeitsgericht
+Arbeitsstil|working style|einen selbstständigen Arbeitsstil entwickeln|Im Mitarbeitergespräch ging es auch darum, ihren Arbeitsstil stärker an die Teamarbeit anzupassen.|Arbeitsstil
+Aufbaukurs|follow-on course; advanced course|einen Aufbaukurs belegen|Nach dem Einführungskurs belegte er einen Aufbaukurs zur Projektplanung.|Aufbaukurs
+Auftragsdurchführung|execution of an order; fulfilment of a contract|die Auftragsdurchführung überwachen|Die Projektleitung überwacht die Auftragsdurchführung und meldet mögliche Verzögerungen.|Auftragsdurchführung
+Basiskurs|foundation course; introductory course|einen Basiskurs absolvieren|Neue Mitarbeitende absolvieren zunächst einen Basiskurs zur Datensicherheit.|Basiskurs
+Beheimatete|person who lives or has roots in a place|langjährig dort Beheimatete einbeziehen|Bei der Planung befragte die Stadt Zugezogene und bereits seit Jahrzehnten dort Beheimatete.|Beheimatete
+Berufspraxis|practical work experience|mehrjährige Berufspraxis nachweisen|Für diese Stelle müssen Bewerbende drei Jahre Berufspraxis nachweisen.|Berufspraxis
+Besitzverhältnis|possession arrangement; relationship of possession|das Besitzverhältnis klären|Vor der Rückgabe der Geräte muss das Besitzverhältnis eindeutig geklärt werden.|Besitzverhältnis
+Bewertungskriterium|assessment criterion|ein Bewertungskriterium festlegen|Die Jury legte für die Präsentation ein zusätzliches Bewertungskriterium fest.|Bewertungskriterium
+Bildungsveranstaltung|educational event; training event|eine Bildungsveranstaltung besuchen|Beschäftigte können für eine anerkannte Bildungsveranstaltung eine Freistellung beantragen.|Bildungsveranstaltung
+Blickbewegung|eye movement|Blickbewegungen erfassen|Der Sensor erfasst jede Blickbewegung beim Lesen des Textes.|Blickbewegung
+Bundesverband|national association; federal association|einen Bundesverband vertreten|Der Bundesverband vertritt die Interessen seiner Mitglieder auf Bundesebene.|Bundesverband
+Designkonzept|design concept|ein Designkonzept ausarbeiten|Die Agentur stellte dem Kunden ein Designkonzept für die neue Verpackung vor.|Designkonzept
+Direktvertrieb|direct sales|auf Direktvertrieb setzen|Das Unternehmen setzt auf Direktvertrieb und verkauft seine Produkte ohne Zwischenhändler.|Direktvertrieb
+Eigentumsrecht|ownership right; property right|Eigentumsrechte schützen|Der Vertrag hält fest, wem das Eigentumsrecht an der Maschine zusteht.|Eigentumsrecht
+Einzelgewerkschaft|individual trade union within a federation|einer Einzelgewerkschaft beitreten|Jede Einzelgewerkschaft vertritt die Beschäftigten ihrer jeweiligen Branche.|Einzelgewerkschaft
+Endzustand|final state|den gewünschten Endzustand festlegen|Das Team beschrieb den gewünschten Endzustand, bevor es einzelne Maßnahmen plante.|Endzustand
+Erfahrungsprofil|profile of professional experience|ein Erfahrungsprofil erstellen|Die Beraterin erstellte ein Erfahrungsprofil anhand der bisherigen Projekte.|Erfahrungsprofil
+Etablierung|establishment; successful introduction|die Etablierung eines Produkts unterstützen|Die Etablierung des neuen Produkts dauerte länger als erwartet.|Etablierung
+Fälschen|forging; counterfeiting|das Fälschen von Dokumenten|Das Fälschen von Dokumenten kann strafrechtliche Folgen haben.|Fälschen
+Fertigungsüberwachung|production monitoring|die Fertigungsüberwachung automatisieren|Bei der Fertigungsüberwachung zeigen Sensoren Abweichungen sofort an.|Fertigungsüberwachung
+Finanzplanung|financial planning|eine langfristige Finanzplanung entwickeln|Für den neuen Standort legte die Geschäftsführung eine Finanzplanung vor.|Finanzplanung
+Firmenphilosophie|company philosophy|die Firmenphilosophie vermitteln|Die neuen Mitarbeitenden lernen die Firmenphilosophie beim Einführungstag kennen.|Firmenphilosophie
+Förderdarlehen|subsidised loan; development loan|ein Förderdarlehen beantragen|Die Gründer beantragten ein Förderdarlehen für die Anschaffung neuer Geräte.|Förderdarlehen
+Forschungszentrum|research centre|ein Forschungszentrum eröffnen|Die Hochschule eröffnet ein Forschungszentrum für nachhaltige Materialien.|Forschungszentrum
+Frustrationstoleranz|ability to tolerate frustration|eine hohe Frustrationstoleranz zeigen|Bei häufigen Rückschlägen braucht das Team eine hohe Frustrationstoleranz.|Frustrationstoleranz
+Funktionsfähigkeit|operability; proper functioning|die Funktionsfähigkeit überprüfen|Vor der Übergabe prüfte der Techniker die Funktionsfähigkeit der Anlage.|Funktionsfähigkeit
+Geschäftsabschluss|closing of a deal|einen Geschäftsabschluss vorbereiten|Vor dem Geschäftsabschluss prüfte die Firma die Zahlungsbedingungen.|Geschäftsabschluss
+Gesprächsabschluss|closing of a conversation|einen klaren Gesprächsabschluss finden|Zum Gesprächsabschluss fasste die Beraterin die vereinbarten Schritte zusammen.|Gesprächsabschluss
+Gewerbeamt|trade licensing office|ein Gewerbe beim Gewerbeamt anmelden|Für die Anmeldung ihres Geschäfts musste sie zum Gewerbeamt gehen.|Gewerbeamt
+Gewissenhaftigkeit|conscientiousness|große Gewissenhaftigkeit zeigen|Bei der Prüfung der Unterlagen zeigte der Mitarbeiter große Gewissenhaftigkeit.|Gewissenhaftigkeit
+Großhandel|wholesale trade|im Großhandel tätig sein|Das Unternehmen ist im Großhandel mit Büroartikeln tätig.|Großhandel
+Gründungsvorhaben|business start-up project|ein Gründungsvorhaben finanzieren|Die Bank prüfte, ob sich das Gründungsvorhaben mit einem Darlehen finanzieren lässt.|Gründungsvorhaben
+Handlungsanweisung|instructions for action; operating instruction|eine Handlungsanweisung befolgen|Bei einem Stromausfall müssen alle Beschäftigten die Handlungsanweisung befolgen.|Handlungsanweisung
+Hauptschalter|main power switch|den Hauptschalter ausschalten|Vor der Wartung schaltete die Technikerin den Hauptschalter aus.|Hauptschalter
+Hilfsleistung|assistance; aid service|eine notwendige Hilfsleistung erbringen|Der ambulante Dienst dokumentiert jede Hilfsleistung in der Patientenakte.|Hilfsleistung
+Informationsgehalt|information content|den Informationsgehalt eines Berichts prüfen|Die Redakteurin kürzte den Bericht, ohne seinen Informationsgehalt zu verringern.|Informationsgehalt
+Investitionsplanung|investment planning|die Investitionsplanung aktualisieren|Wegen der höheren Energiekosten musste der Betrieb seine Investitionsplanung aktualisieren.|Investitionsplanung
+IT-Kenntnisse|IT skills|gute IT-Kenntnisse nachweisen|Für die Stelle im technischen Support sind gute IT-Kenntnisse erforderlich.|IT-Kenntnisse
+Kollegialität|collegiality; friendly cooperation among colleagues|die Kollegialität im Team stärken|Die offene Aufgabenverteilung fördert die Kollegialität in der Abteilung.|Kollegialität
+Kooperationsfähigkeit|ability to work with others|Kooperationsfähigkeit unter Beweis stellen|Die Gruppenaufgabe gab den Bewerbenden Gelegenheit, ihre Kooperationsfähigkeit zu zeigen.|Kooperationsfähigkeit
+Kundennachfrage|customer demand|auf steigende Kundennachfrage reagieren|Wegen der steigenden Kundennachfrage hat das Lager die Bestellmenge erhöht.|Kundennachfrage
+Lagerverwaltung|inventory and warehouse management|die Lagerverwaltung digitalisieren|Die neue Software erleichtert die Lagerverwaltung und meldet fehlende Bestände.|Lagerverwaltung
+Lohnnebenkosten|employer costs in addition to wages; non-wage labour costs|Lohnnebenkosten berechnen|Bei der Einstellung muss der Betrieb neben dem Gehalt auch die Lohnnebenkosten einplanen.|Lohnnebenkosten
+Markenpiraterie|trademark piracy; counterfeiting of branded goods|gegen Markenpiraterie vorgehen|Das Unternehmen geht auf Onlineplattformen gegen Markenpiraterie vor.|Markenpiraterie
+Mindesturlaub|statutory minimum annual leave|den gesetzlichen Mindesturlaub gewähren|Der Arbeitgeber muss den gesetzlichen Mindesturlaub auch bei Teilzeit gewähren.|Mindesturlaub
+Mietrecht|tenancy law|sich im Mietrecht beraten lassen|Der Verein bietet seinen Mitgliedern eine Beratung zum Mietrecht an.|Mietrecht
+Mitwirkungspflicht|duty to cooperate|einer Mitwirkungspflicht nachkommen|Die Behörde erklärte ihm, welche Unterlagen er wegen seiner Mitwirkungspflicht einreichen muss.|Mitwirkungspflicht
+Nettomiete|base rent excluding service charges|die Nettomiete erhöhen|Im Schreiben steht, ab welchem Monat die Nettomiete steigen soll.|Nettomiete
+Patientendokumentation|patient documentation; patient records|die Patientendokumentation vervollständigen|Nach dem Hausbesuch ergänzte die Pflegekraft die Patientendokumentation.|Patientendokumentation
+Personalfluktuation|staff turnover|die Personalfluktuation senken|Mit verlässlichen Dienstplänen will die Leitung die Personalfluktuation senken.|Personalfluktuation
+Pflegeversicherung|long-term care insurance|Leistungen der Pflegeversicherung beantragen|Die Angehörigen beantragten Leistungen bei der Pflegeversicherung.|Pflegeversicherung
+Produktionsstätte|production facility; manufacturing site|eine Produktionsstätte eröffnen|Der Hersteller eröffnete eine neue Produktionsstätte in der Region.|Produktionsstätte
+Prozessmanagement|process management|das Prozessmanagement verbessern|Durch ein gemeinsames Prozessmanagement lassen sich doppelte Arbeitsschritte erkennen.|Prozessmanagement
+Rechtsprechung|case law; judicial decisions|die aktuelle Rechtsprechung berücksichtigen|Bei der Prüfung der Kündigung berücksichtigte die Anwältin die aktuelle Rechtsprechung.|Rechtsprechung
+Rückschau|review of past events; retrospective|in der Rückschau|In der Rückschau erwies sich die frühe Beteiligung der Belegschaft als hilfreich.|Rückschau
+Schachtelsatz|convoluted sentence with nested clauses|einen langen Schachtelsatz aufteilen|Für die Broschüre teilte die Redakteurin den langen Schachtelsatz in zwei kurze Sätze auf.|Schachtelsatz
+Sprechtempo|speaking rate|das Sprechtempo verringern|Während der Präsentation verringerte er das Sprechtempo, damit alle folgen konnten.|Sprechtempo
+Urlaubssperre|temporary ban on taking leave|eine Urlaubssperre verhängen|Für die Woche der Inventur verhängte das Unternehmen eine Urlaubssperre.|Urlaubssperre
+Verhaltenskodex|code of conduct|einen Verhaltenskodex verabschieden|Die Geschäftsführung verabschiedete einen Verhaltenskodex zum Umgang mit Interessenkonflikten.|Verhaltenskodex
+Widerrufsrecht|right of withdrawal; right to cancel|vom Widerrufsrecht Gebrauch machen|Die Kundin machte nach dem Onlinekauf von ihrem Widerrufsrecht Gebrauch.|Widerrufsrecht
+Befristung|fixed term; time limit|die Befristung eines Arbeitsvertrags|Im Bewerbungsgespräch fragte sie nach dem Grund für die Befristung der Stelle.|Befristung
+Befristungsgesetz|law governing fixed-term employment|die Vorgaben des Teilzeit- und Befristungsgesetzes beachten|Im Teilzeit- und Befristungsgesetz stehen die Regeln für befristete Arbeitsverträge.|Befristungsgesetz
+Filialleiter/in|branch manager|eine Stelle als Filialleiter antreten|Im Frühjahr soll er die Stelle als Filialleiter übernehmen.|Filialleiter
+Buchhalter/in|accountant; bookkeeper|als Buchhalter tätig sein|Der Buchhalter prüfte die fehlenden Belege vor dem Monatsabschluss.|Buchhalter
+Lernassistent/in|learning assistant|einen digitalen Lernassistenten einsetzen|Der digitale Lernassistent schlägt passend zum Lernstand weitere Übungen vor.|Lernassistent
+Monteur/in|fitter; installation technician|als Monteur vor Ort arbeiten|Der Monteur prüfte vor dem Einbau, ob alle Ersatzteile vorhanden waren.|Monteur
+Organisationsberater/in|organisational consultant|einen Organisationsberater hinzuziehen|Für die Neuverteilung der Aufgaben zog die Firma einen Organisationsberater hinzu.|Organisationsberater
+Prüfer/in|examiner; inspector; auditor|Rückfragen des Prüfers beantworten|Der Prüfer bat die Kandidatin, ihre Entscheidung anhand eines Beispiels zu begründen.|Prüfer
+(mannlose) Fertigung|unattended production; manufacturing without on-site operators|auf mannlose Fertigung umstellen|Bei der mannlosen Fertigung läuft die Anlage nachts ohne Bedienpersonal vor Ort.|mannlosen Fertigung
+Grundvertrauen|basic trust|Grundvertrauen aufbauen|Verlässliche Absprachen helfen neuen Mitarbeitenden, Grundvertrauen in ihr Team aufzubauen.|Grundvertrauen
+Gesprächsnachbereitung|follow-up after a conversation|die Gesprächsnachbereitung übernehmen|Zur Gesprächsnachbereitung hielt sie die vereinbarten Termine schriftlich fest.|Gesprächsnachbereitung
+Entwicklungsperspektive|prospects for development or advancement|eine berufliche Entwicklungsperspektive bieten|Die Abteilung bietet Auszubildenden nach dem Abschluss eine klare Entwicklungsperspektive.|Entwicklungsperspektive
+Engpassanalyse|bottleneck analysis|eine Engpassanalyse durchführen|Die Engpassanalyse zeigte, dass sich die Aufträge vor der Qualitätskontrolle stauten.|Engpassanalyse
+Postkorbübung|in-tray exercise; prioritisation exercise|eine Postkorbübung bearbeiten|In der Postkorbübung mussten die Bewerbenden dringende Anfragen von Routineaufgaben unterscheiden.|Postkorbübung
+Telefonnotiz|note of a phone call; telephone memo|eine Telefonnotiz hinterlassen|Die Mitarbeiterin hinterließ dem Kollegen eine Telefonnotiz mit der Rückrufnummer.|Telefonnotiz
+Unterhaltsrecht|maintenance law; law governing financial support|sich zum Unterhaltsrecht beraten lassen|Das Paar ließ sich nach der Trennung zum Unterhaltsrecht beraten.|Unterhaltsrecht
+# Einheit 1: remaining gaps and draft translations
+ambivalent|ambivalent; having mixed feelings|einer Veränderung ambivalent gegenüberstehen|Die Mitarbeiterin steht der geplanten Versetzung ambivalent gegenüber.|ambivalent
+Arbeitsorganisation|organisation of work; work organisation|die interne Arbeitsorganisation verbessern|Durch klare Zuständigkeiten können wir die Arbeitsorganisation verbessern.|Arbeitsorganisation
+Aufgabengebiet|area of responsibility; range of duties|das Aufgabengebiet erweitern|Durch die Beförderung hat sich ihr Aufgabengebiet erweitert.|Aufgabengebiet
+Ausprägung|degree or manifestation of a trait|die Ausprägung eines Merkmals|Der Test erfasst die Ausprägung verschiedener Persönlichkeitsmerkmale.|Ausprägung
+sich über austauschen|to exchange views or information about something|sich über berufliche Ziele austauschen|Im Workshop können sich die Teilnehmenden über ihre beruflichen Ziele austauschen.|austauschen
+Berufskolleg|vocational college; type of vocational school in some German states|ein Berufskolleg besuchen|Nach der Schule besuchte sie ein kaufmännisches Berufskolleg.|Berufskolleg
+Bewerbungsmanagement|management of job applications; recruitment administration|das Bewerbungsmanagement digitalisieren||
+ein vollständiges Bild gewinnen von|to get a complete picture of something|ein vollständiges Bild von der Lage gewinnen|Wir möchten ein vollständiges Bild von der Lage gewinnen, bevor wir eine Entscheidung treffen.|ein vollständiges Bild
+Bodenständigkeit|practical, down-to-earth attitude|für seine Bodenständigkeit geschätzt werden|Trotz seines Erfolgs wird er im Team für seine Bodenständigkeit geschätzt.|Bodenständigkeit
+Budgetplanung|budget planning|die jährliche Budgetplanung abschließen|Die Abteilung will ihre Budgetplanung bis Freitag abschließen.|Budgetplanung
+einschlägig|relevant; directly related to the subject|einschlägige Berufserfahrung mitbringen|Für diese Stelle müssen Sie einschlägige Berufserfahrung mitbringen.|einschlägige
+Einstellungstermin|date of hire; employment start date|den Einstellungstermin festlegen|Den Einstellungstermin legen wir nach Rücksprache mit der Personalabteilung fest.|Einstellungstermin
+Erzieher/in|early childhood educator; childcare educator|als Erzieherin in einer Kita arbeiten|Sie arbeitet seit drei Jahren als Erzieherin in einer Kindertagesstätte.|Erzieherin
+Erziehungswissenschaft|educational science; academic study of education|Erziehungswissenschaft studieren|Nach ihrer Ausbildung entschied sie sich, Erziehungswissenschaft zu studieren.|Erziehungswissenschaft
+im Gedächtnis haften|to stick in the memory|lange im Gedächtnis haften bleiben||
+einen Hang haben zu|to have a tendency towards something|einen Hang zum Perfektionismus haben|Unser Teamleiter hat einen Hang zum Perfektionismus und prüft selbst kleine Änderungen zweimal.|einen Hang
+initiativ|proactive; showing initiative|initiativ werden|Wenn ein Problem länger ungelöst bleibt, wird sie von sich aus initiativ.|initiativ
+Innovationskraft|capacity for innovation|die Innovationskraft eines Unternehmens stärken|Die Firma stärkt ihre Innovationskraft durch Investitionen in Forschung und Entwicklung.|Innovationskraft
+Jahresbrutto|annual gross pay; gross annual salary|das vereinbarte Jahresbrutto|Das vereinbarte Jahresbrutto finden Sie im Arbeitsvertrag.|Jahresbrutto
+jovial|genial and overly familiar; affably informal|in jovialem Ton sprechen|Der neue Chef klopfte dem Bewerber jovial auf die Schulter.|jovial
+Kontakt: Kontakt aufnehmen zu|to get in touch with someone; to establish contact with someone|Kontakt zu einer Beratungsstelle aufnehmen|Für eine erste Einschätzung sollten Sie Kontakt zu einer Beratungsstelle aufnehmen.|Kontakt
+kundenorientiert|customer-oriented; customer-focused|kundenorientiert handeln|Wer kundenorientiert handelt, nimmt Beschwerden ernst und sucht nach einer Lösung.|kundenorientiert
+Logistik-Anbieter/in|logistics service provider|einen zuverlässigen Logistikanbieter beauftragen|Für den Versand ins Ausland beauftragen wir einen erfahrenen Logistikanbieter.|Logistikanbieter
+Logistikdienstleister/in|logistics service provider|mit einem Logistikdienstleister zusammenarbeiten||
+Logistikfirma|logistics company|eine Logistikfirma mit dem Transport beauftragen|Eine regionale Logistikfirma übernimmt den Transport der Waren.|Logistikfirma
+Logistik-Unternehmen|logistics company|bei einem Logistikunternehmen arbeiten|Nach dem Studium begann sie bei einem Logistikunternehmen zu arbeiten.|Logistikunternehmen
+die halbe Miete sein|to be half the battle|gute Vorbereitung ist die halbe Miete|Für ein schwieriges Gespräch ist eine gute Vorbereitung schon die halbe Miete.|die halbe Miete
+nachbeten|to parrot; to repeat uncritically; literally, to repeat a prayer|eine Behauptung unkritisch nachbeten|Wir sollten die Behauptung erst prüfen, statt sie einfach nachzubeten.|nachzubeten
+Narzissmus|narcissism; excessive self-admiration|stark ausgeprägter Narzissmus|Im Seminar diskutierten wir, wie sich Narzissmus auf die Zusammenarbeit auswirken kann.|Narzissmus
+Neurotizismus|neuroticism; tendency towards emotional instability|ein hoher Wert für Neurotizismus||
+Online-Portal|online portal|sich im Online-Portal anmelden|Die Bewerbungsunterlagen können Sie direkt im Online-Portal hochladen.|Online-Portal
+Optimierungspotenzial|scope for improvement; potential for optimisation|Optimierungspotenzial erkennen|Bei der Bearbeitung von Rücksendungen sieht das Team noch erhebliches Optimierungspotenzial.|Optimierungspotenzial
+Pate/Patin|mentor or buddy for a new colleague; godparent|als Patin neue Kolleginnen begleiten|Während der Einarbeitung steht der neuen Kollegin eine erfahrene Patin zur Seite.|Patin
+Patzer|slip-up; blunder|sich einen Patzer leisten|Bei der Präsentation leistete er sich einen kleinen Patzer, den er sofort korrigierte.|Patzer
+penibel|meticulous; exceedingly careful; fastidious|etwas penibel kontrollieren|Die Mitarbeiterin kontrolliert alle Angaben penibel, bevor sie den Vertrag verschickt.|penibel
+Personalbeschaffungsprozess|recruitment process; staff recruitment process|den Personalbeschaffungsprozess verkürzen|Durch klare Auswahlkriterien konnte die Firma den Personalbeschaffungsprozess verkürzen.|Personalbeschaffungsprozess
+Personalmitarbeiter/in|HR staff member; HR employee|eine Personalmitarbeiterin um Auskunft bitten|Eine Personalmitarbeiterin beantwortete Fragen zum Ablauf der Bewerbung.|Personalmitarbeiterin
+Persönlichkeitsmerkmal|personality trait|ein Persönlichkeitsmerkmal erfassen|Gewissenhaftigkeit ist ein Persönlichkeitsmerkmal, das in vielen Fragebögen erfasst wird.|Persönlichkeitsmerkmal
+Praktikumsbescheinigung|internship certificate; written confirmation of an internship|eine Praktikumsbescheinigung ausstellen|Nach Abschluss des Praktikums stellte ihr der Betrieb eine Praktikumsbescheinigung aus.|Praktikumsbescheinigung
+Praxisabschnitt|practical training phase; work placement phase|einen Praxisabschnitt im Betrieb absolvieren||
+praxisintegriert|integrating practical training into a course of study|ein praxisintegriertes Studium absolvieren|Ein praxisintegriertes Studium verbindet Lehrveranstaltungen mit längeren Praxisphasen im Betrieb.|praxisintegriertes
+Projektcontrolling|project monitoring and control|das Projektcontrolling übernehmen|Im Projektcontrolling vergleichen wir regelmäßig den Fortschritt mit dem Zeitplan und die Ausgaben mit dem Budget.|Projektcontrolling
+Projektmanager/in|project manager|als Projektmanagerin arbeiten||
+prozessbegleitend|throughout a process; accompanying a process|prozessbegleitende Beratung anbieten|Die Beratungsstelle bietet prozessbegleitende Unterstützung an und bleibt bis zum Abschluss erreichbar.|prozessbegleitende
+Referenznummer|reference number|die Referenznummer angeben|Bitte geben Sie bei Rückfragen die Referenznummer Ihrer Bewerbung an.|Referenznummer
+renitent|defiant; stubbornly uncooperative|sich renitent verhalten|Der Teilnehmer verhielt sich renitent und verweigerte jede Mitarbeit.|renitent
+resilient|resilient; able to recover from setbacks|in Krisen resilient bleiben|Das Team blieb auch nach mehreren Rückschlägen resilient und organisierte seine Arbeit neu.|resilient
+SAP-Erfahrung|experience with SAP software|SAP-Erfahrung mitbringen|Für diese Position in der Buchhaltung sollten Sie möglichst SAP-Erfahrung mitbringen.|SAP-Erfahrung
+Selbstmarketing|self-promotion; self-marketing|gezieltes Selbstmarketing betreiben|Zum Selbstmarketing gehört es, die eigenen Erfolge konkret und glaubwürdig zu beschreiben.|Selbstmarketing
+selbstverantwortlich|on one's own responsibility; independently and accountably|eine Aufgabe selbstverantwortlich erledigen|Die Auszubildenden dürfen das Projekt weitgehend selbstverantwortlich planen.|selbstverantwortlich
+Softwarelösung|software solution|eine passende Softwarelösung einführen|Die Firma sucht eine Softwarelösung, mit der sich Bestellungen zentral verwalten lassen.|Softwarelösung
+Sprachbaustein|language-use gap-fill item; often plural for the exam section|den Prüfungsteil Sprachbausteine üben||
+Sprachdiplom|language diploma; language proficiency certificate|ein anerkanntes Sprachdiplom erwerben|Mit einem anerkannten Sprachdiplom kann sie ihre Deutschkenntnisse nachweisen.|Sprachdiplom
+Storytelling|storytelling; communicating through narratives|Storytelling in einer Präsentation einsetzen|Mit Storytelling können Sie in der Präsentation zeigen, wie Sie ein konkretes Problem gelöst haben.|Storytelling
+strebsam|ambitious and hard-working; diligent|eine strebsame Auszubildende|Die strebsame Auszubildende bereitete sich gründlich auf die Prüfung vor.|strebsame
+Strebsamkeit|diligence; drive to achieve|durch Strebsamkeit auffallen|Schon während ihrer Ausbildung fiel sie durch ihre Strebsamkeit auf.|Strebsamkeit
+Teamerfahrung|experience working in a team|Teamerfahrung mitbringen|Für die Projektstelle ist Teamerfahrung ebenso wichtig wie Fachwissen.|Teamerfahrung
+Technologieberatung|technology consulting|in der Technologieberatung tätig sein|Sie arbeitet in der Technologieberatung und hilft Firmen bei der Auswahl geeigneter Software.|Technologieberatung
+Urteil: sich ein Urteil bilden über|to form a judgement about someone or something|sich ein fundiertes Urteil über etwas bilden|Lesen Sie beide Stellungnahmen, bevor Sie sich ein Urteil bilden.|ein Urteil bilden
+Verträglichkeit|agreeableness (personality trait); tolerance or compatibility in other contexts|Verträglichkeit als Persönlichkeitsmerkmal||
+zukunftssicher|future-proof; viable in the long term|eine zukunftssichere Lösung entwickeln|Wir brauchen eine zukunftssichere Lösung, die sich bei Bedarf erweitern lässt.|zukunftssichere
+Altersvorsorge|retirement provision; retirement planning|betriebliche Altersvorsorge anbieten|Der Arbeitgeber bietet allen Beschäftigten eine betriebliche Altersvorsorge an.|Altersvorsorge
+Kontakt aufnehmen zu|to get in touch with someone; to establish contact with someone|Kontakt zu einem Ansprechpartner aufnehmen|Sie möchte vor der Bewerbung Kontakt zum zuständigen Ansprechpartner aufnehmen.|Kontakt
+im Vorfeld erforderlich|required beforehand; necessary in advance|eine im Vorfeld erforderliche Anmeldung|Für den Workshop ist eine Anmeldung im Vorfeld erforderlich.|im Vorfeld erforderlich
+jdn. unter Druck setzen|to put someone under pressure|Beschäftigte unter Druck setzen|Die knappe Frist darf kein Grund sein, die Beschäftigten unter Druck zu setzen.|unter Druck
+sich ein Urteil bilden über|to form a judgement about someone or something|sich ein eigenes Urteil über etwas bilden|Erst nach dem Gespräch können wir uns ein Urteil über die Situation bilden.|ein Urteil
+Wert legen auf|to attach importance to; to value|großen Wert auf Pünktlichkeit legen|Unsere Kundinnen und Kunden legen großen Wert auf eine verlässliche Lieferung.|großen Wert
+Entlohnung|pay; remuneration|eine faire Entlohnung vereinbaren|Der Betriebsrat setzt sich für eine faire Entlohnung aller Beschäftigten ein.|Entlohnung
+verbunden mit|linked to; associated with|mit zusätzlichen Kosten verbunden sein||
+plappern wie ein Papagei|to chatter like a parrot; to parrot what others say|fremde Aussagen wie ein Papagei nachplappern|Statt selbst Stellung zu nehmen, plappert er wie ein Papagei alles nach, was sein Chef sagt.|wie ein Papagei
+gegebenenfalls|if necessary; where applicable|gegebenenfalls Unterlagen nachreichen|Fehlende Unterlagen können Sie gegebenenfalls nachreichen.|gegebenenfalls
+Großraumbüro|open-plan office|in einem Großraumbüro arbeiten|Im Großraumbüro finden längere Telefonate in einem separaten Raum statt.|Großraumbüro
+# Replace the remaining automatically generated sample sentences
+Agrarwirtschaft|agricultural sector; agricultural economy|in der Agrarwirtschaft tätig sein|Viele Betriebe der Agrarwirtschaft passen sich an häufigere Trockenperioden an.|Agrarwirtschaft
+Airbus|Airbus aircraft|mit einem Airbus fliegen|Wegen der hohen Nachfrage setzt die Fluggesellschaft auf dieser Strecke einen größeren Airbus ein.|Airbus
+Akquise|acquisition of new clients or business; prospecting|die Akquise neuer Kunden übernehmen|Im nächsten Quartal übernimmt das Vertriebsteam die Akquise von Neukunden in Süddeutschland.|Akquise
+allgemeinbildend|providing a general rather than vocational education|eine allgemeinbildende Schule besuchen|Nach dem Abschluss an einer allgemeinbildenden Schule begann sie eine Ausbildung.|allgemeinbildenden
+Altenpfleger/in|geriatric care worker; elderly-care worker|als Altenpflegerin im Pflegeheim arbeiten|Die Altenpflegerin half dem Bewohner beim Aufstehen und begleitete ihn zum Frühstück.|Altenpflegerin
+arbeitsintensiv|labour-intensive; requiring a lot of work|ein arbeitsintensiver Prozess|Die manuelle Prüfung jeder Bestellung ist sehr arbeitsintensiv.|arbeitsintensiv
+arbeitsrechtlich|relating to labour law; under employment law|einen Fall arbeitsrechtlich prüfen|Ob die Versetzung zulässig ist, muss zunächst arbeitsrechtlich geprüft werden.|arbeitsrechtlich
+Aufzugsmaschine|lift drive unit; elevator hoisting machine|die Aufzugsmaschine warten|Bei der Wartung stellte die Technikerin fest, dass die Aufzugsmaschine ausgetauscht werden muss.|Aufzugsmaschine
+ausdienen|to reach the end of one's service; to have had one's day|die alte Anlage hat ausgedient|Nach dreißig Jahren hat die alte Anlage ausgedient und wird durch eine sparsamere ersetzt.|ausgedient
+zum Ausdruck kommen|to be expressed; to become apparent|im Gespräch deutlich zum Ausdruck kommen|In der Rückmeldung kam deutlich zum Ausdruck, wie wichtig der Belegschaft verlässliche Arbeitszeiten sind.|zum Ausdruck
+Ausgrenzung|exclusion; marginalisation|soziale Ausgrenzung verhindern|Das Projekt soll der Ausgrenzung von Menschen mit Behinderungen entgegenwirken.|Ausgrenzung
+etw. aushandeln|to negotiate something; to agree on something through negotiation|einen Tarifvertrag aushandeln|Gewerkschaft und Arbeitgeber wollen bis Freitag einen neuen Tarifvertrag aushandeln.|aushandeln
+Auskleiden|lining the inside of something|das Auskleiden eines Behälters|Das Auskleiden des Behälters mit Kunststoff schützt die Innenwände vor Korrosion.|Auskleiden
+# Misleading draft translations across the other units
+allzu oft|all too often|allzu oft übersehen werden|Die Folgen einer solchen Entscheidung werden allzu oft unterschätzt.|allzu oft
+sich einer Sache annehmen|to see to something; to take responsibility for something|sich eines Anliegens annehmen|Die Personalabteilung wird sich Ihres Anliegens annehmen.|annehmen
+ein geringes/hohes Ansehen genießen|to have low or high standing; to be held in low or high regard|bei den Beschäftigten hohes Ansehen genießen|Die Betriebsärztin genießt bei den Beschäftigten hohes Ansehen.|hohes Ansehen
+anstacheln zu|to incite or egg someone on to do something|jemanden zur Revanche anstacheln|Einige Kollegen stachelten ihn dazu an, sich für die Kritik zu rächen.|stachelten
+Anti-Fußschweiß-Sohle|anti-perspiration insole; insole designed to reduce sweaty feet|Anti-Fußschweiß-Sohlen in Arbeitsschuhen tragen|Für seine Arbeitsschuhe kaufte er ein Paar Anti-Fußschweiß-Sohlen.|Anti-Fußschweiß-Sohlen
+AR-Applikation|augmented reality application|eine AR-Applikation für die Wartung einsetzen|Die AR-Applikation zeigt den Technikern, welches Bauteil sie als Nächstes prüfen müssen.|AR-Applikation
+arg: im Argen liegen = problematisch sein|to be in a bad state; to be seriously amiss|bei der Organisation im Argen liegen|Bei der internen Kommunikation liegt noch einiges im Argen.|im Argen
+assoziieren mit|to associate with; to connect mentally with|eine Farbe mit einer Marke assoziieren|Viele Menschen assoziieren diese Farbe mit der Marke.|assoziieren
+auf der Hand liegen: etw. ist klar, eindeutig|to be obvious; to be evident|die Gründe liegen auf der Hand|Die Vorteile einer übersichtlichen Anleitung liegen auf der Hand.|auf der Hand
+auf die Pelle rücken|to crowd someone; to pester or press someone (informal)|jemandem zu sehr auf die Pelle rücken|In der Warteschlange rückte mir jemand so dicht auf die Pelle, dass ich einen Schritt nach vorn machen musste.|auf die Pelle
+(gut) aufbereitet|well prepared or presented (information); processed (material)|übersichtlich aufbereitete Daten|Dank der gut aufbereiteten Daten konnte der Vorstand die Entwicklung schnell nachvollziehen.|aufbereiteten
+aufklären über|to inform someone about something; to explain something to someone|über gesundheitliche Risiken aufklären|Die Ärztin konnte die Beschäftigten über die gesundheitlichen Risiken aufklären.|aufklären
+Ausbildungsvergütung|pay received during vocational training; apprentice pay|eine monatliche Ausbildungsvergütung erhalten||
+außerstande: sich außerstande sehen etw. zu tun|to feel unable to do something; to be unable to do something|sich außerstande sehen, eine Frist einzuhalten|Aufgrund des Personalausfalls sieht sich der Betrieb außerstande, die Frist einzuhalten.|außerstande
+jmdm. ausweichen|to avoid or dodge someone; to step aside for someone|einem entgegenkommenden Radfahrer ausweichen|Auf dem schmalen Weg musste die Fußgängerin einem Radfahrer ausweichen.|ausweichen
+Automobilhersteller/in|car manufacturer; automaker|mit einem Automobilhersteller zusammenarbeiten|Ein deutscher Automobilhersteller eröffnete dort ein neues Entwicklungszentrum.|Automobilhersteller
+im Bau sein|to be under construction|sich noch im Bau befinden|Die neue Werkhalle ist noch im Bau und soll im Herbst fertig werden.|im Bau
+Baumwollproduktion|cotton production|die Baumwollproduktion nachhaltiger gestalten|Die Region versucht, den Wasserverbrauch in der Baumwollproduktion zu senken.|Baumwollproduktion
+Baumwollstrauch|cotton plant; cotton bush|Baumwollsträucher anbauen||
+Bedeutungsträger|bearer of meaning; element that carries meaning|der eigentliche Bedeutungsträger eines Ausdrucks||
+Befürworter/in|supporter; advocate|eine Befürworterin der Reform|Die Betriebsrätin ist eine Befürworterin flexibler Arbeitszeiten.|Befürworterin
+beimischen|to mix in; to add as an ingredient|dem Material ein Bindemittel beimischen|Um die Mischung zu stabilisieren, muss man ihr ein Bindemittel beimischen.|beimischen
+belangen für|to hold someone legally responsible for something; to take legal action against someone for something|für einen Verstoß rechtlich belangt werden|Der Betreiber kann für den Verstoß rechtlich belangt werden.|belangt
+belehren über|to formally inform someone about something; to instruct someone about something|jemanden über seine Rechte belehren|Vor der Vernehmung muss die Polizei die Beschuldigte über ihre Rechte belehren.|belehren
+Bereichsleiter/in|head of a division; department head|die zuständige Bereichsleiterin informieren|Die zuständige Bereichsleiterin überprüft, ob genügend Personal für das Projekt eingeplant ist.|Bereichsleiterin
+Bergsporttextilienhersteller/in|manufacturer of clothing or textiles for mountain sports|mit einem Bergsporttextilienhersteller kooperieren||
+Berufsbereich|occupational field; area of work|in einem technischen Berufsbereich arbeiten|Im Praktikum wollte sie einen anderen Berufsbereich kennenlernen.|Berufsbereich
+Berufskraftfahrer/in|professional driver; commercial driver|als Berufskraftfahrerin arbeiten|Die Berufskraftfahrerin überprüft vor jeder Fahrt die Ladungssicherung.|Berufskraftfahrerin
+Besetzungstermin|date by which a vacancy is to be filled; intended start date|den geplanten Besetzungstermin verschieben|Weil das Auswahlverfahren länger dauerte, verschob die Firma den Besetzungstermin.|Besetzungstermin
+Bestellwesen|ordering operations; ordering system|das Bestellwesen zentral organisieren||
+Betriebsbefragung|survey of businesses or establishments|eine Betriebsbefragung durchführen|Die Kammer führte eine Betriebsbefragung zum Fachkräftebedarf in der Region durch.|Betriebsbefragung
+Beurteilungsmuster|pattern of judgement or assessment|verfestigte Beurteilungsmuster hinterfragen||
+bewahren: einen kühlen Kopf bewahren|to keep a cool head; to stay calm under pressure|auch unter Zeitdruck einen kühlen Kopf bewahren|Trotz der Störung konnte das Team einen kühlen Kopf bewahren.|einen kühlen Kopf
+Bewegungsablauf|sequence of movements; movement pattern|einen Bewegungsablauf einüben|Die Trainerin zeigte den Beschäftigten, wie sie den Bewegungsablauf beim Heben verbessern können.|Bewegungsablauf
+Big Data, ohne Artikel, Sg.|big data|Big Data auswerten|Mithilfe von Big Data kann das Unternehmen Muster in Millionen von Bestellungen erkennen.|Big Data
+Bildsprache|visual language; imagery|eine einheitliche Bildsprache entwickeln||
+Bildungsbegriff|concept of education; understanding of what education means|einen umfassenden Bildungsbegriff vertreten|Ein umfassender Bildungsbegriff geht über die reine Vermittlung von Fachwissen hinaus.|Bildungsbegriff
+Bio-Olivenbauer/in|organic olive grower|Oliven direkt von einem Bio-Olivenbauern beziehen|Die Bio-Olivenbäuerin verzichtet beim Anbau auf synthetische Pflanzenschutzmittel.|Bio-Olivenbäuerin
+Biowert|physiological measurement; health metric|Biowerte mit einer App überwachen|Die Anwendung wertet Biowerte wie Puls und Atemfrequenz aus.|Biowerte
+bitternötig|badly needed; urgently necessary|eine Pause bitternötig haben|Nach der langen Nachtschicht hatte das Team eine Pause bitternötig.|bitternötig
+Branchenanalyse|industry analysis; sector analysis|eine fundierte Branchenanalyse erstellen|Die Branchenanalyse zeigt, welche Anbieter in diesem Markt am stärksten wachsen.|Branchenanalyse
+das Blaue vom Himmel herunterlügen|to lie through one's teeth; to tell outrageous lies|jemandem das Blaue vom Himmel herunterlügen|Als er auf die fehlenden Unterlagen angesprochen wurde, log er uns das Blaue vom Himmel herunter.|das Blaue vom Himmel
+# Einheit 2: Lebensübergänge und lebenslanges Lernen
+altersspezifisch|age-specific|altersspezifische Entwicklungsaufgaben||
+einen Antrag stellen|to submit an application; to put forward a motion|einen Antrag auf Freistellung stellen|Für die Weiterbildung muss sie einen Antrag auf Freistellung stellen.|einen Antrag
+Beschäftigungsfähigkeit|employability; ability to find and remain in employment|die eigene Beschäftigungsfähigkeit erhalten|Regelmäßige Weiterbildung hilft Beschäftigten, ihre Beschäftigungsfähigkeit zu erhalten.|Beschäftigungsfähigkeit
+bildungspolitisch|related to education policy|bildungspolitische Ziele verfolgen|Die Initiative verfolgt bildungspolitische Ziele, etwa den leichteren Zugang zur Weiterbildung.|bildungspolitische
+Dramaturgie|dramatic structure; way a story or presentation unfolds|die Dramaturgie eines Vortrags gestalten|Die Dramaturgie des Vortrags führte Schritt für Schritt zur entscheidenden Frage.|Dramaturgie
+unter Druck geraten|to come under pressure|wegen knapper Fristen unter Druck geraten|Als zwei Lieferungen ausfielen, geriet das Projektteam unter Druck.|unter Druck
+zu Ende kommen|to come to an end; to wrap up|mit dem Vortrag zu Ende kommen|Ich möchte jetzt zu Ende kommen und die wichtigsten Ergebnisse zusammenfassen.|zu Ende kommen
+jmdm./etw. entgegenwirken|to counteract something; to work against something|einem Fachkräftemangel entgegenwirken|Das Unternehmen will dem Fachkräftemangel mit interner Weiterbildung entgegenwirken.|entgegenwirken
+Entwicklungsaufgabe|developmental task; challenge associated with a stage of life|eine altersspezifische Entwicklungsaufgabe||
+Entwicklungspsychologie|developmental psychology|eine Frage aus der Entwicklungspsychologie||
+in Erstaunen geraten/versetzen|to be astonished; to astonish someone|das Publikum in Erstaunen versetzen|Die ungewöhnliche Vorführung versetzte das Publikum in Erstaunen.|in Erstaunen
+sich erstrecken auf/über|to extend to; to span or cover|sich über mehrere Monate erstrecken|Die berufsbegleitende Fortbildung erstreckt sich über mehrere Monate.|erstreckt
+Erziehungswissenschaftler/in|educational researcher; scholar of education|als Erziehungswissenschaftlerin forschen|Die Erziehungswissenschaftlerin untersucht den Übergang von der Schule in die Ausbildung.|Erziehungswissenschaftlerin
+Feedback; Feedback bekommen|feedback; to receive feedback|konstruktives Feedback bekommen|Nach ihrem ersten Kundengespräch bekam sie konstruktives Feedback von ihrer Ausbilderin.|Feedback
+Fernstudium|distance learning; distance-learning degree programme|ein berufsbegleitendes Fernstudium absolvieren|Neben ihrer Arbeit absolviert sie ein Fernstudium im Bereich Personalmanagement.|Fernstudium
+die Flucht ergreifen|to take flight; to flee|bei Gefahr die Flucht ergreifen|Als die Alarmanlage losging, ergriffen die Einbrecher die Flucht.|die Flucht
+fokussieren|to focus on; to concentrate on|sich auf die Kernfragen fokussieren|Für den kurzen Vortrag sollten wir uns auf die wichtigsten Ergebnisse fokussieren.|fokussieren
+eine Forderung stellen|to make a demand|eine konkrete Forderung stellen|Bei der Verhandlung stellte der Betriebsrat eine konkrete Forderung zur Arbeitszeit.|eine konkrete Forderung
+Gender|gender, especially as a social category|Gender in der Forschung berücksichtigen|Das Projekt untersucht, welche Rolle Gender bei der Berufswahl spielt.|Gender
+Genderstereotyp|gender stereotype|ein verbreitetes Genderstereotyp hinterfragen|Die Kampagne hinterfragt das Genderstereotyp, Technik sei nur etwas für Männer.|Genderstereotyp
+Gerontologie|gerontology; scientific study of ageing|in der Gerontologie forschen|Die Gerontologie untersucht unter anderem, wie sich soziale Beziehungen im Alter verändern.|Gerontologie
+ein Geschäft per Handschlag schließen|to seal a deal with a handshake|ein Geschäft per Handschlag besiegeln|Die beiden Unternehmen wollten das Geschäft per Handschlag schließen und erst später schriftlich festhalten.|per Handschlag
+Gesellschaftsfähigkeit|ability to participate in social and public life (in this educational context)|Gesellschaftsfähigkeit durch kulturelle Bildung fördern|Der Bericht versteht unter Gesellschaftsfähigkeit die Möglichkeit, am kulturellen und sozialen Leben teilzunehmen.|Gesellschaftsfähigkeit
+Gesprächsablauf|course or structure of a conversation|den Gesprächsablauf gemeinsam planen|Vor dem Kundentermin sprachen wir den geplanten Gesprächsablauf durch.|Gesprächsablauf
+gewichtet|weighted; given a relative importance|unterschiedlich gewichtete Kriterien|Die Kriterien werden je nach Stelle unterschiedlich gewichtet.|gewichtet
+Handlungsempfehlung|recommendation on how to proceed|eine konkrete Handlungsempfehlung geben|Der Prüfbericht enthält für jeden Mangel eine konkrete Handlungsempfehlung.|Handlungsempfehlung
+sich über etwas im Klaren sein|to be aware of something; to understand something clearly|sich über die Folgen im Klaren sein|Vor der Unterschrift müssen wir uns über die finanziellen Folgen im Klaren sein.|im Klaren
+in Betrieb nehmen|to put into operation; to commission|eine neue Anlage in Betrieb nehmen||
+Integrationsplan|integration plan; plan to promote inclusion|einen kommunalen Integrationsplan umsetzen|Der kommunale Integrationsplan sieht zusätzliche Sprachkurse für Erwachsene vor.|Integrationsplan
+Interesse wecken|to spark interest; to get someone interested|Interesse an einer Ausbildung wecken|Die Betriebsbesichtigung soll bei Jugendlichen Interesse an einer Ausbildung wecken.|Interesse
+Karrierecoach|career coach|mit einem Karrierecoach über berufliche Ziele sprechen|Ein Karrierecoach half ihm, seine nächsten beruflichen Schritte zu planen.|Karrierecoach
+Kaufleute|merchants; businesspeople; commercial professionals|angehende Kaufleute ausbilden|Die Berufsschule bildet angehende Kaufleute im Einzelhandel aus.|Kaufleute
+Kaufmannsgut|merchant's wealth or assets (historical)|das Kaufmannsgut vermehren|Durch den Handel vermehrte die Familie ihr Kaufmannsgut.|Kaufmannsgut
+Kaufmannsgut ist Ebbe und Flut|a merchant's fortunes rise and fall (proverb)|ein altes Sprichwort über das Auf und Ab im Handel|Nach guten und schlechten Geschäftsjahren zitierte sie das Sprichwort „Kaufmannsgut ist Ebbe und Flut“.|Kaufmannsgut ist Ebbe und Flut
+sich über etwas klar werden|to become clear about something; to realise something|sich über die eigenen Ziele klar werden|Vor der Bewerbung wollte sie sich über ihre beruflichen Ziele klar werden.|klar werden
+krisenhaft|marked by crisis; crisis-like|eine krisenhafte Entwicklung|Nach dem plötzlichen Auftragsrückgang nahm die Lage eine krisenhafte Wendung.|krisenhafte
+Krisensicherheit|resilience in a crisis; ability to withstand crises|die Krisensicherheit eines Betriebs erhöhen|Mehrere Bezugsquellen erhöhen die Krisensicherheit des Betriebs, wenn ein Lieferant ausfällt.|Krisensicherheit
+Kritik an etwas üben|to criticise someone or something|sachliche Kritik an einem Vorschlag üben|Die Belegschaft übte Kritik an der kurzfristigen Änderung des Schichtplans.|übte Kritik
+Kritik: mit Kritik umgehen|to handle criticism; to deal with criticism|konstruktiv mit Kritik umgehen|In der Ausbildung lernen wir, mit Kritik umzugehen und Rückmeldungen sinnvoll zu nutzen.|mit Kritik umzugehen
+Kursformat|course format|ein flexibles Kursformat anbieten|Für berufstätige Teilnehmende bietet die Schule ein flexibles Kursformat mit Online-Terminen an.|Kursformat
+Landesgesetz|law enacted by a federal state|ein Landesgesetz erlassen||
+Lebensperiode|period or phase of life|in einer bestimmten Lebensperiode||
+Lebensspanne|lifespan; span of a person's life|über die gesamte Lebensspanne hinweg|Menschen können sich über ihre gesamte Lebensspanne hinweg weiterentwickeln.|Lebensspanne
+Lebenstreppe|staircase depiction of the stages of life|die Lebensphasen als Lebenstreppe darstellen|Die historische Darstellung zeigt den menschlichen Lebenslauf als Lebenstreppe.|Lebenstreppe
+Lehren aus etwas ziehen|to learn lessons from something|Lehren aus einem Fehler ziehen|Die Projektleitung will aus der verspäteten Lieferung Lehren für den nächsten Auftrag ziehen.|Lehren
+Leitsatz|guiding principle; motto|einen Leitsatz formulieren|Bei der Gründung formulierte das Team einen Leitsatz für die Zusammenarbeit.|Leitsatz
+Loslösung|detachment; process of becoming independent|die Loslösung vom Elternhaus|Der Auszug markierte für sie einen wichtigen Schritt bei der Loslösung vom Elternhaus.|Loslösung
+Motivator/in|motivator; person who encourages others|als Motivator im Team wirken|In schwierigen Projektphasen war er ein wichtiger Motivator für das ganze Team.|Motivator
+jmdn. übers Ohr hauen|to rip someone off; to cheat someone (informal)|jemanden beim Kauf übers Ohr hauen|Nach dem Kauf hatte er das Gefühl, dass der Verkäufer ihn übers Ohr gehauen hatte.|übers Ohr gehauen
+Partizipation|participation; active involvement|politische Partizipation ermöglichen|Die Stadt will die Partizipation junger Menschen an kommunalen Entscheidungen stärken.|Partizipation
+Potenzialanalyse|assessment of someone's potential; potential analysis|eine Potenzialanalyse durchführen|Die Potenzialanalyse hilft Jugendlichen, berufliche Interessen und persönliche Stärken zu erkennen.|Potenzialanalyse
+Referenzschreiben|letter of recommendation; reference letter|ein Referenzschreiben beilegen|Der Bewerbung legte sie ein Referenzschreiben ihrer früheren Vorgesetzten bei.|Referenzschreiben
+referieren|to give a presentation or talk on a topic|über aktuelle Forschungsergebnisse referieren|Auf der Fachtagung wird die Dozentin über neue Lernmethoden referieren.|referieren
+die Reißleine ziehen|to pull the plug; to take decisive action before things get worse|rechtzeitig die Reißleine ziehen|Als die Verluste weiter stiegen, zog die Geschäftsführung die Reißleine und stoppte das Vorhaben.|die Reißleine
+Selbstverwirklichung|self-fulfilment; self-realisation|berufliche Selbstverwirklichung suchen|Für ihn bedeutet Selbstverwirklichung, im Beruf eigene Ideen umsetzen zu können.|Selbstverwirklichung
+Sinn stiften|to create or give meaning; to provide a sense of purpose|durch die eigene Arbeit Sinn stiften|Ein soziales Engagement kann Sinn stiften und das Gemeinschaftsgefühl stärken.|Sinn stiften
+Soziologe/Soziologin|sociologist|als Soziologin forschen|Die Soziologin untersucht, wie sich die Arbeitswelt durch Digitalisierung verändert.|Soziologin
+Sparte|branch; sector; division|in einer künstlerischen Sparte tätig sein|Die Sparte für berufliche Weiterbildung wurde im vergangenen Jahr ausgebaut.|Sparte
+spezifisch|specific; particular to something|eine spezifische Anforderung|Die Schulung geht auf die spezifischen Anforderungen kleiner Betriebe ein.|spezifischen
+zur Sprache kommen/bringen|to come up; to bring something up|ein schwieriges Thema zur Sprache bringen|Die Beschäftigten brachten ihre Sorgen über den neuen Dienstplan zur Sprache.|zur Sprache
+Sprachförderung|language development support; language learning support|gezielte Sprachförderung anbieten|Die Schule bietet gezielte Sprachförderung für Jugendliche an, die neu in Deutschland sind.|Sprachförderung
+Studium Generale|general studies programme; broad interdisciplinary university courses|am Studium Generale teilnehmen|Im Studium Generale können Studierende Lehrveranstaltungen außerhalb ihres Fachs besuchen.|Studium Generale
+Suchkanal|search channel; method or platform used to look for something|einen zusätzlichen Suchkanal nutzen|Für die Stellensuche nutzte sie neben Online-Portalen auch persönliche Kontakte als Suchkanal.|Suchkanal
+terminiert|scheduled; set for a specific date; time-bound for a goal|ein klar terminiertes Ziel|Ein terminiertes Ziel gibt vor, bis wann ein Ergebnis erreicht sein soll.|terminiertes
+theoretisch-rezeptiv|focused on acquiring theoretical knowledge rather than practical activity|theoretisch-rezeptive und praktisch-kreative Angebote|Ein theoretisch-rezeptiver Kurs vermittelt Wissen durch Vorträge und Analysen statt durch praktische Übungen.|theoretisch-rezeptiver
+Transition|transition; change from one stage to another|eine berufliche Transition bewältigen||
+tummeln (sich)|to gather or be active in large numbers; to mill about|sich auf einer Messe tummeln|Auf der Bildungsmesse tummelten sich zahlreiche Besucherinnen und Besucher.|tummelten
+einen kurzen Überblick geben|to give a brief overview|einen kurzen Überblick über den Ablauf geben|Zu Beginn möchte ich Ihnen einen kurzen Überblick über das Programm geben.|einen kurzen Überblick
+Übergangskompetenz|ability to manage transitions between stages of life or work|die eigene Übergangskompetenz stärken|Das Coaching soll die Übergangskompetenz von Menschen stärken, die sich beruflich neu orientieren.|Übergangskompetenz
+Unternehmensleitbild|corporate mission statement; statement of an organisation's values and aims|ein Unternehmensleitbild entwickeln|Das Unternehmensleitbild hält fest, welche Werte bei Entscheidungen eine Rolle spielen sollen.|Unternehmensleitbild
+Unterzeichnerstaat|signatory state; country that has signed an agreement|die Unterzeichnerstaaten eines Abkommens|Die Unterzeichnerstaaten treffen sich regelmäßig, um die Umsetzung des Abkommens zu überprüfen.|Unterzeichnerstaaten
+Veränderungsbereitschaft|willingness to change; openness to change|Veränderungsbereitschaft zeigen||
+Veränderungsprozess|change process; process of transformation|einen Veränderungsprozess begleiten|Die Personalabteilung begleitet den Veränderungsprozess mit Workshops und Einzelgesprächen.|Veränderungsprozess
+Vereinbarungen für etwas treffen|to make arrangements for something; to reach agreements|Vereinbarungen für die Zusammenarbeit treffen|Vor dem Projektstart wollen die beiden Abteilungen Vereinbarungen für ihre Zusammenarbeit treffen.|Vereinbarungen
+zur Verhandlung kommen|to come up for negotiation or discussion; to be heard in court|ein Thema kommt zur Verhandlung|Der umstrittene Punkt kommt bei der nächsten Sitzung zur Verhandlung.|zur Verhandlung
+Volkshochschulverband|association of adult education centres|einem Volkshochschulverband angehören|Der Volkshochschulverband unterstützt seine Mitglieder bei gemeinsamen Weiterbildungsprojekten.|Volkshochschulverband
+Vorbereitungen für etwas treffen|to make preparations for something|Vorbereitungen für eine Veranstaltung treffen|Das Team trifft bereits Vorbereitungen für die Schulung im nächsten Monat.|Vorbereitungen
+Vorlagentext|source text; text used as the basis for an exercise|den Vorlagentext zusammenfassen||
+zum Vorschein bringen|to reveal something; to bring something to light|verborgene Mängel zum Vorschein bringen|Die gründliche Prüfung brachte mehrere bisher unbemerkte Mängel zum Vorschein.|zum Vorschein
+weiterbilden|to undertake further training; to develop one's skills|sich beruflich weiterbilden||
+Weiterbildungsgesetz|adult or continuing education act|nach dem Weiterbildungsgesetz anerkannt sein|Der Kurs muss nach dem Weiterbildungsgesetz des Landes anerkannt sein.|Weiterbildungsgesetz
+Weiterbildungsmaßnahme|continuing training course; further training programme|an einer Weiterbildungsmaßnahme teilnehmen|Für die neue Tätigkeit nahm sie an einer betrieblichen Weiterbildungsmaßnahme teil.|Weiterbildungsmaßnahme
+zu seinem Wort stehen|to keep one's word; to stand by a promise|auch unter Druck zu seinem Wort stehen|Er stand zu seinem Wort und hielt die zugesagte Unterstützung aufrecht.|zu seinem Wort
+sich Ziele setzen|to set oneself goals|sich realistische Ziele setzen|Zu Beginn der Weiterbildung sollte man sich realistische Ziele setzen.|Ziele setzen
+zurückgehen auf|to date back to; to originate in or be attributable to|auf eine ältere Vereinbarung zurückgehen|Die heutige Regelung dürfte auf eine Vereinbarung der Tarifparteien zurückgehen.|zurückgehen
+zurückreichen|to date back; to go back in time|bis ins Mittelalter zurückreichen||
+Zweifel|doubt; doubts|erhebliche Zweifel an etwas haben||
+sich tummeln|to romp about; to be active or present in large numbers|sich in einem Bereich tummeln|Auf dem Weiterbildungsmarkt tummeln sich inzwischen viele private Anbieter.|tummeln
+Stellenbörse|job board; job listing portal|eine digitale Stellenbörse nutzen|In der Stellenbörse der Hochschule fand sie eine Ausschreibung für ein Praktikum.|Stellenbörse
+Einfluss auf jemanden nehmen|to influence someone; to exert influence on someone|direkt Einfluss auf eine Entscheidung nehmen|Einzelne Anbieter versuchten, Einfluss auf die Auswahlkommission zu nehmen.|Einfluss
+zum Ende kommen|to come to an end; to wrap up|mit einer Diskussion zum Ende kommen||
+in Erstaunen geraten|to be astonished; to be amazed|über ein Ergebnis in Erstaunen geraten|Beim Vergleich der Zahlen geriet das Team über den großen Unterschied in Erstaunen.|in Erstaunen
+Feedback bekommen|to receive feedback|konstruktives Feedback bekommen||
+eine Lehre ziehen aus|to learn a lesson from something|aus einem Fehler eine Lehre ziehen|Die Projektleitung konnte aus der Panne eine Lehre für künftige Notfälle ziehen.|eine Lehre
+zur Sprache bringen|to bring up; to raise an issue|ein Problem zur Sprache bringen||
+zur Sprache kommen|to come up; to be discussed|bei einer Sitzung zur Sprache kommen|Die Schwierigkeiten mit der neuen Software kamen bei der Teamsitzung zur Sprache.|zur Sprache
+Arbeitsschutz|occupational health and safety; worker protection|die Vorschriften zum Arbeitsschutz einhalten|Die Sicherheitsbeauftragte prüft, ob die Vorschriften zum Arbeitsschutz eingehalten werden.|Arbeitsschutz
+# Einheit 3: Digitalisierung, Pflege und technische Dokumentation
+Automatisierung|automation|die Automatisierung von Arbeitsabläufen|Die Automatisierung der Dateneingabe entlastet das Pflegepersonal.|Automatisierung
+Befestigungsschraube|fastening screw; mounting bolt|die Befestigungsschrauben überprüfen||
+Bildungsexperte|education expert; education specialist|einen Bildungsexperten befragen|Ein Bildungsexperte erläuterte, wie digitale Medien den Unterricht unterstützen können.|Bildungsexperte
+Bioreaktor|bioreactor|einen Bioreaktor überwachen|Im Bioreaktor wachsen Mikroorganismen unter kontrollierten Bedingungen.|Bioreaktor
+Bremsenanschluss|brake connection; brake wiring connection|den Bremsenanschluss prüfen|Der Techniker überprüfte den Bremsenanschluss nach dem Austausch der Baugruppe.|Bremsenanschluss
+Bremsenüberwachungsschalter|brake monitoring switch|die Funktion des Bremsenüberwachungsschalters prüfen|Im Wartungsbericht ist ein defekter Bremsenüberwachungsschalter vermerkt.|Bremsenüberwachungsschalter
+cloudbasiert|cloud-based|eine cloudbasierte Anwendung nutzen|Die Firma speichert die Dokumente in einem cloudbasierten System.|cloudbasierten
+demografisch|demographic|den demografischen Wandel berücksichtigen|Bei der Planung von Pflegeangeboten spielt die demografische Entwicklung eine große Rolle.|demografische
+Dokumentationssoftware|documentation software; record-keeping software|eine Dokumentationssoftware einführen|Mit der neuen Dokumentationssoftware erfasst das Team die Pflegemaßnahmen direkt vor Ort.|Dokumentationssoftware
+dynamisch-adaptiv|dynamically adaptive; adjusting as conditions change|eine dynamisch-adaptive Lernumgebung|Eine dynamisch-adaptive Lernumgebung passt die Aufgaben laufend an den Lernfortschritt an.|dynamisch-adaptive
+Echtzeit-Visualisierung|real-time visualisation|eine Echtzeit-Visualisierung der Messwerte|In der Echtzeit-Visualisierung lassen sich Änderungen der Messwerte sofort erkennen.|Echtzeit-Visualisierung
+eingelesen|read in; scanned or imported into a system|eingelesene Daten verarbeiten|Die eingelesenen Daten werden vor der Auswertung auf Vollständigkeit geprüft.|eingelesenen
+Einzelleistung|individual performance; separately recorded service|die erbrachten Einzelleistungen dokumentieren|Die Pflegekraft dokumentiert jede erbrachte Einzelleistung für die Abrechnung.|Einzelleistung
+Empfindungswort|interjection; exclamation expressing a feeling|ein Empfindungswort der Überraschung|Ein Empfindungswort kann auch ohne vollständigen Satz eine Reaktion ausdrücken.|Empfindungswort
+Ernährungsverhalten|eating habits; dietary behaviour|das Ernährungsverhalten beobachten|Die Pflegefachkraft fragte nach dem Ernährungsverhalten der Bewohnerin.|Ernährungsverhalten
+explorieren|to explore; to examine by investigating|eine virtuelle Umgebung explorieren|Im Lernlabor können die Teilnehmenden eine virtuelle Umgebung selbstständig explorieren.|explorieren
+Fachvokabular|specialist vocabulary; technical terminology|das Fachvokabular verstehen||
+Festlegung|specification; determination; setting of something|die Festlegung verbindlicher Kriterien|Die Festlegung der Grenzwerte erfolgte vor Beginn der Messreihe.|Festlegung
+Finanzbedarf|funding requirement; amount of funding needed|den voraussichtlichen Finanzbedarf ermitteln|Vor dem Kauf ermittelte die Verwaltung den Finanzbedarf für Software und Schulungen.|Finanzbedarf
+Finanzierbarkeit|financial feasibility; ability to fund something|die Finanzierbarkeit eines Projekts prüfen|Vor der Anschaffung prüft die Geschäftsführung die Finanzierbarkeit der neuen Anlage.|Finanzierbarkeit
+Fokus legen auf|to focus on; to place the emphasis on something|den Fokus auf Anwenderfreundlichkeit legen|Bei der Entwicklung wollen wir den Fokus auf eine einfache Bedienung legen.|den Fokus
+Gesamtzustand|overall condition; overall state|den Gesamtzustand beurteilen|Vor der Übergabe beurteilt das Team den Gesamtzustand der Anlage.|Gesamtzustand
+GPS|GPS; Global Positioning System|den Standort per GPS bestimmen|Das Gerät ermittelt seinen Standort per GPS und zeigt ihn auf einer Karte an.|GPS
+Handlungsaufforderung|instruction to act; prompt to take action|eine klare Handlungsaufforderung formulieren|Im Handbuch erscheint die Handlungsaufforderung direkt unter dem Warnhinweis.|Handlungsaufforderung
+Heim-Betreiber|operator of a residential or nursing home|den Betreiber eines Pflegeheims informieren|Der Heim-Betreiber ist für die Ausstattung der Einrichtung zuständig.|Heim-Betreiber
+Heimleiter/in|residential care home manager; nursing home director|mit der Heimleiterin Rücksprache halten|Die Heimleiterin besprach mit dem Team, wie die neue Software eingeführt wird.|Heimleiterin
+Hilfswerkzeug|auxiliary tool; supporting tool|ein geeignetes Hilfswerkzeug verwenden|Die Auszubildende legte das benötigte Hilfswerkzeug bereit.|Hilfswerkzeug
+Hinblick: im Hinblick auf|with regard to; with a view to|im Hinblick auf die Sicherheit|Im Hinblick auf die Datensicherheit muss das System vor der Einführung geprüft werden.|Im Hinblick auf
+Hinhören|listening attentively; paying close attention to what is said|durch genaues Hinhören|Durch genaues Hinhören bemerkte sie, was der Bewohner eigentlich wissen wollte.|Hinhören
+immersiv|immersive|eine immersive Lernumgebung gestalten|Das Trainingsprogramm nutzt eine immersive Umgebung, in der Gefahren gefahrlos simuliert werden können.|immersive
+implementieren|to implement; to put into operation|eine neue Funktion implementieren|Das IT-Team soll die gewünschte Funktion bis zum nächsten Update implementieren.|implementieren
+Industriebetrieb|industrial enterprise; manufacturing company|in einem Industriebetrieb arbeiten|Das Praktikum fand in einem Industriebetrieb statt, der Bauteile für Aufzüge herstellt.|Industriebetrieb
+inspiriert von|inspired by|von einem Vorbild inspiriert sein|Die Entwicklerinnen wurden bei ihrem Entwurf von einer Lösung aus der Medizintechnik inspiriert.|inspiriert
+Investitionsalternative|investment option; alternative investment project|verschiedene Investitionsalternativen vergleichen|Die Leitung verglich zwei Investitionsalternativen, bevor sie über die Anschaffung entschied.|Investitionsalternativen
+Investitionsmaßnahme|investment project or initiative|eine Investitionsmaßnahme genehmigen|Die geplante Investitionsmaßnahme soll den Energieverbrauch der Anlage senken.|Investitionsmaßnahme
+Investitionsrechnung|investment appraisal; financial analysis of an investment|eine Investitionsrechnung erstellen|Die Investitionsrechnung zeigt, wann sich die Anschaffung voraussichtlich bezahlt macht.|Investitionsrechnung
+IT-Infrastruktur|IT infrastructure|die bestehende IT-Infrastruktur modernisieren|Für den sicheren Zugriff von unterwegs muss das Heim seine IT-Infrastruktur modernisieren.|IT-Infrastruktur
+Kompetenzentwicklung|development of skills or competencies|die berufliche Kompetenzentwicklung fördern|Regelmäßige Rückmeldungen unterstützen die Kompetenzentwicklung der Auszubildenden.|Kompetenzentwicklung
+Kontakte knüpfen|to make contacts; to network|berufliche Kontakte knüpfen|Auf der Fortbildung konnte sie Kontakte zu anderen Pflegeeinrichtungen knüpfen.|Kontakte
+Lernlabor|learning lab|in einem Lernlabor experimentieren|Im Lernlabor probieren die Auszubildenden neue Verfahren unter Anleitung aus.|Lernlabor
+Lernmedium|learning medium; learning resource|ein digitales Lernmedium einsetzen|Die Lehrkraft setzt ein digitales Lernmedium ein, das den Arbeitsablauf Schritt für Schritt erklärt.|Lernmedium
+Lernwirksamkeit|effectiveness for learning; impact on learning|die Lernwirksamkeit einer Methode untersuchen|Die Studie vergleicht die Lernwirksamkeit zweier digitaler Trainingsprogramme.|Lernwirksamkeit
+grünes Licht geben|to give the green light; to approve|grünes Licht für ein Projekt geben|Die Geschäftsführung gab grünes Licht für die Einführung der neuen Software.|grünes Licht
+einen Mangel beheben|to remedy a defect; to rectify a deficiency|einen festgestellten Mangel beheben|Der Hersteller muss den festgestellten Mangel vor der Auslieferung beheben.|Mangel
+Maschinenrahmen|machine frame|ein Bauteil am Maschinenrahmen befestigen|Im Prüfbericht ist ein Riss am Maschinenrahmen dokumentiert.|Maschinenrahmen
+Mehrfacherfassung|duplicate data entry; recording the same information more than once|eine Mehrfacherfassung vermeiden||
+menschengerecht|designed around human needs; human-centred|Arbeitsplätze menschengerecht gestalten|Neue Technik sollte so eingesetzt werden, dass die Arbeit menschengerecht bleibt.|menschengerecht
+Messsystem|measuring system; measurement system|ein Messsystem kalibrieren||
+metakognitiv|metacognitive; relating to awareness and regulation of one's own thinking|metakognitive Strategien entwickeln|Wer den eigenen Lernfortschritt bewusst überprüft, nutzt metakognitive Strategien.|metakognitive
+Meta-Studie|meta-study; study synthesising earlier studies|eine Meta-Studie auswerten|Eine Meta-Studie fasste die Erkenntnisse zur Nutzung digitaler Lernmedien zusammen.|Meta-Studie
+Montageoptimierung|assembly process optimisation|Maßnahmen zur Montageoptimierung planen|Zur Montageoptimierung untersuchte das Team, welche Arbeitsschritte besonders viel Zeit beanspruchen.|Montageoptimierung
+Montagewerkzeug|assembly or installation tool|das passende Montagewerkzeug bereitlegen||
+Motoranschluss|motor connection; motor wiring connection|den elektrischen Motoranschluss prüfen|Der Motoranschluss ist im Schaltplan eindeutig gekennzeichnet.|Motoranschluss
+Motorschutz|motor protection|den Motorschutz kontrollieren|Bei der Prüfung stellte die Fachkraft einen Fehler im Motorschutz fest.|Motorschutz
+Mündigkeit|capacity for independent judgement; autonomy; legal majority in legal contexts|die Mündigkeit der Lernenden fördern|Der Unterricht soll die Mündigkeit der Lernenden fördern, damit sie ihren Lernprozess selbst steuern können.|Mündigkeit
+die Nase ganz weit vorne haben, hier: fortschrittlich vorne sein|to be well ahead; to be out in front (informal)|bei einer technischen Entwicklung die Nase ganz weit vorn haben|Bei der Entwicklung energieeffizienter Antriebe hat der Betrieb die Nase ganz weit vorn.|die Nase ganz weit vorn
+neuronal|neural; relating to neurons|neuronale Netzwerke untersuchen|Die Untersuchung zeigt, wie sich neuronale Verbindungen beim Lernen verändern.|neuronale
+Offsetwert|offset value; value used to correct a measurement or set a reference|einen Offsetwert einstellen||
+paraphrasieren|to paraphrase; to express in one's own words|eine Kernaussage paraphrasieren|In der Prüfung sollen Sie die Kernaussage des Artikels paraphrasieren.|paraphrasieren
+Patientenakte|patient record; medical record|einen Befund in die Patientenakte aufnehmen|Die Ärztin trug den neuen Befund in die elektronische Patientenakte ein.|Patientenakte
+pflegeaufwändig|requiring considerable care; care-intensive|eine pflegeaufwändige Versorgung|Die Versorgung kann besonders pflegeaufwändig sein, wenn mehrere Erkrankungen gleichzeitig vorliegen.|pflegeaufwändig
+pflegebedürftig|in need of nursing or long-term care|zunehmend pflegebedürftig werden|Nach dem Unfall blieb der Bewohner dauerhaft pflegebedürftig.|pflegebedürftig
+Pflegebedürftige|person or people in need of care|Pflegebedürftige im Alltag unterstützen||
+Pflegeprozess|nursing process; sequence of planning, providing and evaluating care|den Pflegeprozess dokumentieren|Die Einrichtung dokumentiert den Pflegeprozess, damit alle Beteiligten über die nächsten Schritte informiert sind.|Pflegeprozess
+Pflegeversorgung|provision of nursing or long-term care|die ambulante Pflegeversorgung sicherstellen|In ländlichen Regionen ist die ambulante Pflegeversorgung eine besondere Herausforderung.|Pflegeversorgung
+Potenzialausgleich|equipotential bonding; electrical bonding to equalise potential|den Potenzialausgleich prüfen|Im Prüfprotokoll ist der Potenzialausgleich zwischen den leitfähigen Gehäusen dokumentiert.|Potenzialausgleich
+Präsenzteil|in-person component of a course|den Präsenzteil eines Kurses besuchen|Im Präsenzteil der Fortbildung üben die Teilnehmenden direkt an der Anlage.|Präsenzteil
+priorisieren|to prioritise; to put in order of importance|dringende Aufgaben priorisieren|Die Teamleitung musste die Reparaturen nach Dringlichkeit priorisieren.|priorisieren
+Produktionsausfall|loss of production; production stoppage|einen Produktionsausfall vermeiden|Die defekte Anlage verursachte einen mehrstündigen Produktionsausfall.|Produktionsausfall
+Querlesen|skimming; reading selectively for the main points|beim Querlesen Schlüsselstellen erkennen|Beim Querlesen achtete sie besonders auf Überschriften und hervorgehobene Begriffe.|Querlesen
+refinanzieren|to recoup the cost of an investment; to refinance (financial sense)|eine Investition durch Einsparungen refinanzieren||
+Reparaturarbeit|repair work|Reparaturarbeiten durchführen||
+Säulendiagramm|column chart; vertical bar chart|Daten in einem Säulendiagramm darstellen|Das Säulendiagramm zeigt, wie sich die Anzahl der Reparaturen im Jahresverlauf verändert hat.|Säulendiagramm
+sich / jmdn. schulen|to train oneself or someone else; to instruct|Mitarbeitende im Umgang mit einer Software schulen|Der Hersteller wird die Mitarbeitenden im Umgang mit der neuen Software schulen.|schulen
+Schutzleiter|protective conductor; protective earth conductor|den Schutzleiter kontrollieren|Die Elektrofachkraft vermerkte einen Fehler am Schutzleiter im Prüfbericht.|Schutzleiter
+Seilabsprungsicherung|rope-retaining device; guard that keeps a lift rope on its sheave|die Seilabsprungsicherung kontrollieren|Bei der Inspektion der Aufzugsanlage fiel ein Mangel an der Seilabsprungsicherung auf.|Seilabsprungsicherung
+Selbststeuerung|self-regulation; management of one's own learning|die Selbststeuerung beim Lernen fördern|Das Lernprogramm fördert die Selbststeuerung, indem es Rückmeldungen zum eigenen Fortschritt gibt.|Selbststeuerung
+Sensorik|sensor technology; sensing systems|Sensorik zur Zustandsüberwachung einsetzen|Die neue Sensorik erkennt ungewöhnliche Schwingungen frühzeitig.|Sensorik
+Servicemitarbeitende|service staff; service personnel|Servicemitarbeitende für Wartungsarbeiten einsetzen|Die Servicemitarbeitenden dokumentieren jeden Einsatz direkt im System.|Servicemitarbeitenden
+Sicherheitseinrichtung|safety device; protective equipment|die Funktion einer Sicherheitseinrichtung prüfen|Die Maschine blieb außer Betrieb, bis die defekte Sicherheitseinrichtung ersetzt war.|Sicherheitseinrichtung
+Sicherheitszeichen|safety sign|ein gut sichtbares Sicherheitszeichen anbringen|Ein Sicherheitszeichen an der Tür weist auf die notwendige Schutzausrüstung hin.|Sicherheitszeichen
+Sicherungswerkzeug|tool used to secure a component or equipment|ein Sicherungswerkzeug entfernen|Das Team vergewisserte sich, dass kein Sicherungswerkzeug im Gefahrenbereich zurückgeblieben war.|Sicherungswerkzeug
+Signalwort|signal word; alert word in a safety warning|ein Signalwort zur Kennzeichnung einer Gefahr|Das Signalwort am Anfang des Warnhinweises kennzeichnet die Schwere der Gefahr.|Signalwort
+Stillstandzeit|downtime; time during which a machine is out of operation|die Stillstandzeit einer Anlage verkürzen|Durch die frühzeitige Erkennung von Fehlern lässt sich die Stillstandzeit verkürzen.|Stillstandzeit
+Teilbremse|one brake unit or section of a multi-part braking system|eine einzelne Teilbremse prüfen|Im Wartungsbericht ist das Ergebnis der Prüfung jeder Teilbremse festgehalten.|Teilbremse
+Telemedizin|telemedicine; remote provision of medical care|Telemedizin in der Versorgung einsetzen|Dank Telemedizin konnte der Facharzt die Untersuchung aus der Ferne begleiten.|Telemedizin
+Temperaturüberwachung|temperature monitoring|die Temperaturüberwachung einer Anlage prüfen|Die Temperaturüberwachung löste bei einem ungewöhnlichen Anstieg einen Alarm aus.|Temperaturüberwachung
+u.a. - unter anderem|among other things; including|unter anderem technische Unterlagen prüfen|Zur Vorbereitung liest das Team unter anderem die aktuellen Wartungsberichte.|unter anderem
+Überfliegen|skimming; reading rapidly for the gist|beim Überfliegen eines Textes|Beim Überfliegen des Handbuchs fand sie den Abschnitt zur Wartung.|Überfliegen
+Umrichter|power converter; frequency converter in motor-drive systems|einen Umrichter für einen Motor einsetzen||
+Verbabfolge|order of verbs; verb sequence|die Verbabfolge im Nebensatz beachten|Bei mehreren Verbformen müssen Lernende die Verbabfolge im Nebensatz beachten.|Verbabfolge
+visualisieren|to visualise; to display visually|Messdaten in einem Diagramm visualisieren||
+Vorbehalt haben gegenüber|to have reservations about someone or something|Vorbehalte gegenüber einem Vorhaben haben|Einige Mitarbeitende haben Vorbehalte gegenüber dem neuen Dokumentationssystem.|Vorbehalte
+in die engere Wahl nehmen|to shortlist; to give further consideration to|eine Bewerberin in die engere Wahl nehmen|Nach dem Gespräch nahm die Personalabteilung drei Bewerberinnen in die engere Wahl.|in die engere Wahl
+Wartungsfehler|maintenance error; mistake made during servicing|einen Wartungsfehler feststellen|Die Prüfung ergab, dass ein Wartungsfehler die Störung verursacht hatte.|Wartungsfehler
+wegfallen|to be eliminated; to be no longer required or applicable|ein Arbeitsschritt kann wegfallen|Durch die neue Software kann die manuelle Dateneingabe wegfallen.|wegfallen
+weltumspannend|global; worldwide; spanning the globe|ein weltumspannendes Netzwerk|Das Unternehmen betreibt ein weltumspannendes Netz von Servicestandorten.|weltumspannendes
+Zeit zubringen mit|to spend time doing something|viel Zeit mit der Fehlersuche zubringen|Früher mussten wir viel Zeit mit der Fehlersuche zubringen.|zubringen
+zurückspringen|to jump or skip back; to move back to an earlier point|zu einem früheren Abschnitt zurückspringen|Bei Unklarheiten können die Lernenden im Video zu einer früheren Erklärung zurückspringen.|zurückspringen
+in Einklang bringen mit|to reconcile with; to bring into line with|eine Lösung mit den Anforderungen in Einklang bringen|Die Firma muss die neue Technik mit den Datenschutzanforderungen in Einklang bringen.|in Einklang bringen
+Nase vorn haben|to be ahead; to have the edge (informal)|im Wettbewerb die Nase vorn haben|Bei der Entwicklung von Lernsoftware hat das kleinere Unternehmen die Nase vorn.|die Nase vorn
+jdm. zur Seite stehen|to support someone; to stand by someone|einer Kollegin bei der Einarbeitung zur Seite stehen|Bei technischen Fragen wird ihr eine erfahrene Kollegin zur Seite stehen.|zur Seite stehen
+verweilen bei|to linger over something; to stay with something a little longer|bei einem Gedanken kurz verweilen|Die Gruppe wollte noch kurz bei dieser Frage verweilen, bevor sie zum nächsten Thema überging.|verweilen
+einen Vorbehalt haben gegenüber|to have a reservation about something|einen Vorbehalt gegenüber einem Vorschlag haben|Gegenüber dem Vorschlag hatte sie einen Vorbehalt, weil die laufenden Kosten noch unklar waren.|einen Vorbehalt
+(steuerlich) geltend machen|to claim or deduct for tax purposes; to assert a claim|Fortbildungskosten steuerlich geltend machen|Sie wollte wissen, welche Ausgaben sie als berufliche Fortbildungskosten geltend machen kann.|geltend machen
+pflegeaufwendig|requiring considerable care; care-intensive|besonders pflegeaufwendig sein|Die Versorgung ist pflegeaufwendig, weil der Patient regelmäßig Hilfe beim Umlagern braucht.|pflegeaufwendig
+Visualisierung|visualisation; visual representation|eine Visualisierung der Messdaten erstellen|Die Visualisierung macht sichtbar, wann die Temperatur angestiegen ist.|Visualisierung
+# Einheit 4: Kommunikation
+Abnehmerkreis|customer base; group of buyers|einen größeren Abnehmerkreis erreichen|Mit dem Online-Shop will der Betrieb einen größeren Abnehmerkreis erreichen.|Abnehmerkreis
+Arbeitsprozess|work process; workflow|einen Arbeitsprozess verbessern|Das Team überprüft den Arbeitsprozess, um Wartezeiten zu verkürzen.|Arbeitsprozess
+Bekräftigung|affirmation; reinforcement; firm confirmation|die Bekräftigung einer Zusage|Zur Bekräftigung ihrer Zusage schickte die Leiterin eine schriftliche Bestätigung.|Bekräftigung
+Beschwerdemanagement|complaint management; handling of complaints|ein systematisches Beschwerdemanagement einführen|Das Beschwerdemanagement erfasst wiederkehrende Probleme und leitet sie an die zuständige Abteilung weiter.|Beschwerdemanagement
+Conceptmap|concept map; diagram showing relationships among concepts|eine Conceptmap erstellen||
+dekodieren|to decode; to interpret an encoded signal or message|eine empfangene Nachricht dekodieren||
+sich einbürgern|to become established or customary; to become naturalised (citizenship sense)|sich im Sprachgebrauch einbürgern|Der Ausdruck hat sich in der internen Kommunikation eingebürgert.|eingebürgert
+Emoticon|emoticon; typographic representation of facial expression|ein Emoticon in einer Nachricht verwenden||
+die geballte Faust in der Tasche haben|to be angry but keep one's anger to oneself|die Faust in der Tasche ballen|Als ihr Vorschlag abgelehnt wurde, ballte sie die Faust in der Tasche und sagte nichts.|die Faust in der Tasche
+firmenintern|in-house; internal to the company|firmeninterne Informationen|Die firmeninternen Informationen sind nur für Beschäftigte bestimmt.|firmeninternen
+Fotoshow|photo slideshow|eine Fotoshow zusammenstellen|Für die Jubiläumsfeier stellte das Team eine Fotoshow mit Bildern aus dem Betrieb zusammen.|Fotoshow
+die Frisur richten|to tidy or fix one's hair|vor dem Spiegel die Frisur richten|Vor dem offiziellen Foto wollte sie noch schnell ihre Frisur richten.|Frisur richten
+Geisteswissenschaftler/in|humanities scholar; researcher in the humanities|als Geisteswissenschaftler arbeiten|Ein Geisteswissenschaftler erklärte, wie sich Redewendungen im Laufe der Zeit verändern.|Geisteswissenschaftler
+inkongruent|incongruent; not consistent with something else|inkongruente verbale und nonverbale Signale|Ihre Körperhaltung wirkte inkongruent zu den beruhigenden Worten.|inkongruent
+instruktiv|instructive; informative in a helpful way|ein instruktives Beispiel|Das Seminar begann mit einem instruktiven Beispiel für ein missverständliches Kundengespräch.|instruktiven
+Kommunikationsmodell|communication model|ein Kommunikationsmodell anwenden|Das Kommunikationsmodell hilft dabei, Störungen zwischen Sender und Empfänger zu erklären.|Kommunikationsmodell
+Körperkontakt|physical contact; bodily contact|direkten Körperkontakt vermeiden|Ob Körperkontakt bei der Begrüßung üblich ist, hängt von der Situation und vom Verhältnis der Beteiligten ab.|Körperkontakt
+Missfallen ausdrücken|to express displeasure or disapproval|sein Missfallen über einen Vorschlag ausdrücken|Die Sprecherin wollte ihr Missfallen ausdrücken, ohne jemanden persönlich anzugreifen.|Missfallen
+miteinander umgehen|to interact with one another; to treat one another|respektvoll miteinander umgehen||
+Nachgang: im Nachgang|afterwards; as a follow-up|im Nachgang zu einer Besprechung|Die offenen Fragen wurden im Nachgang zur Besprechung schriftlich geklärt.|im Nachgang
+seinen Ohren nicht trauen|to be unable to believe one's ears|zunächst seinen Ohren nicht trauen|Als er den Preis erfuhr, konnte er seinen Ohren zunächst nicht trauen.|seinen Ohren
+Otto Normalverbraucher/in|average consumer; ordinary person (colloquial)|aus Sicht von Otto Normalverbraucher|Für Otto Normalverbraucher sind die Unterschiede zwischen den Tarifen oft schwer zu erkennen.|Otto Normalverbraucher
+polternd|blustering or loud and abrupt; making a clattering noise|in polterndem Ton auftreten|Sein polternder Ton machte es den anderen schwer, sachlich zu bleiben.|polternder
+Positionierung|positioning; stated stance in a discussion|eine klare Positionierung in der Debatte|Im Gespräch wurde die klare Positionierung der Firma zum Datenschutz deutlich.|Positionierung
+Printmedium|print medium; printed publication|ein internes Printmedium herausgeben|Die gedruckte Mitarbeiterzeitung ist das wichtigste Printmedium des Betriebs.|Printmedium
+provozieren|to provoke; to deliberately elicit a reaction|eine heftige Reaktion provozieren||
+Querverbindung|cross-link; connection between separate topics|Querverbindungen zwischen Begriffen sichtbar machen|Die Conceptmap macht eine Querverbindung zwischen zwei zunächst getrennten Themen sichtbar.|Querverbindung
+eine Schnute ziehen|to pout; to pull a sulky face (informal)|beleidigt eine Schnute ziehen|Als wir den Ausflug verschieben mussten, zog das Kind eine Schnute.|eine Schnute
+Sprecherwechsel|change of speaker; turn-taking|auf den Sprecherwechsel achten|In der Aufnahme ist der Sprecherwechsel an einer kurzen Pause zu erkennen.|Sprecherwechsel
+Stimmlage|voice pitch or register|in einer tiefen Stimmlage sprechen|Trotz der Unruhe sprach der Moderator in einer ruhigen, tiefen Stimmlage weiter.|Stimmlage
+Ton: sich im Ton vergreifen|to use an inappropriate tone; to speak rudely|sich gegenüber jemandem im Ton vergreifen|Sie entschuldigte sich dafür, dass sie sich im Ton vergriffen hatte.|im Ton vergriffen
+überlappend|overlapping|überlappende Zuständigkeiten klären|Die beiden Abteilungen haben überlappende Zuständigkeiten bei der Bearbeitung von Beschwerden.|überlappende
+jmdm. einen Vogel zeigen|to tap or point at one's temple to suggest someone is crazy (informal, rude)|jemandem aus Ärger einen Vogel zeigen|Der Fahrer zeigte dem anderen einen Vogel, statt sich für den Fehler zu entschuldigen.|einen Vogel
+das Wort erteilen|to give someone the floor|der nächsten Rednerin das Wort erteilen|Nach der Rückfrage erteilte die Vorsitzende der nächsten Rednerin das Wort.|das Wort
+zwischenmenschlich|interpersonal; between people|zwischenmenschliche Konflikte lösen|Eine klare Aufgabenverteilung kann zwischenmenschliche Konflikte im Team vermeiden.|zwischenmenschliche
+Geisteswissenschaftlerin|humanities scholar; female researcher in the humanities|als Geisteswissenschaftlerin forschen|Die Geisteswissenschaftlerin erforscht die Geschichte von Grußformeln.|Geisteswissenschaftlerin
+Begleitmaterial|supplementary material; supporting material|Begleitmaterial zu einem Vortrag verteilen|Das Begleitmaterial enthält eine Übersicht über die wichtigsten Fachbegriffe.|Begleitmaterial
+im Nachgang|afterwards; as a follow-up|etwas im Nachgang klären|Die Teilnehmer erhielten das Protokoll im Nachgang per E-Mail.|im Nachgang
+ausgleichend|balancing; conciliatory; counteracting|ausgleichend auf ein Gespräch wirken|Der Moderator wirkte ausgleichend, als der Streit zwischen beiden Gruppen lauter wurde.|ausgleichend
+sich im Ton vergreifen|to use an inappropriate tone; to speak rudely|sich in einer Diskussion im Ton vergreifen|In einer hitzigen Diskussion kann man sich schnell im Ton vergreifen.|im Ton vergreifen
+Printmedien|print media; printed publications|interne Printmedien ansprechender gestalten||
+Strukturierung|structuring; organisation of content|die klare Strukturierung eines Textes|Die klare Strukturierung des Berichts erleichtert es, die wichtigsten Ergebnisse zu finden.|Strukturierung
+zwischendrin|in between; at intervals; in the middle of something|zwischendrin eine kurze Pause einlegen||
+Geschäftsbrief|business letter|einen formellen Geschäftsbrief verfassen|Die Auszubildende verfasste einen Geschäftsbrief an den neuen Lieferanten.|Geschäftsbrief
+# Einheit 5: Vielfalt, Kommunikation und Gleichbehandlung
+Antidiskriminierung|anti-discrimination; action against discrimination|eine Beratungsstelle für Antidiskriminierung|Die Stadt verweist Betroffene an eine unabhängige Beratungsstelle für Antidiskriminierung.|Antidiskriminierung
+Benachteiligung|disadvantage; discrimination or unfavourable treatment|eine Benachteiligung verhindern|Das Auswahlverfahren soll eine Benachteiligung einzelner Bewerbender verhindern.|Benachteiligung
+um den heißen Brei herumreden|to beat around the bush|nicht länger um den heißen Brei herumreden|Bitte reden Sie nicht um den heißen Brei herum, sondern sagen Sie, worum es geht.|um den heißen Brei herum
+Bundesministerium|federal ministry|ein Bericht des zuständigen Bundesministeriums|Das zuständige Bundesministerium veröffentlichte einen Bericht zur beruflichen Weiterbildung.|Bundesministerium
+Diversitätsaspekt|aspect or dimension of diversity|einen Diversitätsaspekt berücksichtigen|Die Arbeitsgruppe untersuchte, welcher Diversitätsaspekt bei der Personalentwicklung bislang zu wenig beachtet wurde.|Diversitätsaspekt
+Diversity-Dimension|dimension of diversity|verschiedene Diversity-Dimensionen berücksichtigen|Bei der Schulung wurden Alter und soziale Herkunft als unterschiedliche Diversity-Dimensionen diskutiert.|Diversity-Dimensionen
+Einstellungswandel|change of attitude; shift in attitudes|einen Einstellungswandel beobachten|Im Laufe des Projekts war bei vielen Beteiligten ein deutlicher Einstellungswandel zu beobachten.|Einstellungswandel
+einwirken auf|to influence; to have an effect on someone or something|positiv auf das Arbeitsklima einwirken|Klare Regeln für Feedback können positiv auf das Arbeitsklima einwirken.|einwirken
+ethnisch|ethnic; relating to ethnicity|die ethnische Herkunft|Die ethnische Herkunft darf im Auswahlverfahren kein Grund für eine Benachteiligung sein.|ethnische
+Ethnologe/Ethnologin|ethnologist; cultural anthropologist|als Ethnologin forschen|Die Ethnologin untersucht, wie verschiedene Gemeinschaften mit Konflikten umgehen.|Ethnologin
+Fachstelle|specialist office or advisory unit|sich an eine zuständige Fachstelle wenden|Bei Fragen zur Barrierefreiheit kann sich der Betrieb an die zuständige Fachstelle wenden.|Fachstelle
+gesellschaftspolitisch|sociopolitical; relating to social and political issues|eine gesellschaftspolitische Debatte|Die Veranstaltung griff eine aktuelle gesellschaftspolitische Debatte auf.|gesellschaftspolitische
+gesichtswahrend|face-saving; allowing someone to preserve their dignity|eine gesichtswahrende Lösung finden|Die Moderatorin schlug eine gesichtswahrende Lösung vor, mit der beide Seiten einverstanden waren.|gesichtswahrende
+Gesprächsanliegen|reason for a conversation; issue to discuss|das Gesprächsanliegen zu Beginn nennen|Damit sich alle vorbereiten können, nennt die Einladung das Gesprächsanliegen.|Gesprächsanliegen
+Gewerkschaftszugehörigkeit|trade union membership|Angaben zur Gewerkschaftszugehörigkeit|Die Umfrage enthielt keine Frage zur Gewerkschaftszugehörigkeit der Beschäftigten.|Gewerkschaftszugehörigkeit
+Gleichbehandlung|equal treatment; treating people fairly on the same terms|die Gleichbehandlung der Beschäftigten gewährleisten|Der Betriebsrat setzt sich für die Gleichbehandlung aller Beschäftigten ein.|Gleichbehandlung
+Gleichbehandlungsgesetz|equal treatment act; in Germany, the General Act on Equal Treatment|das Allgemeine Gleichbehandlungsgesetz beachten|Das Allgemeine Gleichbehandlungsgesetz soll Benachteiligungen verhindern oder beseitigen.|Gleichbehandlungsgesetz
+Gleichsetzung|equating one thing with another; treating two things as equivalent|eine pauschale Gleichsetzung vermeiden|Die Gleichsetzung von Alter und Berufserfahrung greift zu kurz.|Gleichsetzung
+eine (offene) Haltung einnehmen|to adopt an open attitude; to take a stance|eine offene Haltung gegenüber Veränderungen einnehmen|Die Teamleiterin ermutigte alle, gegenüber neuen Vorschlägen eine offene Haltung einzunehmen.|eine offene Haltung
+Herabsetzung|belittling or degradation; reduction in a different context|die Herabsetzung anderer Personen vermeiden|Sachliche Kritik darf nicht zur persönlichen Herabsetzung führen.|Herabsetzung
+ideell|non-material; moral or symbolic rather than financial|ideelle Unterstützung leisten|Der Verein wird nicht nur finanziell, sondern auch ideell unterstützt.|ideell
+Implementierung|implementation; putting a system or plan into use|die Implementierung neuer Maßnahmen begleiten|Die Arbeitsgruppe begleitet die Implementierung der neuen Leitlinien.|Implementierung
+intensiv mit etw. beschäftigen|to engage with something in depth; to work intensively on something|sich intensiv mit einem Thema beschäftigen|Die Arbeitsgruppe will sich intensiv mit den Ergebnissen der Befragung beschäftigen.|beschäftigen
+Individualisierung|individualisation; tailoring something to the individual|die Individualisierung von Lernangeboten|Die Individualisierung der Lernangebote erleichtert es, auf unterschiedliche Vorkenntnisse einzugehen.|Individualisierung
+Inhouse-Schulung|in-house training; training provided for staff within an organisation|eine Inhouse-Schulung organisieren|Für den neuen Prozess organisierte die Abteilung eine Inhouse-Schulung.|Inhouse-Schulung
+Ist-Zustand|current state; actual situation as opposed to the desired state|den Ist-Zustand erfassen|Bevor wir Ziele festlegen, müssen wir den Ist-Zustand im Betrieb erfassen.|Ist-Zustand
+jene/jener/jenes|that; those (demonstrative, often formal)|jene Beschäftigten, die teilnehmen|Jene Beschäftigten, die Fragen haben, können sich direkt an die Projektleitung wenden.|Jene
+Kollektivismus|collectivism; emphasis on the interests of the group|Individualismus und Kollektivismus vergleichen|Der Referent erklärte, was in diesem Modell unter Kollektivismus verstanden wird.|Kollektivismus
+kommunal|municipal; relating to local government|eine kommunale Einrichtung|Die kommunale Beratungsstelle bietet kostenlose Gespräche an.|kommunale
+Kulturdimension|cultural dimension; category used to compare cultural patterns|sich mit Kulturdimensionen beschäftigen||
+landestypisch|characteristic of a country; typical of a particular country|eine landestypische Begrüßungsform|Im Kurs lernten die Teilnehmenden einige landestypische Begrüßungsformen kennen.|landestypische
+lauter, hier: umg., ganz viele|nothing but; lots of (colloquial quantifier, not louder)|lauter offene Fragen|Nach der Besprechung gab es plötzlich lauter offene Fragen.|lauter
+Migrationserfahrung|experience of migration; migration background as lived experience|Menschen mit eigener Migrationserfahrung|Im Projekt berichten Beschäftigte mit eigener Migrationserfahrung über ihren Berufseinstieg.|Migrationserfahrung
+in den Mittelpunkt rücken|to bring into focus; to move into the spotlight|ein Thema in den Mittelpunkt rücken|Die Veranstaltung rückt die Erfahrungen von Auszubildenden in den Mittelpunkt.|in den Mittelpunkt
+Personalentwickler/in|staff development specialist; HR learning and development specialist|als Personalentwicklerin arbeiten|Eine Personalentwicklerin berät das Team bei der Planung von Fortbildungen.|Personalentwicklerin
+resistent gegen|resistant to|gegen ein Antibiotikum resistent sein||
+sich einen Scherz erlauben|to crack a joke; to play a joke on someone|sich auf jemandes Kosten einen Scherz erlauben|Er erlaubte sich einen Scherz, merkte aber schnell, dass die Kollegin ihn nicht lustig fand.|einen Scherz
+in Schubladen sortieren/stecken|to pigeonhole; to stereotype or categorise people rigidly|Menschen nicht vorschnell in Schubladen stecken|Wer Menschen vorschnell in Schubladen steckt, übersieht leicht ihre individuellen Stärken.|in Schubladen
+Schulungskonzept|training plan; framework for a training programme|ein Schulungskonzept entwickeln|Das Schulungskonzept legt fest, welche Kenntnisse neue Beschäftigte erwerben sollen.|Schulungskonzept
+selbig|the same; the aforementioned (formal or dated)|das selbige Problem|Am nächsten Tag meldete ein anderer Kunde das selbige Problem.|selbige
+selektieren|to select; to filter out according to criteria|Datensätze nach Kriterien selektieren|Für die Auswertung können wir die Antworten nach Berufsgruppen selektieren.|selektieren
+Sprachhandlung|speech act; action performed through language|eine Bitte als Sprachhandlung untersuchen|Eine Entschuldigung ist eine Sprachhandlung, mit der man Verantwortung für einen Fehler übernehmen kann.|Sprachhandlung
+Steuerungsgruppe|steering group; project steering committee|eine Steuerungsgruppe einsetzen|Die Steuerungsgruppe entscheidet, welche Vorschläge im nächsten Projektabschnitt umgesetzt werden.|Steuerungsgruppe
+Teilprojekt|subproject; part of a larger project|ein Teilprojekt koordinieren|Die Personalabteilung koordiniert das Teilprojekt zur internen Weiterbildung.|Teilprojekt
+u.v.m - und vieles mehr|and much more; and many other things|Kurse, Beratung und vieles mehr|Das Programm bietet Workshops, persönliche Beratung und vieles mehr.|und vieles mehr
+übergeneralisiert|overgeneralised; applied too broadly|eine übergeneralisierte Aussage hinterfragen|Die pauschale Behauptung über alle jüngeren Beschäftigten ist übergeneralisiert.|übergeneralisiert
+Übergeneralisierung|overgeneralisation|eine Übergeneralisierung erkennen|Aus einem Einzelfall auf eine ganze Berufsgruppe zu schließen, ist eine Übergeneralisierung.|Übergeneralisierung
+sich umschauen nach|to look around for someone or something|sich nach einer Weiterbildung umschauen|Nach ihrem Einstieg wollte sie sich nach einer passenden Weiterbildung umschauen.|umschauen
+Unternehmensinitiative|business-led initiative; initiative by one or more companies|eine Unternehmensinitiative unterstützen||
+Unterschiedlichkeit|diversity; the quality of being different|die Unterschiedlichkeit im Team anerkennen|Die Unterschiedlichkeit der Erfahrungen half dem Team, mehrere Lösungswege zu finden.|Unterschiedlichkeit
+verankert in|anchored in; embedded in; enshrined in|fest im Leitbild verankert sein|Der Grundsatz der Gleichbehandlung ist im Leitbild des Betriebs verankert.|verankert
+vorgefertigt|prefabricated; ready-made; preconceived (opinions)|eine vorgefertigte Meinung haben|Wer mit vorgefertigten Meinungen in ein Gespräch geht, hört weniger aufmerksam zu.|vorgefertigten
+Vorurteile gegen abbauen|to reduce prejudice against someone or something|Vorurteile gegenüber einer Gruppe abbauen|Persönliche Begegnungen können helfen, Vorurteile gegenüber anderen Gruppen abzubauen.|Vorurteile
+Würdigung|recognition; appreciation; tribute|die Arbeit des Teams würdigen|Die Veranstaltung diente der Würdigung langjähriger ehrenamtlicher Arbeit.|Würdigung
+zurechtbiegen|to bend into shape; to twist facts to fit one's view|sich die Tatsachen zurechtbiegen|Wer nur passende Beispiele auswählt, kann sich die Tatsachen leicht zurechtbiegen.|zurechtbiegen
+Zurücksetzung|unfair treatment; slight; being passed over|eine Entscheidung als Zurücksetzung empfinden|Er empfand es als Zurücksetzung, dass sein Beitrag bei der Besprechung unerwähnt blieb.|Zurücksetzung
+greifbar machen|to make tangible; to make concrete|abstrakte Ziele durch Beispiele greifbar machen|Die Trainerin wollte das abstrakte Konzept durch ein Beispiel aus dem Alltag greifbar machen.|greifbar machen
+in Schubladen stecken|to pigeonhole; to label people rigidly|Menschen in Schubladen stecken|Wir sollten Kolleginnen und Kollegen nicht aufgrund ihrer Herkunft in Schubladen stecken.|in Schubladen stecken
+genugsam|sufficiently; enough (dated; distinct from genügsam)|genugsam bekannt sein|In dem alten Schreiben heißt es, die Gründe seien genugsam bekannt.|genugsam
+projizieren auf|to project onto someone or something|eigene Erwartungen auf andere projizieren|Manchmal projizieren wir unsere eigenen Erwartungen auf andere Menschen.|projizieren
+eine Vorhersage treffen über|to make a prediction about something|eine Vorhersage über den Verlauf treffen|Für eine verlässliche Vorhersage über den weiteren Verlauf fehlen uns noch Daten.|Vorhersage
+in die Lage versetzen|to enable someone to do something; to put someone in a position to act|jemanden in die Lage versetzen, selbst zu handeln||
+erstaunt über|surprised at or by|über ein Ergebnis erstaunt sein||
+ein Theater machen wegen|to make a fuss about something (informal)|wegen einer Kleinigkeit ein Theater machen|Wegen des verspäteten Beginns wollte niemand ein Theater machen.|ein Theater
+Übergriff|assault; intrusive act; violation of personal boundaries|einen Übergriff melden|Die Einrichtung hat eine Anlaufstelle, bei der Beschäftigte einen Übergriff melden können.|Übergriff

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#173c4d">
-    <meta name="description" content="1.126 interaktive Lernkarten aus Aspekte Beruf B2 und dem B1/B2-Brückenelement – mit Englisch, Urdu, Grammatik, Kollokationen und Beispielsätzen.">
+    <meta name="description" content="Interaktive Lernkarten aus Aspekte Beruf B2, dem B1/B2-Brückenelement und Fokus Deutsch C1.">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,9 +13,11 @@
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=19">
+    <link rel="stylesheet" href="styles.css?v=20">
     <script defer src="data/vocabulary.js?v=26"></script>
-    <script defer src="app.js?v=30"></script>
+    <script defer src="data/fokus-vocabulary.js?v=8"></script>
+    <script defer src="install-guide.js?v=1"></script>
+    <script defer src="app.js?v=34"></script>
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Zum Lernbereich springen</a>
@@ -74,6 +76,10 @@
         </nav>
 
         <div class="sidebar-footer">
+          <button class="sidebar-action" id="installGuideButton" type="button" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+            Sprache &amp; Installation
+          </button>
           <button class="sidebar-action" id="exportProgressButton" type="button">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
             Fortschritt sichern
@@ -103,7 +109,7 @@
             <h1 id="currentScopeTitle">Mein Beruf</h1>
           </div>
           <div class="topbar-actions">
-            <button class="install-button" id="installButton" type="button" hidden>
+            <button class="install-button" id="installButton" type="button" aria-haspopup="dialog" aria-label="Installationshilfe öffnen" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
               <span>Installieren</span>
             </button>
@@ -212,6 +218,7 @@
                         <div>
                           <p class="card-direction">Antwort</p>
                           <h3 id="backPrimary">profession; occupation</h3>
+                          <small id="englishDraftNote" hidden>Englische Bedeutung · automatisch vorgeschlagen</small>
                         </div>
                         <span class="status-chip" id="cardStatusChip">Neu</span>
                       </div>
@@ -228,6 +235,7 @@
                             </a>
                           </div>
                           <p id="collocationText">einen Beruf ausüben</p>
+                          <small id="collocationSource" hidden></small>
                         </div>
                         <div class="detail-block detail-block--example">
                           <div class="detail-block__heading">
@@ -238,6 +246,8 @@
                             </a>
                           </div>
                           <p id="exampleText">Ich möchte meinen Beruf in Deutschland ausüben.</p>
+                          <small id="exampleSource" hidden></small>
+                          <a id="exampleSourceLink" target="_blank" rel="noopener noreferrer" hidden></a>
                         </div>
                       </div>
                     </div>
@@ -473,6 +483,36 @@
         </main>
       </div>
     </div>
+
+    <dialog class="install-guide" id="installGuideDialog" aria-labelledby="installGuideHeading">
+      <header class="install-guide__header">
+        <img src="assets/images/logo.png" alt="" width="44" height="44">
+        <div>
+          <p class="kicker">Aspekte Beruf · Lernkarten</p>
+          <h2 id="installGuideHeading" tabindex="-1">Welche Sprache sprichst du?</h2>
+        </div>
+      </header>
+      <section id="installLanguageStep">
+        <p>Wähle die Sprache für deine Installationshilfe.<br><span lang="en">Choose your language for the installation guide.</span></p>
+        <div class="install-guide__languages" id="installLanguages"></div>
+        <div class="install-guide__actions">
+          <button class="secondary-button" id="skipInstallGuide" type="button">Überspringen <span lang="en">Skip</span></button>
+        </div>
+      </section>
+      <section id="installDeviceStep" hidden>
+        <div class="install-guide__devices" id="installDevices" role="group" aria-label="Gerät auswählen">
+          <button class="secondary-button" type="button" data-install-device="ios" aria-pressed="false">iPhone / iPad</button>
+          <button class="secondary-button" type="button" data-install-device="android" aria-pressed="false">Android</button>
+          <button class="secondary-button" type="button" data-install-device="desktop" aria-pressed="false">Computer</button>
+        </div>
+        <div class="install-guide__instructions" id="installInstructions"></div>
+        <div class="install-guide__actions">
+          <button class="secondary-button" id="changeInstallLanguage" type="button">Sprache ändern</button>
+          <button class="secondary-button" id="nativeInstallButton" type="button" hidden>Jetzt installieren</button>
+          <button class="primary-button" id="finishInstallGuide" type="button">Weiter zum Lernen</button>
+        </div>
+      </section>
+    </dialog>
 
     <dialog class="help-dialog" id="helpDialog">
       <form method="dialog">

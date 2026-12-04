@@ -2363,6 +2363,135 @@ a:focus-visible,
   margin-top: 16px;
 }
 
+.install-guide {
+  width: min(720px, calc(100% - 24px));
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(14px, 4vw, 26px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.install-guide__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.install-guide__header img {
+  flex: none;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.install-guide__header .kicker,
+.install-guide__header h2,
+.install-guide__panel p {
+  margin: 0;
+}
+
+.install-guide__header h2 {
+  font-size: clamp(19px, 4vw, 27px);
+  line-height: 1.2;
+}
+
+.install-guide__languages,
+.install-guide__instructions {
+  display: grid;
+  gap: 10px;
+}
+
+.install-guide__languages {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+}
+
+.install-guide__instructions {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.install-guide__devices,
+.install-guide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.install-guide__devices {
+  margin-bottom: 12px;
+}
+
+.install-guide__devices button {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.install-guide__devices button[aria-pressed="true"] {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+}
+
+.install-guide__panel {
+  min-width: 0;
+  padding: 14px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.install-guide__panel h3 {
+  margin: 0 0 6px;
+  color: var(--teal);
+  font-size: 15px;
+}
+
+.install-guide__panel-title {
+  font-weight: 750;
+}
+
+.install-guide__panel ol {
+  margin: 8px 0 0;
+  padding-inline-start: 1.5em;
+}
+
+.install-guide__panel li + li {
+  margin-top: 6px;
+}
+
+.install-guide__panel .install-guide__notice {
+  margin-bottom: 10px;
+  border-inline-start: 3px solid var(--amber);
+  padding-inline-start: 8px;
+  font-size: 13px;
+}
+
+.install-guide__actions {
+  position: sticky;
+  bottom: -1px;
+  margin-top: 12px;
+  padding-block: 8px 2px;
+  background: var(--paper);
+  justify-content: flex-end;
+}
+
+.install-guide__actions button {
+  flex-direction: column;
+  gap: 0;
+  padding-block: 6px;
+}
+
+#finishInstallGuide {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
 .help-dialog {
   width: min(520px, calc(100% - 28px));
   padding: 0;
@@ -2373,7 +2502,8 @@ a:focus-visible,
   box-shadow: var(--shadow);
 }
 
-.help-dialog::backdrop {
+.help-dialog::backdrop,
+.install-guide::backdrop {
   background: rgba(8, 24, 31, 0.66);
   backdrop-filter: blur(2px);
 }

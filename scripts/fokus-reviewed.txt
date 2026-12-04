@@ -1,0 +1,27 @@
+# German | English | Urdu | estimated level | plural | auxiliary | Präteritum | Perfekt | collocation
+abmahnen|to give a formal warning|باضابطہ تنبیہ کرنا|C1||haben|mahnte ab|hat abgemahnt|einen Mitarbeiter abmahnen
+die Abmahnung|formal warning; cease-and-desist notice|باضابطہ تنبیہ|C1|Abmahnungen||||eine Abmahnung erhalten
+abwägen|to weigh up|خوب سوچ کر تولنا|B2||haben|wog ab|hat abgewogen|Chancen und Risiken abwägen
+die Aneignung|acquisition; process of learning|علم یا مہارت حاصل کرنے کا عمل|C1|Aneignungen||||die Aneignung neuer Kenntnisse
+die Ausgrenzung|exclusion; marginalization|سماجی طور پر الگ کرنا|B2|Ausgrenzungen||||soziale Ausgrenzung verhindern
+ausschlaggebend|decisive|فیصلہ کن|B2|||||für die Entscheidung ausschlaggebend sein
+die Automatisierung|automation|خود کار بنانا|B2|Automatisierungen||||die Automatisierung von Abläufen
+die Befristung|fixed duration; time limitation|مدت کی پابندی|B2|Befristungen||||die Befristung eines Vertrags
+die Beharrlichkeit|persistence|ثابت قدمی|C1|—||||Beharrlichkeit zeigen
+der Engpass|bottleneck; shortage|رکاوٹ یا کمی|B2|Engpässe||||einen Engpass überbrücken
+der Fachkräftemangel|shortage of skilled workers|ہنرمند کارکنوں کی کمی|B2|—||||dem Fachkräftemangel entgegenwirken
+der Lebensübergang|life transition|زندگی کا عبوری مرحلہ|C1|Lebensübergänge||||einen Lebensübergang meistern
+der Meilenstein|milestone|سنگِ میل|B2|Meilensteine||||einen Meilenstein erreichen
+die Selbstreflexion|self-reflection|خود احتسابی|C1|—||||die Selbstreflexion fördern
+der Sündenbock|scapegoat|قربانی کا بکرا|C1|Sündenböcke||||jemanden zum Sündenbock machen
+untermauern|to substantiate; to back up|دلائل سے ثابت کرنا|C1||haben|untermauerte|hat untermauert|eine Behauptung mit Daten untermauern
+die Werbewirksamkeit|advertising effectiveness|اشتہار کی تاثیر|C1|—||||die Werbewirksamkeit messen
+das Fettnäpfchen|social blunder|معاشرتی بھول|C1|Fettnäpfchen||||in ein Fettnäpfchen treten
+verfehlen|to miss; to fall short of|ہدف حاصل نہ کر پانا|B2||haben|verfehlte|hat verfehlt|ein Ziel verfehlen
+das Missverständnis|misunderstanding|غلط فہمی|B1|Missverständnisse||||ein Missverständnis klären
+wertschätzen|to appreciate; to value|قدر کرنا|B2||haben|wertschätzte|hat wertgeschätzt|die Arbeit anderer wertschätzen
+beschlagnahmen|to confiscate; to seize|ضبط کرنا|C1||haben|beschlagnahmte|hat beschlagnahmt|gefälschte Ware beschlagnahmen
+unverwechselbar|distinctive; unmistakable|منفرد اور آسانی سے پہچانا جانے والا|B2|||||ein unverwechselbares Design
+vernachlässigen|to neglect|نظرانداز کرنا|B2||haben|vernachlässigte|hat vernachlässigt|die Datensicherheit vernachlässigen
+der Verbraucherschutz|consumer protection|صارفین کا تحفظ|B2|—||||den Verbraucherschutz stärken
+protokollieren|to record in minutes|کارروائی قلم بند کرنا|B2||haben|protokollierte|hat protokolliert|Beschlüsse protokollieren

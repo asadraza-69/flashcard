@@ -1,0 +1,53 @@
+# Card ID | companion PDF title (blank for original practice) | page | example | cloze answer
+fokus-c1-2ed3d17a7a88|Transkripte|1|Die anderen Faktoren des Modells sind Verträglichkeit, Extraversion und Neurotizismus.|Neurotizismus
+fokus-c1-78e483d83e25|Transkripte|1|Die anderen Faktoren des Modells sind Verträglichkeit, Extraversion und Neurotizismus.|Verträglichkeit
+fokus-c1-3f0dcb2cf1bb|Transkripte|1|Es gibt viele unterschiedliche psychologische Testverfahren, aber wir arbeiten vor allem mit dem Fünf-Faktoren-Modell.|Testverfahren
+fokus-c1-6f9ffad462d6|Transkripte|77|Flyer werden wir natürlich produzieren, ein reines Anzeigenblatt gibt es bei uns auch.|Anzeigenblatt
+fokus-c1-0789ed4c8a10|Transkripte|70|Seitdem werden alle Verkaufserlöse durch die Software zentral erfasst.|Verkaufserlöse
+fokus-c1-dbf43f7cfeb6|Lösungen Kursbuch|6|Sie bekommen eine detaillierte Reparaturanleitung auf dem Tablet angezeigt.|Reparaturanleitung
+fokus-c1-96e373e03e62|Arbeitsblätter Einheiten 10–12|5|Ein weiterer Grund für die Eintragung Ihrer Marke ist Ihr gesicherter Rechtsanspruch.|Eintragung
+fokus-c1-8f8c04beb476|Arbeitsblätter Einheiten 10–12|5|Ein weiterer Grund für die Eintragung Ihrer Marke ist Ihr gesicherter Rechtsanspruch.|Rechtsanspruch
+fokus-c1-3e0b0a5f7119|Kursbuch|37|In Funktionsverbgefügen ist das Nomen der eigentliche Bedeutungsträger.|Bedeutungsträger
+k2-0153|||Für die Stelle müssen Sie verhandlungssicher Englisch sprechen können.|verhandlungssicher
+k2-0187|||Den Eintrittstermin stimmen wir mit der neuen Mitarbeiterin ab.|Eintrittstermin
+k5-0377|||Für die erste Kontaktaufnahme genügt eine kurze Nachricht mit Ihrem Anliegen.|Kontaktaufnahme
+k7-0530|||Die Projektleitung übernimmt die Koordination der beteiligten Teams.|Koordination
+k9-0701|||Für die Einarbeitung der neuen Kolleginnen übernahm er eine Sonderaufgabe.|Sonderaufgabe
+k10-0716|||Nach der Schulung konnte sie die Anfragen eigenständig bearbeiten.|eigenständig
+k10-0720|||Alle Beschäftigten, die von der Umstellung betroffen sind, erhalten eine Nachricht.|betroffen
+# Einheit 2
+fokus-c1-bf0805198b9b|Kursbuch|31|Die jeweiligen altersspezifischen Entwicklungsaufgaben stehen allerdings nicht als natürliche Tatsachen fest.|altersspezifischen
+fokus-c1-52fd26d52551|Kursbuch|31|Eine Entwicklungsaufgabe ist eine Aufgabe, die sich in einer bestimmten Lebensperiode des Individuums stellt.|Entwicklungsaufgabe
+fokus-c1-9ec99c3857c8|Kursbuch|31|Eine Entwicklungsaufgabe ist eine Aufgabe, die sich in einer bestimmten Lebensperiode des Individuums stellt.|Lebensperiode
+fokus-c1-2f0b756298c9|Kursbuch|31|Lebensübergänge oder Transitionen gelten in der Entwicklungspsychologie als kritische Punkte in der persönlichen Entwicklung.|Entwicklungspsychologie
+fokus-c1-d902d32d9abc|Kursbuch|31|Lebensübergänge oder Transitionen gelten in der Entwicklungspsychologie als kritische Punkte in der persönlichen Entwicklung.|Transitionen
+fokus-c1-be5b6511f462|Kursbuch|31|Die Einteilung des menschlichen Lebenslaufs in verschiedene Phasen hat eine lange Tradition, die bis zur Antike zurückreicht.|zurückreicht
+fokus-c1-9fcece8221ca|Kursbuch|32|Da der Bund keine Initiative ergriffen hat, um diese Verpflichtung umzusetzen, haben einzelne Bundesländer Landesgesetze erlassen.|Landesgesetze
+fokus-c1-938a3a8ea53f|Kursbuch|322|Schreiben Sie also Ihre Zusammenfassungen so, dass derjenige, der sie liest, über den Vorlagentext informiert ist, ohne ihn selbst gelesen zu haben.|Vorlagentext
+k1-0102|||Die Kundenorientierung zeigt sich daran, wie schnell ein Unternehmen auf Beschwerden reagiert.|Kundenorientierung
+k1-0103|||Für diese Tätigkeit ist der sichere Umgang mit vertraulichen Daten eine Schlüsselqualifikation.|Schlüsselqualifikation
+k5-0356|||Mit einer Informationsveranstaltung will der Betrieb für seine Ausbildungsplätze werben.|werben
+# Einheit 3
+fokus-c1-64f23847d40a|Kursbuch|58|Sind alle Befestigungsschrauben mit dem vorgeschriebenen Drehmoment angezogen?|Befestigungsschrauben
+fokus-c1-b37459c7f6d0|Kursbuch|58|Der Wortschatz ist in der Regel hoch spezialisiert und richtet sich an Zielgruppen, die das Fachvokabular verstehen.|Fachvokabular
+fokus-c1-ad4f3e095b8a|Kursbuch|54|Eine Mehrfacherfassung fällt dadurch weg.|Mehrfacherfassung
+fokus-c1-910dc1618932|Kursbuch|58|Stimmt der Offsetwert am Messsystem mit dem im Umrichter eingestellten Wert überein?|Messsystem
+fokus-c1-5a9df06dde71|Kursbuch|58|Sind alle Sicherungs-, Hilfs- und Montagewerkzeuge aus dem Gefahrenbereich entfernt?|Montagewerkzeuge
+fokus-c1-daceacaf97c9|Kursbuch|58|Stimmt der Offsetwert am Messsystem mit dem im Umrichter eingestellten Wert überein?|Offsetwert
+fokus-c1-03ee32e26cfb|Kursbuch|58|Stimmt der Offsetwert am Messsystem mit dem im Umrichter eingestellten Wert überein?|Umrichter
+fokus-c1-69435e377f9b|Kursbuch|59|Wir sind davon überzeugt, dass die Software refinanziert werden kann.|refinanziert
+fokus-c1-bacd717f567c|Kursbuch|293|Mithilfe von AR-Brillen können Probleme bei der Reparatur visualisiert werden.|visualisiert
+k3-0253|||Für die Abrechnung dokumentiert der Pflegedienst die erbrachten Leistungen.|Abrechnung
+k8-0612|||Nach der Testphase will das Team evaluieren, ob sich die Arbeit mit der neuen Software verbessert hat.|evaluieren
+# Einheit 4
+fokus-c1-65045cb1cef5|Kursbuch|86|Ähnlich wie bei einer Mindmap werden bei der Conceptmap Begriffe und ihre Beziehungen zueinander grafisch dargestellt.|Conceptmap
+k3-0266|||Die Abteilungsleiterin sprach das Problem bei der nächsten Teamsitzung an.|Teamsitzung
+k7-0492|||Wer sich mit dem neuen System auskennt, kann den Kolleginnen bei der Einrichtung helfen.|auskennt
+# Einheit 5
+k6-0439|||Unklare Zuständigkeiten können das Konfliktpotenzial in einem Team erhöhen.|Konfliktpotenzial
+# Visually verified against the book; rejoin printed hyphenation and remove OCR overlay text
+fokus-c1-7092a00fe777|Kursbuch|129|Dem Gesetzgeber zufolge ist das erste Jahr des Bezugs eines Wohnobjekts ein sogenanntes „Stillhaltejahr“.|Stillhaltejahr
+fokus-c1-c18156ba5577|Kursbuch|11|Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikable Lösungswege für ihre Probleme aufzeigen.|Mit Blick auf
+fokus-c1-36a232e3d194|Kursbuch|262|Die Farbe wurde auf ein Leitwerk aufgetragen, das bei der Airline nicht mehr in Betrieb ist.|Leitwerk
+fokus-c1-de394059a568|Kursbuch|262|Dann wurde bekannt, dass die Lackierung im neuen Marketingkonzept noch einmal überarbeitet werden muss.|Marketingkonzept
+fokus-c1-4d1c0684b5b3|Kursbuch|140|Zur Vorbereitung von Texten ist eine von Gabriele L. Rico entwickelte Variante der Technik „Clustern“ sehr hilfreich.|Clustern

@@ -1,0 +1,705 @@
+# Headword (or shared card ID) | reviewed English (optional) | original German example (optional) | exact answer, defaults to headword
+# Unit 6
+Amtsmissbrauch|abuse of public office|Die Behörde prüft den Vorwurf des Amtsmissbrauchs.|Amtsmissbrauchs
+Arbeitsunfähigkeit||Bei längerer Arbeitsunfähigkeit bleibt sie mit dem Betrieb in Kontakt.
+Arbeitsverhinderung|temporary inability to attend work|Die Mitarbeiterin meldete ihre Arbeitsverhinderung unverzüglich.
+in Betracht kommen|to be considered; to be an option|Für die Stelle kommen mehrere Bewerberinnen in Betracht.|in Betracht
+Betreffzeile||Geben Sie das Aktenzeichen in der Betreffzeile an.
+betriebsintern||Die Stellenanzeige wurde zunächst betriebsintern veröffentlicht.
+Beweisgrund|grounds or evidence supporting an allegation|Als Beweisgrund nannte die Klägerin den schriftlichen Bescheid.
+Bruttomonatsvergütung|gross monthly pay
+Dachorganisation||Die einzelnen Landesverbände arbeiten unter einer gemeinsamen Dachorganisation.
+Dienstleistungsgewerkschaft|service-sector trade union|Die Dienstleistungsgewerkschaft verhandelt über bessere Arbeitsbedingungen.
+Dienstpflicht||Die Aufsichtspflicht ist Teil ihrer Dienstpflicht.
+Ehrverletzung||Das Gericht prüfte, ob die Aussage als Ehrverletzung zu bewerten war.
+per Einschreiben versenden|to send by registered mail|Wir werden das Schreiben per Einschreiben versenden.
+eine Einwilligung erteilen|to give consent|Die Kundin kann eine Einwilligung erteilen, wenn sie den Zweck der Datenverarbeitung kennt.
+empfangsbedürftig|effective only once received by the addressee (legal)|Der Anwalt erklärte, warum eine Kündigung empfangsbedürftig ist.
+Entgeltfortzahlung|continued payment of wages, especially during illness|Während ihrer Krankheit erhielt die Angestellte Entgeltfortzahlung.
+entgeltlich|for payment; in return for a fee|Der Anbieter erbringt die Leistung entgeltlich.
+Erhöhungsverlangen|formal request for an increase|Die Mieterin ließ das Erhöhungsverlangen prüfen.
+eine Erlaubnis einholen|to obtain permission|Für die Nutzung des Raums muss man vorher eine Erlaubnis einholen.
+ersuchen: jmdn. ersuchen etw. zu tun|to formally ask or request someone to do something|Wir ersuchen Sie, uns die Unterlagen bis Freitag zukommen zu lassen.|ersuchen
+Eskapade||Nach seiner letzten Eskapade bat er das Team um Entschuldigung.
+Fabrikbesitzer/in|factory owner|Die Fabrikbesitzerin sprach mit der Belegschaft über die Zukunft des Standorts.|Fabrikbesitzerin
+Fahrgastrecht|passenger right; usually plural: passenger rights|Das Merkblatt erläutert die Fahrgastrechte bei einer Zugverspätung.|Fahrgastrechte
+Flächentarifvertrag|sector-wide collective agreement covering a region or area|Der Flächentarifvertrag gilt für zahlreiche Betriebe derselben Branche.
+Fortzahlung||Die Beschäftigte erkundigte sich nach der Fortzahlung ihres Gehalts.
+Fürsorgepflicht||Die Schutzmaßnahmen dienen dazu, der Fürsorgepflicht gegenüber den Beschäftigten nachzukommen.
+Geheimnisverrat||Der Verdacht auf Geheimnisverrat wurde intern untersucht.
+genehmigungspflichtig||Die bauliche Änderung kann genehmigungspflichtig sein.
+Gesamtforderung||In der Gesamtforderung sind die offenen Rechnungen bereits enthalten.
+gewerkschaftlich||Ein großer Teil der Belegschaft ist gewerkschaftlich organisiert.
+Gewerkschaftsbund||Der Gewerkschaftsbund vertritt mehrere Mitgliedsgewerkschaften.
+Haustarifvertrag|company-specific collective agreement|Die Gewerkschaft handelte einen Haustarifvertrag für das Unternehmen aus.
+Heiz- und Nebenkostenabrechnung|heating and service charge statement|Die Heiz- und Nebenkostenabrechnung kam im Dezember.
+im Zuge / von|in the course of; as part of|Im Zuge der Umstellung wurden die Arbeitsabläufe neu dokumentiert.|Im Zuge
+infolge / (von + Dat.)|as a result of; owing to|Infolge eines Wasserschadens blieb das Büro geschlossen.|Infolge
+Kalendertag||Die Frist endet am letzten Kalendertag des Monats.
+Kerngedanke||Der Kerngedanke des Vorschlags ist eine gerechtere Verteilung der Schichten.
+Kündigungsart|type of dismissal or termination|Die Beraterin erklärte, um welche Kündigungsart es sich handelte.
+Kündigungsschutzklage|legal action challenging a dismissal|Der Arbeitnehmer entschied sich, eine Kündigungsschutzklage anzustrengen.
+Lohnkampf|struggle for better wages; industrial action over pay|Im Lohnkampf kam es zu mehreren Warnstreiks.
+Mieterhöhungsverlangen|formal request for an increase in rent|Im Mieterhöhungsverlangen stand, ab wann die neue Miete gelten sollte.
+Mietmangel|defect in a rented property|Die defekte Heizung wurde der Hausverwaltung als Mietmangel gemeldet.
+Mietminderung||Die Mieterin ließ sich zur möglichen Mietminderung beraten.
+Mietnummer|tenancy reference number|Bitte geben Sie bei Rückfragen Ihre Mietnummer an.
+Mietpreiserhöhung|rent increase
+mit Blick auf|with regard to; with a view to|Wir prüfen den Vertrag mit Blick auf die vereinbarten Fristen.
+Mitgliedsbeitrag||Der Mitgliedsbeitrag wird einmal im Jahr abgebucht.
+eine Mitschrift verfassen|to take or write up notes|Während der Sitzung soll jemand eine Mitschrift verfassen.
+Mutterschutz|statutory maternity protections|Die Personalabteilung informierte sie über den Mutterschutz.
+Nachbearbeitung||Für die Nachbearbeitung des Protokolls war ein weiterer Termin nötig.
+Nachdruck verleihen|to lend emphasis or weight to something|Mit der Unterschriftensammlung wollte die Belegschaft ihrer Forderung Nachdruck verleihen.
+Nettomietzins|net rent excluding additional charges|Die Nebenkosten sind im Nettomietzins nicht enthalten.
+Rechtsanwalt/Rechtsanwältin|lawyer; attorney|Die Rechtsanwältin prüfte die erhaltene Kündigung.|Rechtsanwältin
+rechtswirksam||Das Gericht prüfte, ob die Kündigung rechtswirksam war.
+auf Sachverhalt verweisen|to refer to the facts of a case|In ihrem Schreiben verwies sie auf den bereits geschilderten Sachverhalt.|Sachverhalt
+Schönheitsreparatur|cosmetic redecoration in a rented property|Das Streichen der Wände ist ein typisches Beispiel für eine Schönheitsreparatur.
+Sonderregel|special rule; exception|Für bereits gebuchte Termine gilt eine Sonderregel.
+Sozialrecht|social welfare and social security law|Die Kanzlei berät unter anderem im Sozialrecht.
+Stellung beziehen zu|to take a position on something|Die Gewerkschaft wollte zu dem Vorschlag öffentlich Stellung beziehen.|Stellung beziehen
+Stillhaltejahr|one-year standstill period; in context, before a demand for a rent increase
+Stillschweigen bewahren|to remain silent; to keep something confidential|Die Beteiligten vereinbarten, über den Inhalt des Gesprächs Stillschweigen zu bewahren.|Stillschweigen
+Strafrecht||Die Anwältin arbeitet vor allem im Strafrecht.
+Streikrecht||Das Seminar behandelte die Bedeutung des Streikrechts.|Streikrechts
+Tarifgebiet|area covered by a collective agreement|Im Tarifgebiet gelten die vereinbarten Entgelttabellen.
+Tarifgemeinschaft|bargaining association or group|Die Tarifgemeinschaft vertritt mehrere Arbeitgeber in den Verhandlungen.
+Tarifkonflikt|collective bargaining dispute|Der Tarifkonflikt endete nach einer weiteren Verhandlungsrunde.
+Teilzeitgesetz|law on part-time employment|Die Schulung gab einen Überblick über das Teilzeitgesetz.
+Überstundenregelung|overtime rules or arrangements|Die Überstundenregelung steht in der Betriebsvereinbarung.
+Übertragungszeitraum|carry-over period, for example for unused leave|Die Personalstelle prüfte, ob der Urlaub noch im Übertragungszeitraum genommen werden konnte.
+unverschuldet||Der Arbeitnehmer fiel nach einem unverschuldeten Unfall aus.|unverschuldeten
+Vereinsrecht||Der Vorstand ließ sich zu Fragen des Vereinsrechts beraten.|Vereinsrechts
+Verfassungsrecht||Sie belegt ein Seminar im Verfassungsrecht.
+Vergütungsanspruch||Das Gericht prüfte den Vergütungsanspruch für die geleistete Arbeit.
+Verkehrsrecht|traffic law; road traffic law in this context|Nach dem Unfall suchte er eine Kanzlei für Verkehrsrecht.
+verringern|to reduce; to decrease|Eine klare Aufgabenverteilung kann die Zahl der Fehler verringern.
+Verschriftlichung|putting something into writing; written rendering|Die Verschriftlichung der mündlichen Vereinbarung dauerte mehrere Tage.
+Verschwiegenheitspflicht|duty of confidentiality
+eine Vollmacht vorweisen|to show a power of attorney; to prove one's authorisation|Am Schalter musste sie eine Vollmacht vorweisen.
+Widerspruch gegen einlegen|to lodge an objection against something|Sie wollte Widerspruch gegen den Bescheid einlegen.|Widerspruch
+Wohnobjekt||Die Hausverwaltung betreut ein Wohnobjekt in der Innenstadt.
+Zivilrecht||Streitigkeiten zwischen Vertragsparteien fallen regelmäßig in den Bereich des Zivilrechts.|Zivilrechts
+Zusatzurlaub|additional leave|Die Beraterin prüfte den Anspruch auf Zusatzurlaub.
+zustehend|due to someone; to which someone is entitled|Die Mitarbeiterin beantragte den ihr zustehenden Urlaub.|zustehenden
+rechtens sein||Das Gericht prüfte, ob die Maßnahme rechtens war.|rechtens
+Sorge tragen für|to take care of; to ensure something|Die Leitung muss dafür Sorge tragen, dass alle Beschäftigten informiert werden.|Sorge tragen
+jdn. ersuchen etw. zu tun|to formally request someone to do something|Die Behörde ersuchte den Antragsteller, seine Angaben zu ergänzen.|ersuchte
+Widerruf|revocation; withdrawal of a declaration or consent|Der Anbieter bestätigte den Widerruf schriftlich.
+sich etw. annehmen|to take care of something; to deal with something|Die Beratungsstelle wird sich des Problems annehmen.|annehmen
+einen kühlen Kopf bewahren||Auch bei einer überraschenden Kündigung hilft es, einen kühlen Kopf zu bewahren.|einen kühlen Kopf
+eine Kündigungsschutzklage anstrengen|to bring an action challenging a dismissal|Sie wollte vor dem Arbeitsgericht eine Kündigungsschutzklage anstrengen.
+sich außerstande sehen etw. zu tun|to feel unable to do something|Der Betrieb sieht sich außerstande, die Lieferfrist einzuhalten.|außerstande
+(empfangsbedürftige) Willenserklärung|declaration of intent that must reach its addressee to take effect
+im Zuge von etw.|in the course of; as part of something|Im Zuge von Sanierungsarbeiten blieb der Eingang gesperrt.|Im Zuge von
+Mieterschutz||Der Verein informiert über Mieterschutz und berät bei Streitigkeiten.
+Formfehler||Wegen eines Formfehlers musste das Schreiben erneut ausgestellt werden.|Formfehlers
+Zeitungsmeldung||Die Zeitungsmeldung berichtete über den Ausgang der Tarifverhandlungen.
+Auftragslage||Wegen der schwachen Auftragslage ging die Produktion zurück.
+br-k1-00oh3h5||Für die Schichtarbeit stellte der Betrieb zusätzliches Personal ein.|Schichtarbeit
+# Unit 7
+sich abfinden mit|to come to terms with; to accept reluctantly|Die Händler mussten sich mit höheren Transportkosten abfinden.|abfinden
+Abnehmer/in|buyer; customer; purchaser|Die Weberei suchte neue Abnehmer für ihre Stoffe.|Abnehmer
+Abnutzung|wear and tear|An den Reifen war eine deutliche Abnutzung zu erkennen.
+abrasiv|abrasive|Das Reinigungsmittel wirkt abrasiv und eignet sich nicht für empfindliche Oberflächen.
+Artensterben|loss of species; species extinction|Der Bericht erläutert, wie der Verlust von Lebensräumen das Artensterben beschleunigt.
+ausloten|to sound out; to explore thoroughly|Der Verband will ausloten, welche Lösungen für die Betriebe bezahlbar sind.
+Begrifflichkeit|terminology; conceptual framework|Vor der Debatte einigte man sich auf eine einheitliche Begrifflichkeit.
+Brandschutzverordnung|fire safety regulations; fire protection ordinance
+CO2-Emission|carbon dioxide emission|Der Betrieb will seine CO₂-Emissionen durch den Einsatz erneuerbarer Energien senken.|CO₂-Emissionen
+detektieren|to detect|Die Sensoren können auch geringe Mengen des Stoffes detektieren.
+drosseln|to reduce; to throttle back|Wegen des Wartungsstopps musste der Betrieb seine Produktion drosseln.
+einen Stoff aufnehmen|to absorb or take up a substance|Die Haut kann einen Stoff aufnehmen, wenn er mit ihr in Kontakt kommt.
+einhergehen mit|to go hand in hand with; to be accompanied by|Ein höherer Verbrauch kann mit steigenden Kosten einhergehen.|einhergehen
+einschreiten gegen|to step in against; to intervene to stop something|Die Behörde kann gegen die illegale Entsorgung einschreiten.|einschreiten
+Erklärungsnot|difficulty finding an explanation or justification
+fächerübergreifend|interdisciplinary; cross-curricular|Die Schule behandelt das Thema Nachhaltigkeit fächerübergreifend.
+Fachtagung|specialist conference|Auf der Fachtagung stellten Forschende neue Verfahren zum Recycling vor.
+Fahrzeugreifen|vehicle tyre|Beim Fahren entsteht durch den Abrieb der Fahrzeugreifen Feinstaub.
+Fair-Trade-System|fair trade system
+faserig|fibrous|Der Werkstoff zeigt an der Bruchstelle eine faserige Struktur.|faserige
+ins Feld führen|to cite; to put forward as an argument|Für die Änderung lassen sich mehrere Argumente ins Feld führen.
+fettabweisend|grease-repellent; oil-repellent|Die Beschichtung macht die Oberfläche fettabweisend.
+Firmenbelegschaft|company workforce; company staff|Die gesamte Firmenbelegschaft wurde über die geplante Umstellung informiert.
+Forschungsabteilung||Die Forschungsabteilung untersucht Alternativen zu herkömmlichen Kunststoffen.
+einen ökologischen Fußabdruck hinterlassen|to leave an ecological footprint|Auch kurze Flugreisen können einen beträchtlichen ökologischen Fußabdruck hinterlassen.|ökologischen Fußabdruck
+gedenken, hier: beabsichtigen, vorhaben|to intend; to plan to do something (formal)|Die Verantwortlichen gedenken, das Verfahren im kommenden Jahr umzustellen.|gedenken
+sich Gehör verschaffen||Die Anwohner wollten sich bei der öffentlichen Anhörung Gehör verschaffen.|Gehör verschaffen
+Handelskonzept|trade or retail concept; trading model|Das Handelskonzept sieht direkten Einkauf bei den Erzeugern vor.
+herantreten an|to approach someone; to contact someone with a request|Der Verein möchte mit dem Vorschlag an die Stadt herantreten.|herantreten
+Hitze-/Dürreperiode|spell of heat or drought|Die Dürreperiode führte in der Region zu erheblichen Ernteausfällen.|Dürreperiode
+hormonell wirksam|hormonally active|Manche Stoffe in Kunststoffen können hormonell wirksam sein.
+Imagekampagne|public image campaign; reputation-building campaign
+Importeur/in|importer|Die Importeurin ließ die Ware vor der Auslieferung prüfen.|Importeurin
+in aller Munde sein: allgemein bekannt sein|to be on everyone's lips; to be widely talked about|Seit der Messe ist das neue Recyclingverfahren in aller Munde.|in aller Munde
+Interessenvertretung|representation of interests; advocacy body|Der Verband versteht sich als Interessenvertretung kleiner Betriebe.
+kompostierbar|compostable|Die Verpackung ist nur unter bestimmten Bedingungen kompostierbar.
+Kosmetikum|cosmetic product|Das Kosmetikum darf nicht in die Augen gelangen.
+Kultivierung|cultivation; growing organisms or crops|Die Kultivierung der Pflanzen gelingt auch auf kleinen Flächen.
+Lobbyarbeit|lobbying; organised advocacy|Der Verband betreibt Lobbyarbeit für strengere Umweltstandards.
+loten|to sound; to measure the depth|Die Besatzung musste an der flachen Stelle die Wassertiefe loten.
+Mikrokügelchen|microbead; tiny spherical particle|Früher enthielten manche Peelings Mikrokügelchen aus Kunststoff.
+Mikroplastik|microplastics; microplastic particles
+Mikroplastikfaser|microplastic fibre|Im Wasser fanden die Forschenden eine Mikroplastikfaser.
+Mitstreiter/in|fellow campaigner; ally in a shared cause|Für das Umweltprojekt fand die Schülerin mehrere Mitstreiterinnen.|Mitstreiterinnen
+monokulturell|relating to monoculture; growing a single crop|Die Fläche wird seit Jahren monokulturell bewirtschaftet.
+Niedriglohnland||Ein Teil der Produktion wurde in ein Niedriglohnland verlagert.
+Nutzpflanzenart|crop species
+pestizidfrei||Der Betrieb wirbt damit, dass sein Gemüse pestizidfrei angebaut wird.
+plädieren für|to advocate for; to argue in favour of
+Recyclingmöglichkeit|recycling option|Für dieses Material muss noch eine geeignete Recyclingmöglichkeit gefunden werden.
+Registrierungsdossier|registration dossier; set of documents submitted for registration|Der Hersteller ergänzte das Registrierungsdossier um weitere Prüfdaten.
+reisefreudig|fond of travelling; keen to travel|Sie ist reisefreudig und verbindet ihre Urlaubsreisen gern mit Bahnfahrten.
+Ressourcenverschwendung|waste of resources|Die Wiederverwendung des Materials kann Ressourcenverschwendung vermeiden.
+Schadstofffreisetzung|release of harmful substances or pollutants|Die Messungen sollen eine mögliche Schadstofffreisetzung frühzeitig erkennen.
+Schleifmittel|abrasive; abrasive material|Die Fachkraft verwendete ein feines Schleifmittel für die Oberfläche.
+schmutzabweisend||Der Stoff ist schmutzabweisend und lässt sich leicht reinigen.
+Schülermitverwaltung|student representative body; student participation in school administration|Die Schülermitverwaltung organisierte eine Aktion gegen Lebensmittelverschwendung.
+die kalte Schulter zeigen||Der Betrieb zeigte dem Vorschlag nicht sofort die kalte Schulter.|die kalte Schulter
+Sicherheitsstandard||Der Hersteller muss den vereinbarten Sicherheitsstandard nachweisen.
+Sporttaucher/in|recreational diver; sports diver|Eine Sporttaucherin dokumentierte Plastikabfälle am Meeresboden.|Sporttaucherin
+standardisieren||Die Labore wollen das Prüfverfahren standardisieren.
+jmdn. im Stich lassen|to let someone down; to leave someone in the lurch|Trotz der Schwierigkeiten wollte sie ihre Kollegin nicht im Stich lassen.|im Stich lassen
+Stoffbahn|length or strip of fabric|Vor dem Nähen legte er die Stoffbahn auf den großen Tisch.
+Synthetikfaser|synthetic fibre|Die Synthetikfaser ist leicht und trocknet besonders schnell.
+Synthetikgewebe|synthetic fabric|Aus einem robusten Synthetikgewebe fertigte die Firma wetterfeste Taschen.
+Textilproduktion|textile production; textile manufacturing
+Treibhausgas-Emission|greenhouse gas emission|Im Bericht werden die Treibhausgas-Emissionen der Branche verglichen.|Treibhausgas-Emissionen
+Umweltamt|local environmental office or authority|Das Umweltamt untersuchte die gemeldete Verunreinigung.
+Umweltbundesamt|German Environment Agency; Federal Environment Agency|Das Umweltbundesamt veröffentlicht regelmäßig Daten zur Luftqualität.
+Umweltschutzmaßnahme|environmental protection measure
+Umweltverband|environmental association or advocacy organisation|Ein Umweltverband forderte zusätzliche Kontrollen am Fluss.
+Upcycling||Beim Upcycling entstehen aus alten Segeln neue Taschen.
+Verbraucherland|consuming country; country where a product is consumed|Die Textilien werden im Erzeugerland genäht und erst im Verbraucherland verkauft.
+Verbraucherschützer/in|consumer advocate; consumer protection campaigner
+Vernähen|sewing pieces together; stitching|Beim Vernähen der Stoffbahnen achtete sie auf die Nahtzugabe.
+Versalzung|salinisation; build-up of salts|Eine falsche Bewässerung kann zur Versalzung des Bodens beitragen.
+verspinnen|to spin fibres into yarn|Die Weberei ließ die recycelten Fasern zu neuem Garn verspinnen.
+Verwaltungsapparat|administrative apparatus; bureaucracy|Der neue Ausschuss sollte den Verwaltungsapparat entlasten.
+Verwendungsbedingung|condition of use|Der sichere Einsatz ist an eine klare Verwendungsbedingung geknüpft.
+vollumfänglich|fully; in full; to the full extent|Der Hersteller kam seiner Auskunftspflicht vollumfänglich nach.
+Waldbrandgefahr||Nach wochenlanger Trockenheit stieg die Waldbrandgefahr deutlich.
+Waschgang||Bei jedem Waschgang können sich Fasern aus dem Stoff lösen.
+wasserliebend|hydrophilic; moisture-loving depending on context|Baumwolle ist wasserliebend und nimmt Feuchtigkeit gut auf.
+Weberei||Die Weberei fertigt Stoffe für mehrere Bekleidungsmarken.
+Weltmarktschwankung|fluctuation in the world market|Kleine Produzenten können eine starke Weltmarktschwankung oft nur schwer auffangen.
+Wertschöpfungskette||Die Firma überprüft die Arbeitsbedingungen entlang der gesamten Wertschöpfungskette.
+sich etw. widmen|to devote oneself to something; to focus on something|Die Forschenden wollen sich der Wiederverwertung von Textilien widmen.|widmen
+Zerkleinerung||Nach der Zerkleinerung wird das Material nach Farben sortiert.
+sich zunutze machen|to make use of; to take advantage of|Der Betrieb will sich die Erfahrungen anderer Hersteller zunutze machen.|zunutze machen
+Zuschnitt|cutting to size; fabric cutting; configuration depending on context|Beim Zuschnitt der Stoffe versucht die Werkstatt, Reste zu vermeiden.
+(ein Argument) untermauern|to substantiate or support an argument|Sie konnte ihr Argument mit den Ergebnissen der Untersuchung untermauern.|untermauern
+einen Fußabdruck hinterlassen|to leave a footprint, literal or figurative|Jedes Unternehmen hinterlässt durch seine Produktion einen messbaren Fußabdruck.|Fußabdruck
+toxisch wirken|to have a toxic effect|Der Stoff kann auf Wasserorganismen toxisch wirken.
+sich etw. zunutze machen|to make use of something; to put something to good use|Für die neue Beschichtung machte sich das Team die Eigenschaften der Fasern zunutze.|zunutze
+Verbraucherschutz||Eine transparente Kennzeichnung dient dem Verbraucherschutz.
+Mitstreiter|fellow campaigner; ally|Der Gründer gewann einen Mitstreiter für sein Umweltprojekt.
+vereinheitlichen|to standardise; to make uniform|Die Betriebe wollen ihre Kennzeichnungen vereinheitlichen.
+# Unit 8
+anfallend|arising; incurred|Die anfallenden Kosten werden auf beide Abteilungen verteilt.|anfallenden
+Arbeitsmigration||Die Studie untersucht, wie sich Arbeitsmigration auf die Region auswirkt.
+Arbeitsnachfrage||Die Arbeitsnachfrage steigt vor allem in der Pflege.
+aufmunternd||Sie lächelte ihrer neuen Kollegin aufmunternd zu.
+sich bemerkbar machen||Der Personalmangel machte sich durch längere Wartezeiten bemerkbar.|bemerkbar
+bereitlegen||Bitte legen Sie die erforderlichen Unterlagen vor dem Termin bereit.|bereit
+Berufsforschung||Die Ergebnisse der Berufsforschung fließen in die Planung neuer Ausbildungsangebote ein.
+Binnenvertriebene||Binnenvertriebene haben ihre Heimat verlassen, aber keine Staatsgrenze überschritten.
+Einbringung||Die frühzeitige Einbringung eigener Vorschläge ist ausdrücklich erwünscht.
+Expertengruppe||Eine Expertengruppe erarbeitet Vorschläge zur Personalgewinnung.
+Fachkräfteengpass|shortage of skilled workers; recruitment bottleneck for skilled jobs
+Firmengebäude|company building; business premises|Das neue Firmengebäude liegt in der Nähe des Bahnhofs.
+Firmengelände||Besucher müssen sich vor Betreten des Firmengeländes anmelden.|Firmengeländes
+Flüchtlingshochkommissar|High Commissioner for Refugees|Der Flüchtlingshochkommissar informierte über die Lage der Geflüchteten.
+Generalverdacht||Eine ganze Berufsgruppe unter Generalverdacht zu stellen, hilft bei der Aufklärung nicht.
+unter Generalverdacht stellen|to treat an entire group as suspect|Man sollte nicht alle Beschäftigten unter Generalverdacht stellen.
+gesamtwirtschaftlich||Der Aufschwung ist gesamtwirtschaftlich spürbar.
+Gewerbeimmobilie|commercial property|Die Firma sucht eine Gewerbeimmobilie mit Platz für Produktion und Lager.
+am Herzen liegen: jmdm. sehr wichtig sein|to matter deeply to someone; to be close to someone's heart|Die Einarbeitung neuer Kolleginnen liegt ihr am Herzen.|am Herzen
+Humankapital||Die Studie versteht unter Humankapital das Wissen und die Fähigkeiten der Beschäftigten.
+Dinge/Tätigkeiten miteinander vereinbaren|to reconcile things or activities; to fit them together|Mit festen Arbeitszeiten kann sie Beruf und Pflege besser miteinander vereinbaren.|miteinander vereinbaren
+Imagegewinn|improvement in public image; reputational gain|Das Unternehmen erhoffte sich von der Kooperation einen Imagegewinn.
+immobil||Nach dem Sturz war der Bewohner vorübergehend immobil.
+Immobilienpreis|property price; real estate price
+inoffiziell||Das Vorhaben wurde zunächst nur inoffiziell besprochen.
+Kontingent||Für den Kurs gibt es ein festes Kontingent an geförderten Plätzen.
+der Kragen: jmd. wird zornig/wütend|to lose one's temper; to blow one's top (jemandem platzt der Kragen)|Als der Fehler zum dritten Mal auftrat, platzte ihm der Kragen.|der Kragen
+Landflucht||Die Landflucht verschärft den Mangel an Fachkräften in manchen Dörfern.
+Leistungskomplex|bundle of care services billed together
+Lenkung||Der Bericht befasst sich mit der Lenkung der Zuwanderung.
+Lösungsstrategie|strategy for solving a problem|Für den Personalengpass braucht der Betrieb eine langfristige Lösungsstrategie.
+Massenabfertigung||Die Patientinnen empfanden die kurzen Gespräche als Massenabfertigung.
+Mentalitätsunterschied|difference in attitudes or mindset|Ein Mentalitätsunterschied kann sich in unterschiedlichen Erwartungen an Führung zeigen.
+Minderheitsgruppe|minority group
+Missverhältnis||Es besteht ein Missverhältnis zwischen der Zahl der offenen Stellen und der Zahl der Bewerbungen.
+mitunter, hier: manchmal|sometimes; occasionally|Mitunter dauert die Anerkennung eines Abschlusses länger als erwartet.|Mitunter
+Neuausrichtung||Die Neuausrichtung des Betriebs brachte neue Ausbildungsplätze mit sich.
+Nomade/Nomadin|nomad; person without a permanent place of residence|Im Bericht erzählt eine digitale Nomadin von ihrer Arbeit an wechselnden Orten.|Nomadin
+Orientierungswert||Die genannte Zahl ist nur ein Orientierungswert und keine verbindliche Vorgabe.
+Personaleinsatz||Die Pflegedienstleitung plant den Personaleinsatz für das Wochenende.
+Pflegeberatung|care advice; advice on care services|Die Angehörigen wandten sich für eine erste Orientierung an die Pflegeberatung.
+Pflegedienst||Der ambulante Pflegedienst kommt morgens und abends vorbei.
+Pflegekasse||Die Angehörigen reichten den Antrag bei der Pflegekasse ein.
+Pflegeutensil|care item; item used in personal care|Nach der Anwendung wird jedes benutzte Pflegeutensil gereinigt.
+Qualifikationsanforderung|qualification requirement|Die wichtigste Qualifikationsanforderung ist eine anerkannte Berufsausbildung.
+qualifikationsspezifisch|specific to a particular qualification|Für die Stellenbesetzung wertete das Team die Bewerbungen qualifikationsspezifisch aus.
+Qualifikationsstruktur|distribution of qualifications in a group or workforce|Die Qualifikationsstruktur der Belegschaft hat sich durch die Weiterbildung verändert.
+qualifikatorisch|relating to skills or qualifications|Die Bewerberinnen unterscheiden sich vor allem qualifikatorisch.
+quartalsweise||Der Betrieb wertet die Fehltage quartalsweise aus.
+die Rede von sein|to be mentioned or talked about|Im Bericht ist von zusätzlichen Ausbildungsplätzen die Rede.|die Rede
+Rentabilität||Vor der Eröffnung prüfte die Firma die Rentabilität des Standorts.
+in die Röhre schauen|to miss out; to be left empty-handed (informal)|Wer die Bewerbungsfrist verpasste, musste diesmal in die Röhre schauen.
+Schieflage||Die sinkenden Einnahmen brachten den Betrieb in eine finanzielle Schieflage.
+Sicherheitsvorkehrung||Die zusätzliche Absperrung war eine notwendige Sicherheitsvorkehrung.
+Spannungsfeld||Die Pflege arbeitet im Spannungsfeld zwischen Zeitdruck und individuellen Bedürfnissen.
+Spitzenkraft||Die Firma gewann eine erfahrene Spitzenkraft für die Entwicklung.
+Stressreduktion|stress reduction|Das Team probierte mehrere Methoden zur Stressreduktion aus.
+Tariflohn||Der Betrieb zahlt seinen Beschäftigten Tariflohn.
+Teilwaschen|partial washing; washing selected areas of the body|Beim Teilwaschen unterstützte die Pflegekraft den Bewohner am Waschbecken.
+Toureneinsatz|scheduled round or route assignment, e.g. in home care|Der erste Toureneinsatz der neuen Pflegekraft wurde sorgfältig vorbereitet.
+Vakanzzeit|period for which a position remains vacant
+Verkehrsknotenpunkt||Der Bahnhof ist ein wichtiger Verkehrsknotenpunkt für die ganze Region.
+Verödung|decline or depopulation of an area; becoming deserted|Geschlossene Geschäfte können zur Verödung der Innenstadt beitragen.
+verschärfend||Der Wohnraummangel wirkt sich verschärfend auf den Fachkräftemangel aus.
+verschweigend||Er berichtete vom Erfolg, die eigenen Fehler dabei verschweigend.
+vertraut sein mit|to be familiar with|Die neue Kollegin ist bereits mit dem Programm vertraut.|vertraut
+votieren für/gegen|to vote for or against something|Die Mitglieder konnten für oder gegen den Vorschlag votieren.|votieren
+Wiederaufsuchen|returning to or revisiting a place or person|Das Wiederaufsuchen früherer Wohnorte kann Erinnerungen wecken.
+den Wunsch aufkommen lassen|to prompt a desire; to make a wish arise|Das Praktikum ließ in ihr den Wunsch aufkommen, später in der Pflege zu arbeiten.|den Wunsch aufkommen
+zeitbezogen||Ein Teil der Leistungen wird zeitbezogen abgerechnet.
+ausgesetzt sein||Beschäftigte im Schichtdienst können einer hohen Belastung ausgesetzt sein.
+Idylle||Die vermeintliche Idylle des Dorfes täuschte über fehlende Arbeitsplätze hinweg.
+Einwand gegen|objection to; objection against
+dumm auf der Straße rumstehen|to stand around in the street doing nothing (colloquial)|Wir wollten nicht dumm auf der Straße rumstehen, sondern fragten nach dem Weg.
+am Herzen liegen|to matter deeply to someone; to be close to someone's heart
+Angehörige|relative; family member; member of a group depending on context
+# Unit 9
+Abfallwirtschaft||Die kommunale Abfallwirtschaft organisiert Sammlung und Verwertung.
+sich absichern||Selbstständige können sich gegen bestimmte Risiken absichern.|absichern
+betriebswirtschaftlich||Der Standortwechsel war betriebswirtschaftlich sinnvoll.
+Bewusstwerdung||Die Bewusstwerdung der eigenen Stärken war ein wichtiger Schritt in der Beratung.
+Dienstleistungsfaktor|factor related to the provision of services|Kurze Wartezeiten sind ein wichtiger Dienstleistungsfaktor.
+durchschauen, hier: kontrollieren, prüfen|to look through; to review or check (in this context)|Bevor sie den Antrag abschickt, möchte sie alle Unterlagen noch einmal durchschauen.|durchschauen
+Datenverarbeitung||Der Betrieb dokumentiert die Schritte der Datenverarbeitung.
+Eigenbrötler/in|loner; person who tends to keep to themselves
+entziehen: sich etw. entziehen|to evade or withdraw from something|Er wollte sich der Verantwortung nicht entziehen.|entziehen
+Existenzgründer/in|business founder; person starting a business|Die Existenzgründerin stellte den Geschäftsplan bei der Bank vor.|Existenzgründerin
+Existenzgründungskurs|business start-up course|Im Existenzgründungskurs lernen die Teilnehmenden, ihre Kosten zu kalkulieren.
+Fördermittel|grants; financial support or funding
+Förderprogramm||Das Förderprogramm unterstützt kleine Betriebe beim Einsatz neuer Technik.
+Fuhrpark||Der Betrieb stellt seinen Fuhrpark schrittweise auf Elektrofahrzeuge um.
+Furore machen||Mit ihrer ungewöhnlichen Geschäftsidee wollte die Gründerin nicht nur kurzfristig Furore machen.
+setzen: mit einer Tätigkeit / mit dem Betrieb beginnen|to put into operation; to start running (in Betrieb setzen)|Die Werkstatt will die neue Anlage morgen in Betrieb setzen.|in Betrieb setzen
+Gefahren in sich bergen|to entail risks; to harbour dangers|Ein ungeprüfter Standortwechsel kann erhebliche Gefahren in sich bergen.
+in einem neuen Gewand erscheinen|to appear in a new guise; to be relaunched with a new look|Nach der Überarbeitung soll der Katalog in einem neuen Gewand erscheinen.
+Gewerbetreibende|business operator; person running a commercial business|Kleine Gewerbetreibende können an der Beratung teilnehmen.
+den Grundstein bilden für|to lay the foundation for something|Die ersten Aufträge bildeten den Grundstein für eine langfristige Zusammenarbeit.|den Grundstein
+Gründungsberatung|start-up advice; business formation advisory service|Bei der Gründungsberatung stellte sie ihre Idee vor.
+Gründungsbereich|field or sector in which someone starts a business|Die Statistik zeigt, welcher Gründungsbereich im vergangenen Jahr besonders gefragt war.
+Gründungsinitiative|business start-up initiative
+Heilberuf|health profession; regulated healthcare profession depending on context|Für einen Heilberuf gelten besondere Anforderungen an die Ausbildung.
+Heilpraktiker/in|non-medical practitioner licensed in Germany under the Heilpraktiker system|Die Heilpraktikerin erklärte der Patientin, welche Behandlung sie anbietet.|Heilpraktikerin
+herausarbeiten||Der Bericht soll die Unterschiede zwischen beiden Angeboten klar herausarbeiten.
+zu Höchstform auflaufen||Erst in der Schlussphase konnte die Verkäuferin zu Höchstform auflaufen.
+horizontal verlaufen|to run horizontally|Die Leitungen sollen unter der Decke horizontal verlaufen.
+Human Resources|human resources; HR|Im Bereich Human Resources werden die Personalentwicklung und die Einstellungen koordiniert.
+Hürden überwinden|to overcome obstacles; to clear hurdles
+Industriegut||Die Maschine ist ein Industriegut und wird nicht an private Haushalte verkauft.
+Industriekammer|chamber of industry|Die Industriekammer bietet Beratungen zur Unternehmensgründung an.
+Innovationsmanagement|innovation management|Zum Innovationsmanagement gehört es, neue Ideen systematisch zu bewerten.
+nicht so aufregen / nicht übertreiben|not to get so worked up; not to overdo it|Du solltest dich nicht so aufregen, bevor du den ganzen Bericht gelesen hast.|nicht so aufregen
+kombinierbar||Die beiden Angebote sind miteinander kombinierbar.
+Krankengymnast/in|physiotherapist (older occupational term)|Die Krankengymnastin zeigte ihm Übungen für zu Hause.|Krankengymnastin
+Kreativwirtschaft||Die Stadt fördert kleine Unternehmen aus der Kreativwirtschaft.
+Kreislaufwirtschaft||Die Kreislaufwirtschaft hält Rohstoffe möglichst lange im Umlauf.
+Leistungsangebot||Die Gründerin beschrieb das Leistungsangebot ihres Betriebs auf einer Seite.
+ein Licht aufgehen|to dawn on someone; to suddenly understand|Als sie die Grafik sah, ging ihr ein Licht auf.|ein Licht
+in die Luft gehen||Bei der Bemerkung hätte er beinahe in die Luft gehen können.
+Markteinschätzung|market assessment; assessment of market prospects|Ihre Markteinschätzung beruhte auf Gesprächen mit möglichen Kunden.
+Maschinenschaden||Ein Maschinenschaden legte die Fertigung für einen Tag lahm.
+Meisterpflicht|requirement to hold a master craftsperson qualification in certain trades|Die Beraterin prüfte, ob für das geplante Handwerk eine Meisterpflicht gilt.
+mitschwingend||Die mitschwingende Kritik war trotz des freundlichen Tons deutlich.|mitschwingende
+Neuschöpfung||Der Markenname ist eine sprachliche Neuschöpfung.
+optimierbar||Der Ablauf ist noch optimierbar, vor allem bei der Übergabe.
+rechtsberatend|providing legal advice; acting in a legal advisory capacity|Sie ist rechtsberatend tätig und begleitet Unternehmensgründungen.
+Rundungsdifferenz|rounding difference|Die Abweichung von einem Cent ist durch eine Rundungsdifferenz entstanden.
+Sitznachbar/in||Meine Sitznachbarin erklärte mir die Aufgabe noch einmal.|Sitznachbarin
+Stammkapital||Im Gesellschaftsvertrag steht, wie das Stammkapital aufgeteilt ist.
+steuerberatend|providing tax advice; acting in a tax advisory capacity|Die Kanzlei ist steuerberatend tätig und betreut kleine Betriebe.
+Steuerforderung||Die Buchhalterin prüfte die offene Steuerforderung.
+Synergieeffekt|synergy; added benefit from combining efforts|Ein Synergieeffekt entstand, weil beide Firmen dasselbe Lager nutzen konnten.
+Textilbranche||Die Textilbranche steht vor der Aufgabe, Abfälle zu reduzieren.
+tönern||Das Museum zeigte eine tönerne Schale aus der Region.|tönerne
+sich etw. überwerfen|to throw a piece of clothing over oneself; to slip something on|Vor dem Gang nach draußen wollte sie sich noch schnell einen Mantel überwerfen.|überwerfen
+sich überwerfen mit|to fall out with someone|Sie wollte sich wegen der unterschiedlichen Pläne nicht mit ihrer Geschäftspartnerin überwerfen.|überwerfen
+UG: Unternehmergesellschaft|German entrepreneurial company; a limited-liability company form with low initial capital|Sie gründete zunächst eine Unternehmergesellschaft und baute den Betrieb langsam auf.|Unternehmergesellschaft
+umgehen, hier: vermeiden|to avoid; to circumvent (in this context)|Mit einer besseren Planung lässt sich ein Teil dieser Probleme umgehen.|umgehen
+Unternehmensgründer/in|company founder; business founder|Die Unternehmensgründerin stellte ihr erstes Produkt auf einer Messe vor.|Unternehmensgründerin
+Unternehmenskonzept||Das Unternehmenskonzept enthält Angaben zur Zielgruppe und zur Finanzierung.
+sich/jmdm. unterstellen|to place oneself under someone's authority; to report to someone|Das neue Team soll sich vorläufig der Projektleitung unterstellen.|unterstellen
+vor sich hinvegetieren|to languish; to stagnate or merely exist|Ohne neue Aufträge drohte der Betrieb nur noch vor sich hin zu vegetieren.|vor sich hin zu vegetieren
+wirtschaftsberatend|providing business advisory services|Die Kanzlei ist auch wirtschaftsberatend tätig.
+Zukunftsaussicht|future prospect; outlook
+zündend||Dem Team fehlte noch eine zündende Idee für den Einstieg.|zündende
+zur Höchstform auflaufen|to hit top form; to perform at one's best|Vor großem Publikum konnte der Redner zur Höchstform auflaufen.
+sich etablieren||Das Unternehmen konnte sich in der Region als zuverlässiger Anbieter etablieren.|etablieren
+eine (zündende) Idee haben|to have a brilliant or inspiring idea|Kurz vor dem Termin hatte sie eine zündende Idee für die Präsentation.|eine zündende Idee
+Kirche im Dorf lassen|to keep things in perspective; not to exaggerate (informal)
+Revue passieren lassen||Beim Abschlussgespräch wollten wir das erste Projektjahr Revue passieren lassen.
+sich einer Forderung nach etw. entziehen|to evade a demand for something|Die Firma konnte sich der Forderung nach einem Nachweis nicht länger entziehen.|entziehen
+sich inspirieren lassen|to draw inspiration; to let oneself be inspired|Die Gründerin wollte sich auf der Messe von neuen Ideen inspirieren lassen.|inspirieren lassen
+vertikal verlaufen|to run vertically|Die beiden Markierungen sollen vertikal verlaufen.
+Ausschau halten nach|to look out for; to be on the lookout for|Der Betrieb hält nach geeigneten Lagerräumen Ausschau.|Ausschau
+im Argen liegen||Bei der Übergabe liegt noch einiges im Argen.|im Argen
+Unternehmensform|legal form of a business; business structure|Vor der Gründung musste das Team eine passende Unternehmensform wählen.
+k3-0255||Die Buchhaltung musste die offene Rechnung erneut anmahnen.|anmahnen
+# Unit 10
+Ampelsystem||Im Ampelsystem zeigt Rot an, dass ein Auftrag dringend bearbeitet werden muss.
+Artikulation||Eine klare Artikulation macht den Vortrag leichter verständlich.
+Aufgeschlossenheit||Mit ihrer Aufgeschlossenheit gegenüber neuen Ideen gewann sie das Vertrauen des Teams.
+Auflistung||Im Protokoll steht eine Auflistung der noch offenen Aufgaben.
+Aufnahmegesellschaft||Sprachkurse können die Teilhabe an der Aufnahmegesellschaft erleichtern.
+Dekorateur/in||Der Dekorateur gestaltete das Schaufenster für die Jubiläumswoche.|Dekorateur
+Einheimische|local resident; local people
+einigen (sich) auf|to agree on; to reach agreement on something|Die Projektpartner konnten sich auf einen gemeinsamen Termin einigen.|einigen
+sich (gemeinnützig) engagieren für/gegen|to volunteer or get actively involved in support of or opposition to something|Viele Beschäftigte engagieren sich ehrenamtlich für die örtliche Flüchtlingshilfe.|engagieren
+Entscheidungsweg|decision-making process; route to approval|Der Entscheidungsweg für neue Ausgaben steht in der Projektdokumentation.
+Fachverkäufer/in|specialist sales assistant|Die Fachverkäuferin beriet den Kunden bei der Auswahl des passenden Geräts.|Fachverkäuferin
+Finanzbuchhaltung|financial accounting; financial accounting department|Die Finanzbuchhaltung erfasst alle Eingangsrechnungen.
+Flüchtlingshilfe||In ihrer Freizeit arbeitet sie ehrenamtlich in der Flüchtlingshilfe.
+Flüchtlingsprojekt|project supporting refugees; refugee assistance project
+Fundraising||Durch Fundraising konnte der Verein die ersten Workshops finanzieren.
+Geflüchtete|refugee; displaced person; people who have fled
+Geschäftsvolumen||Durch die neuen Aufträge wuchs das Geschäftsvolumen.
+Gestalter/in||Die Gestalterin legte dem Team zwei Entwürfe für das Plakat vor.|Gestalterin
+großformatig||Das Unternehmen ließ den Plan großformatig ausdrucken.
+hausintern||Die Schulung wird hausintern angeboten.
+Integrationsbeauftragte|integration officer; person responsible for integration|Die Integrationsbeauftragte stellte neue Beratungsangebote vor.
+IT-Experte/IT-Expertin|IT expert; IT specialist|Die IT-Expertin erklärte, warum der Server ausgefallen war.|IT-Expertin
+Kaufhausdetektiv/in|store detective; loss-prevention officer|Der Kaufhausdetektiv beobachtete die Übergabe der Ware am Ausgang.|Kaufhausdetektiv
+Kick-off-Meeting|project kick-off meeting; initial project meeting
+Kommanditgesellschaft||Die beiden Gründer entschieden sich für eine Kommanditgesellschaft.
+kuratieren|to curate; to select and organise material|Ein Fachteam soll die Ausstellung für das Stadtmuseum kuratieren.
+Lagerwirtschaft||Die Lagerwirtschaft soll Lagerbestände und Lieferfähigkeit im Gleichgewicht halten.
+Logistikdienstleistung|logistics service|Das Unternehmen bietet die Kommissionierung als zusätzliche Logistikdienstleistung an.
+Mapping|mapping; visual organisation of related ideas|Beim Mapping ordnete das Team die Ideen nach Themen.|Mapping
+Marge||Durch höhere Einkaufspreise sank die Marge.
+Materialbeschaffung||Die Materialbeschaffung muss vor Produktionsbeginn abgeschlossen sein.
+Mechatroniker/in|mechatronics technician|Die Mechatronikerin fand den Fehler in der Steuerung der Anlage.|Mechatronikerin
+Messergebnis||Das erste Messergebnis wurde durch eine zweite Prüfung bestätigt.
+Müllvermeidung||Das Konzept zur Müllvermeidung sieht wiederverwendbare Behälter vor.
+Namenskürzel||Im Protokoll kennzeichnet ein Namenskürzel die verantwortliche Person.
+Nischenmarkt||Mit der Spezialsoftware bedient das Unternehmen einen kleinen Nischenmarkt.
+Pflegeeinrichtung||Die Pflegeeinrichtung bietet auch Kurzzeitpflege an.
+Pflichtpraktikum||Im letzten Semester absolvierte sie ein Pflichtpraktikum in der Finanzbuchhaltung.
+Praxissemester||Während ihres Praxissemesters unterstützte sie die Projektleitung.|Praxissemesters
+Produktentwicklung||Die Ergebnisse der Kundenbefragung fließen in die Produktentwicklung ein.
+Projektmitarbeit|participation in or work on a project
+Projektträger||Der Projektträger erhält regelmäßig Berichte über den Fortschritt.
+Protokollierende|minute-taker; person recording the meeting|Die Protokollierende hielt die Beschlüsse schriftlich fest.
+Protokollkopf|header of meeting minutes|Datum, Ort und Teilnehmende gehören in den Protokollkopf.
+qualifizierbar||Auch Quereinsteigende sind für bestimmte Aufgaben qualifizierbar.
+Reinigungsfachkraft|professional cleaner; cleaning specialist|Die Reinigungsfachkraft achtet bei der Auswahl der Mittel auf die Oberflächen.
+Routineaufgabe|routine task
+Routinetätigkeit|routine activity; repetitive duty
+Seelsorge||Für Menschen in Krisen bietet das Krankenhaus Seelsorge an.
+Sitzungsprotokoll||Die Vorsitzende verschickte das Sitzungsprotokoll am nächsten Morgen.
+Softwareentwicklung||In der Softwareentwicklung arbeitet das Team mit kurzen Testzyklen.
+Soll-/Ist-Stand|planned versus actual status|Die Projektleitung verglich den Soll-/Ist-Stand an jedem Meilenstein.
+Sortimentsgestaltung|planning or design of a product range|Bei der Sortimentsgestaltung berücksichtigt die Firma die Vorlieben der Kundschaft.
+Sprechgeschwindigkeit|speaking rate; pace of speech|Für das internationale Publikum verringerte der Redner seine Sprechgeschwindigkeit.
+jmdn. auf den neuesten Stand bringen|to bring someone up to date; to update someone|Nach der Urlaubspause wollte die Kollegin uns auf den neuesten Stand bringen.|auf den neuesten Stand bringen
+der (wertungsfreie) Stil, -e|neutral, non-judgmental writing style|Für das Protokoll wählte sie einen wertungsfreien Stil.|wertungsfreien Stil
+Streetfotograf/in|street photographer|Die Streetfotografin zeigt in ihrer Ausstellung Alltagsszenen aus der Stadt.|Streetfotografin
+Tagesordnungspunkt||Der erste Tagesordnungspunkt betraf den Stand des Projekts.
+Teilnehmende|participant; participants
+Verlaufsprotokoll|minutes recording how a meeting proceeded; chronological minutes
+Vermögenswert||Das Gebäude ist der größte Vermögenswert des Unternehmens.
+Versorgungslücke||Durch den Ausfall des Lieferanten entstand eine vorübergehende Versorgungslücke.
+Verständlichkeit||Vor der Veröffentlichung prüfte das Team den Text auf Verständlichkeit.
+verstören|to disturb; to unsettle deeply|Die scharfe Kritik konnte die neuen Mitarbeitenden verstören.
+Warenbewegung|movement of goods; inventory transaction|Jede Warenbewegung wird im Lager elektronisch erfasst.
+Warendisposition|inventory planning; planning and allocation of goods|Die Warendisposition bestellt saisonale Produkte mit ausreichendem Vorlauf.
+Warenwirtschaftssystem|inventory and merchandise management system
+wertungsfrei|neutral; non-judgmental|Das Protokoll soll die Aussagen sachlich und wertungsfrei wiedergeben.
+Wohlfahrtsverband||Der Wohlfahrtsverband betreibt mehrere soziale Einrichtungen.
+Zahlungseingang||Nach dem Zahlungseingang verschickt der Betrieb die Ware.
+(duale) Berufsausbildung|(dual) vocational training combining workplace learning and vocational school|Eine duale Berufsausbildung verbindet die Arbeit im Betrieb mit Unterricht in der Berufsschule.|duale Berufsausbildung
+sich einigen auf|to agree on something|Die Beteiligten konnten sich auf eine Lösung einigen.|einigen
+(berufsbildende) Schule|vocational school
+profitorientiert||Der Betrieb arbeitet profitorientiert, der Verein dagegen gemeinnützig.
+beauftragt mit|assigned to; commissioned to do something|Sie wurde mit der Auswertung der Ergebnisse beauftragt.|beauftragt
+(schriftliche) Dokumentation|(written) documentation
+den Sitz haben in (z.B. München)|to be headquartered or based in a place|Die Firma hat ihren Sitz in München.|ihren Sitz
+Protokollant||Der Protokollant schrieb die wichtigsten Wortmeldungen mit.
+gleichbleiben|to stay the same; to remain unchanged|Die Teilnehmendenzahl dürfte im nächsten Quartal gleich bleiben.|gleich bleiben
+k3-0200||Das Controlling verglich die tatsächlichen Ausgaben mit dem Budget.|Controlling
+k4-0280||Die Protokollantin notierte, wer welche Aufgabe übernimmt.|Protokollantin
+k4-0327||Das Ergebnisprotokoll enthält die Beschlüsse, aber keine einzelnen Wortmeldungen.|Ergebnisprotokoll
+k4-0336||Der Kooperationspartner übernimmt die Schulung der neuen Mitarbeitenden.|Kooperationspartner
+# Unit 11
+abgrasen||Vor der Entscheidung wollten die Einkäufer alle einschlägigen Fachmessen abgrasen.
+Beanstandete|the disputed or criticised part; the item objected to|Die Redaktion nahm das Beanstandete aus dem Artikel.
+Bundesgerichtshof||Der Bundesgerichtshof befasste sich mit dem Streit über die Nutzung der Marke.
+Bürobedarf||Der Betrieb bestellt seinen Bürobedarf bei einem regionalen Lieferanten.
+CNC: computergesteuert|computer numerical control; computer-controlled operation|Mit CNC lassen sich Werkstücke nach einem gespeicherten Programm bearbeiten.|CNC
+CNC-Maschine||Die CNC-Maschine fertigt die Bauteile nach digitalen Vorgaben.
+Datenschutzrecht||Die Schulung gab einen Überblick über das Datenschutzrecht.
+Dichtigkeit||Die Fachkraft prüfte die Dichtigkeit der Verbindung.
+sich distanzieren von|to distance oneself from; to disavow|Das Unternehmen wollte sich von den Äußerungen des Lieferanten distanzieren.|distanzieren
+Domainrecht|domain name law|Die Auseinandersetzung betraf eine Frage aus dem Domainrecht.
+einklagen|to enforce a claim in court; to sue for something|Die Firma wollte die ausstehende Zahlung einklagen.
+einstreichen|to pocket or reap something; to paint or coat in another sense
+elektro-mechanisch|electromechanical|Der Betrieb ersetzte den alten elektromechanischen Schalter.|elektromechanischen
+Entwicklungsinvestition|investment in development|Die Firma musste die geplante Entwicklungsinvestition neu kalkulieren.
+Erschleichen|obtaining something by deception or evasion|Das Erschleichen eines Zugangs verschaffte ihm keinen gültigen Nutzungsanspruch.
+Fahrzeugteil||Das fehlerhafte Fahrzeugteil wurde ausgetauscht.
+Forschungsinvestition|investment in research|Die Forschungsinvestition soll mittelfristig ein neues Verfahren ermöglichen.
+fräsen||Für das Muster musste die Werkstatt eine Nut in das Werkstück fräsen.
+Freiheitsbereich|sphere of freedom; protected area of individual liberty|Das Gericht prüfte, ob die Maßnahme in den persönlichen Freiheitsbereich eingriff.
+mit Füßen getreten|trampled on; grossly disregarded (rights)|In dem Bericht steht, dass die Rechte der Beschäftigten mit Füßen getreten wurden.
+Generalzolldirektion|German General Customs Directorate|Die Generalzolldirektion veröffentlichte Zahlen zu beschlagnahmten Fälschungen.
+Gerichtsgebühr||Die Klägerin überwies die Gerichtsgebühr fristgerecht.
+Geschädigte|injured party; person harmed
+gewerblich: das gewerbliche Recht|commercial or relating to business; in IP, industrial property|Die Kanzlei berät Unternehmen im gewerblichen Rechtsschutz.|gewerblichen Rechtsschutz
+grundieren||Vor dem Lackieren muss die Werkstatt die Metallteile grundieren.
+zur Haftung heranziehen|to hold someone liable|Der Kunde wollte den Händler für den Schaden zur Haftung heranziehen.
+Hintergrundbericht||Ein Hintergrundbericht erläutert, wie Produktfälschungen auf den Markt gelangen.
+hoheitlich||In diesem Fall handelte die zuständige Behörde hoheitlich.
+Holz- und Metallindustrie|woodworking and metalworking industries|Der Lieferant arbeitet für Betriebe der Holz- und Metallindustrie.
+Innehaben||Das Innehaben einer Lizenz berechtigt nicht automatisch zur Weitergabe an Dritte.
+Internettauschbörse|online file-sharing or exchange platform
+Laie/Laiin|layperson; non-specialist|Für eine Laiin war die technische Zeichnung schwer verständlich.|Laiin
+Lebensbereich||In fast jedem Lebensbereich werden digitale Dienste genutzt.
+Lego-Nachbildung|LEGO replica; imitation of a LEGO product|Auf dem Markt wurde eine billige Lego-Nachbildung angeboten.
+Markenschutz||Der Markenschutz kann verhindern, dass andere das Zeichen ohne Erlaubnis verwenden.
+Markenverlust|loss of trademark rights|Bei ausbleibender Verlängerung drohte ein Markenverlust.
+Marktreife||Bis zur Marktreife waren weitere Versuche nötig.
+Milliardenschaden|damage or losses running into billions|Die Studie schätzt, dass Produktfälschungen jährlich einen Milliardenschaden verursachen.
+Musikdownload|music download
+Musikindustrie|music industry
+Originalhersteller/in|original manufacturer|Der Originalhersteller bestätigte, dass das Ersatzteil nicht von ihm stammte.|Originalhersteller
+Patent- und Markenamt|patent and trademark office|Die Erfinderin reichte die Anmeldung beim Patent- und Markenamt ein.
+Patentanwalt/Patentanwältin|patent attorney|Die Patentanwältin prüfte, ob die Erfindung bereits veröffentlicht worden war.|Patentanwältin
+patentfähig||Nicht jede technische Idee ist patentfähig.
+patentierbar|patentable; eligible for patent protection
+Patentierung||Die Patentierung setzte eine gründliche Prüfung der Anmeldung voraus.
+Patentprüfer/in|patent examiner
+personenbezogen||Daten, die Rückschlüsse auf eine Person erlauben, können personenbezogen sein.
+Pflanzensorte||Der Betrieb züchtete eine neue Pflanzensorte, die mit weniger Wasser auskommt.
+Plagiatskauf|purchase of a counterfeit or imitation product|Ein Plagiatskauf kann bei sicherheitsrelevanten Ersatzteilen besonders riskant sein.
+Positionswiederholungsgenauigkeit|position repeatability; precision in returning to the same position|Die Positionswiederholungsgenauigkeit des Roboters wurde nach der Wartung gemessen.
+Produktfälscher/in|product counterfeiter|Die Ermittlungen richteten sich gegen mehrere Produktfälscher.|Produktfälscher
+Produktfälschung||Bei der Kontrolle fiel eine Produktfälschung mit nachgemachtem Prüfzeichen auf.
+Produktschutz|product protection, especially against imitation and counterfeiting|Zum Produktschutz setzt der Hersteller auf fälschungssichere Kennzeichnungen.
+Prozesstechnologie|process technology|Mit der neuen Prozesstechnologie lässt sich der Ausschuss reduzieren.
+Rechteinhaber/in|rights holder
+Rechtsbrecher/in|lawbreaker; offender|Die Ermittlungen sollten den verantwortlichen Rechtsbrecher identifizieren.|Rechtsbrecher
+Rechtsdurchsetzung||Für die grenzüberschreitende Rechtsdurchsetzung arbeiten mehrere Behörden zusammen.
+Rechtsfrage||Ob die Nutzung zulässig ist, bleibt eine offene Rechtsfrage.
+Rechtsschutz|legal protection; legal remedies; legal expenses cover in insurance|Die Beratung erklärte, welcher Rechtsschutz für den Betrieb in Betracht kommt.
+Regressanspruch||Die Versicherung prüfte einen möglichen Regressanspruch gegen den Lieferanten.
+Roboterarm||Der Roboterarm legt das fertige Bauteil auf das Förderband.
+Schuldnerberater/in|debt adviser; debt counsellor|Die Schuldnerberaterin half ihm, einen Überblick über seine Verbindlichkeiten zu bekommen.|Schuldnerberaterin
+schutzfähig|eligible for legal protection
+Schweißroboter||Ein Schweißroboter verbindet die Bauteile in gleichbleibender Qualität.
+Schweißwerkzeug|welding tool; welding equipment
+Selbstaussage|self-disclosure; what a statement reveals about its speaker|Die Selbstaussage vermittelt, dass sich der Sprecher übergangen fühlt.
+sich etw. zu Schulden kommen lassen||Wer sich nichts zu Schulden kommen lässt, hat in diesem Fall keine Sanktion zu befürchten.|zu Schulden kommen
+Sportartikel||Der Händler lässt seine Sportartikel regelmäßig auf Materialfehler prüfen.
+Steuerhinterzieher/in|tax evader|Der Steuerhinterzieher hatte Einnahmen absichtlich nicht angegeben.|Steuerhinterzieher
+Steuerschrank||Der Steuerschrank enthält die elektrischen Komponenten für die Anlagensteuerung.
+Steuerungssoftware|control software|Die Steuerungssoftware koordiniert die Bewegungen der Roboter.
+Strichzeichnung||Die Strichzeichnung zeigt die Form des Bauteils ohne Schattierung.
+Tabakerzeugnis||Die Zollbeamten stellten ein gefälschtes Tabakerzeugnis sicher.
+Technikproblem|technical problem; technical issue|Wegen eines Technikproblems blieb die Anlage außer Betrieb.|Technikproblems
+Tierrasse||Der Verein dokumentiert die Merkmale der seltenen Tierrasse.
+Umsatzeinbruch||Die Geschäftsleitung musste auf den plötzlichen Umsatzeinbruch reagieren.
+Umsatzeinbuße||Die Lieferprobleme führten zu einer spürbaren Umsatzeinbuße.
+umweltrechtlich||Der Standortwechsel wurde auch umweltrechtlich geprüft.
+Unternehmensreputation|corporate reputation|Ein Rückruf kann die Unternehmensreputation beeinträchtigen.
+variantenreich||Das Programm ist variantenreich und lässt sich an verschiedene Aufgaben anpassen.
+variationsfreudig|inclined to vary things; fond of variety|Die Gestalterin arbeitet variationsfreudig und probiert unterschiedliche Formen aus.
+in Verbindung bringen|to link; to associate with
+verbrieft||Der Anspruch ist in der Vereinbarung ausdrücklich verbrieft.
+Verruf: in Verruf stehen/geraten|to be held in disrepute; to fall into disrepute|Durch den Betrug geriet die gesamte Branche in Verruf.|in Verruf
+verschweißen|to weld together|Die Fachkraft muss zwei Metallplatten miteinander verschweißen.
+ins Visier von geraten|to come under the scrutiny of; to become a target of|Die Händler gerieten ins Visier der Zollbehörde.|ins Visier
+Werkhalle||In der Werkhalle werden die Metallteile geprüft und verpackt.
+wettbewerblich||Die Behörde bewertete die Vereinbarung wettbewerblich.
+Zuleitung||Vor der Reparatur wurde die beschädigte Zuleitung identifiziert.
+(geistige) Schöpfung|intellectual or creative work|Das Gericht prüfte, ob der Entwurf als geistige Schöpfung gilt.|geistige Schöpfung
+mit Füßen treten|to trample on; to flout or flagrantly disregard|Niemand darf die Rechte anderer mit Füßen treten.
+ins Visier geraten (z.B. der Justiz)|to come under scrutiny; to become a target|Nach mehreren Beschwerden geriet das Unternehmen ins Visier der Justiz.|ins Visier
+sich zu Schulden kommen lassen||In all den Jahren hatte er sich nichts zu Schulden kommen lassen.|zu Schulden kommen
+(Oberflächen) beschichten|to coat surfaces; to apply a coating|Die Anlage kann verschiedene Oberflächen beschichten.|beschichten
+von Hand erfolgen|to be done by hand; to be carried out manually|Die abschließende Kontrolle muss von Hand erfolgen.
+Holz-/Metallindustrie|woodworking and metalworking industries|Die Messe richtet sich an Betriebe aus der Holz- und Metallindustrie.|Holz- und Metallindustrie
+Rechtsbrecher||Die neue Regelung soll es erschweren, dass Rechtsbrecher unerkannt bleiben.
+Rechtsverletzung||Das Unternehmen meldete die vermutete Rechtsverletzung.
+Metallindustrie||Die Metallindustrie benötigt Fachkräfte für die Wartung automatisierter Anlagen.
+computergesteuert||Die Schneidemaschine arbeitet computergesteuert.
+# Unit 12
+Adressat/in||Die Adressatin der Werbebotschaft ist eine junge Berufstätige.|Adressatin
+Bambusrohr||Für den Rahmen wurden mehrere Bambusrohre zugeschnitten.|Bambusrohre
+Baumwipfel||Die letzten Sonnenstrahlen fielen auf die Baumwipfel.
+Behaglichkeit||Warmes Licht verleiht dem Raum eine besondere Behaglichkeit.
+Beliebtheitsgrad||Die Befragung ermittelte den Beliebtheitsgrad verschiedener Marken.
+beschwörend||Er hob beschwörend die Hände und bat das Publikum um Ruhe.
+Bundesamt||Das zuständige Bundesamt veröffentlichte die Zahlen am Montag.
+Corporate Design|corporate visual identity; consistent visual design of a company
+Diebstahlsicherung||Das Rad wurde mit einer zusätzlichen Diebstahlsicherung ausgestattet.
+Dozent/in|lecturer; instructor|Die Dozentin erläuterte die Wirkung verschiedener Werbemotive.|Dozentin
+erzkonservativ||Der Kommentar wurde als erzkonservativ wahrgenommen.
+extragroß|extra-large; unusually large|Die Schrift auf dem Plakat ist extragroß und auch aus der Ferne lesbar.
+Finger wickeln: jmdn. beeinflussen / unter Kontrolle haben|to wrap someone around one's little finger; to charm or manipulate someone|Mit Komplimenten versuchte er, die Kundin um den Finger zu wickeln.|um den Finger
+Flugzeughangar|aircraft hangar|Das neu lackierte Flugzeug wurde im Flugzeughangar vorgestellt.
+Formsprache|design language; characteristic use of shapes and forms|Die klare Formsprache verbindet alle Produkte der Kollektion.
+Gefühlswelt||Der Werbefilm versucht, die Gefühlswelt der Zuschauer anzusprechen.
+gelassen sein|to stay calm; to be composed
+Grille|cricket; also a whim or caprice, depending on context
+Großhändler/in||Die Großhändlerin beliefert mehrere kleine Weinhandlungen.|Großhändlerin
+Hanfseil||Das Bambusrohr wurde mit einem Hanfseil am Rahmen befestigt.
+hyperaktiv||Im Werbeclip wirkt die Figur beinahe hyperaktiv.
+immateriell||Das Ansehen einer Marke ist ein immaterieller Wert.|immaterieller
+Käseplatte||Zum Abschluss servierte das Restaurant eine Käseplatte.
+Kinderhilfswerk|children's aid organisation; children's charity|Ein Teil der Einnahmen geht an ein Kinderhilfswerk.
+knallbunt|brightly coloured; garishly colourful|Die Verpackung ist knallbunt und fällt sofort auf.
+Konkurrenzanalyse|competitor analysis; competitive analysis
+Konsumverhalten||Die Befragung untersucht das Konsumverhalten verschiedener Altersgruppen.
+Konzernvogel|bird emblem of the company; in context, the Lufthansa crane logo
+Kreation||Die neue Kreation der Designerin wurde auf der Messe vorgestellt.
+Lautuntermalung|sound accompaniment; background sound effects|Die Lautuntermalung lässt den Zuschauer das Rascheln der Blätter hören.
+Leitwerk|tail assembly of an aircraft; empennage|Das Logo ist auf dem Leitwerk des Flugzeugs zu sehen.
+Logodesign|logo design|Das neue Logodesign verwendet weniger Farben als der frühere Entwurf.
+Markendesign|brand design; visual design of a brand
+Marketingkonzept|marketing strategy or plan; marketing concept|Das Marketingkonzept legt Zielgruppe, Botschaft und Werbekanäle fest.
+Marktdaten|market data
+Marktforschungsunternehmen|market research company|Ein Marktforschungsunternehmen befragte die Kundschaft zur neuen Verpackung.
+marktorientiert||Die Produktentwicklung muss marktorientiert arbeiten und Kundenbedürfnisse berücksichtigen.
+mineralisch||Der Wein schmeckt trocken und leicht mineralisch.
+Multiplikator/in|person who spreads information through their network; multiplier in other contexts|Lehrkräfte können als Multiplikatorinnen für das Angebot wirken.|Multiplikatorinnen
+nachjustieren|to readjust; to fine-tune|Nach den Rückmeldungen will das Team die Werbestrategie nachjustieren.
+den Nerv treffen|to strike a chord; to hit the right note|Mit dem Slogan traf die Kampagne den Nerv der Zielgruppe.|den Nerv
+Öffentlichkeitsbild|public image; how someone or something is perceived by the public|Die Serie prägte das Öffentlichkeitsbild der Marke.
+Ökorad|eco-friendly bicycle; bike designed for sustainability|Auf der Messe stellt die Werkstatt ein Ökorad aus Bambus vor.
+Plakatwand||Das Unternehmen mietete eine Plakatwand am Bahnhof.
+Prominente|celebrity; prominent public figure; celebrities
+Reparaturservice||Für ältere Modelle bietet der Hersteller einen Reparaturservice an.
+richten an|to address something to someone; to direct something at someone|Bitte richten Sie Ihre Anfrage an den Kundendienst.|richten
+Sehnsüchte ansprechen|to appeal to people's longings or aspirations|Reisewerbung versucht häufig, Sehnsüchte anzusprechen und vertraute Bilder zu nutzen.|Sehnsüchte anzusprechen
+sondieren||Das Team möchte vor der Produkteinführung den Markt sondieren.
+Spiegeleigelb|fried-egg yellow; nickname for the yellow in Lufthansa's former logo|Als Spiegeleigelb bezeichnete die Fluggesellschaft scherzhaft den Gelbton ihres früheren Logos.
+Sponsor/in||Eine Sponsorin unterstützte die Ausstellung mit einem finanziellen Beitrag.|Sponsorin
+Stammkunde/Stammkundin|regular customer|Eine Stammkundin erkannte das Geschäft trotz des neuen Logos sofort wieder.|Stammkundin
+Steuerberatung||Für die erste Steuererklärung holte sie sich Unterstützung bei der Steuerberatung.
+Tanninstruktur|tannin structure; a wine's tannin profile|Der Rotwein hat eine feine Tanninstruktur und einen langen Abgang.
+Trockensavanne||Viele Tiere passen ihr Verhalten an die lange Trockenzeit der Trockensavanne an.
+umhinkommen|to manage to avoid doing something; usually negated: to have no choice but
+Unternehmerentscheidung|business decision; decision by the owner or management|Der Wechsel des Markenauftritts war eine weitreichende Unternehmerentscheidung.
+Untersuchungsbereich|area or scope of an investigation or study|Das Konsumverhalten einer bestimmten Altersgruppe bildete den Untersuchungsbereich.
+etw. mit in Verbindung setzen|to associate something with something else; to link|Viele Kunden setzen die Farbe mit dem Hersteller in Verbindung.|in Verbindung
+Verfeinerung||Nach einer weiteren Verfeinerung war das Logo auch in kleiner Größe gut lesbar.
+Verleimung|gluing or bonding with adhesive|Die Verleimung der Holzteile erfolgt in der Werkstatt.
+verstoßen gegen||Die Kampagne darf nicht gegen die Vorgaben zum Datenschutz verstoßen.|verstoßen
+Vertriebsanalyse|sales and distribution analysis|Die Vertriebsanalyse zeigte, dass der Online-Shop mehr Neukunden erreichte.
+Vertriebsweg||Der Direktverkauf ist für den Betrieb ein wichtiger Vertriebsweg.
+Verwitterungsgranit|weathered granite; granite altered by weathering|Die Probe aus Verwitterungsgranit war an der Oberfläche stark angegriffen.
+Visualisierungstechnik|visualisation technique or method|Mit dieser Visualisierungstechnik kann das Team die Varianten leichter vergleichen.
+Weinkenner/in|wine connoisseur|Eine erfahrene Weinkennerin erläuterte die Unterschiede zwischen den Sorten.|Weinkennerin
+Werbebotschaft||Die Werbebotschaft muss auch ohne Ton verständlich sein.
+Werbeclip|short advertisement; promotional video
+Werbeveranstaltung||Bei der Werbeveranstaltung konnten Besucherinnen das Produkt ausprobieren.
+Wesenszug||Neugier ist ein Wesenszug, den sie bei neuen Mitarbeitenden schätzt.
+Wiedererkennungseffekt||Die immer gleiche Melodie erzeugt einen starken Wiedererkennungseffekt.
+Wiedererkennungswert||Die Verpackung hat durch ihre besondere Form einen hohen Wiedererkennungswert.
+Wurfsendung|unaddressed leaflet or advertising mail delivered to letterboxes
+zielgruppengerecht|suitable for the intended audience; tailored to the target group|Der Text wurde zielgruppengerecht überarbeitet.
+Zielgruppenorientierung|focus on the intended audience or customer group|Die Zielgruppenorientierung zeigt sich in der einfachen Sprache und den konkreten Beispielen.
+Zubehör||Das passende Zubehör kann separat bestellt werden.
+um den Finger wickeln||Mit viel Charme versuchte die Verkäuferin, ihn um den Finger zu wickeln.|um den Finger
+verschnörkeln|to decorate with flourishes; to make overly ornate|Die Designerin wollte die Schrift nicht mit zusätzlichen Linien verschnörkeln.
+Multiplikator||Der Verein suchte einen Multiplikator, der die Informationen an weitere Gruppen weitergeben konnte.
+k7-0557||Das Foto darf ohne Einwilligung nicht für einen Werbezweck verwendet werden.|Werbezweck
+# Unit 13
+Autozulieferer||Der Autozulieferer fertigt elektrische Bauteile für mehrere Hersteller.
+Clustern|clustering; grouping ideas by association|Beim Clustern sammelt man Ideen, ohne ihre Reihenfolge sofort festzulegen.
+Datenverwaltung||Die neue Software vereinfacht die Datenverwaltung in allen Abteilungen.
+einzeichnen||Die Fachkraft soll den Fluchtweg in den Plan einzeichnen.
+Einzelkämpfer/in|lone operator; person who prefers working alone|Als Einzelkämpferin konnte sie das große Projekt nicht allein bewältigen.|Einzelkämpferin
+Elektromobilität||Mit der Elektromobilität verändern sich die Anforderungen an Werkstätten.
+erfolgsorientiert||Das Team arbeitet erfolgsorientiert, setzt seine Ziele aber gemeinsam fest.
+Ergebnissicherung|recording and consolidating results|Zur Ergebnissicherung fasste die Moderatorin die Beschlüsse schriftlich zusammen.
+sich erhoffen|to hope for; to expect to gain|Die Betriebe erhoffen sich vom gemeinsamen Einkauf niedrigere Kosten.|erhoffen
+Essigsorte|type or variety of vinegar|Die neue Essigsorte wird aus regionalen Äpfeln hergestellt.
+Fachpräsentation||In der Fachpräsentation erklärte er den Aufbau der Anlage.
+Fachspedition|specialist freight forwarder|Für den Transport empfindlicher Ware beauftragten wir eine Fachspedition.
+Fahrzeugflotte||Die gesamte Fahrzeugflotte wird schrittweise erneuert.
+Feinkostartikel|delicacy; speciality food product|Im Schaufenster werden ausgewählte Feinkostartikel präsentiert.|Feinkostartikel
+Feinkostpalette|range of speciality foods or delicatessen products
+Fernverkehr||Im Fernverkehr werden die Kühltemperaturen regelmäßig überwacht.
+Firmenkultur||Die Firmenkultur änderte sich, als die Abteilungen enger zusammenarbeiteten.
+Fruchthandel|fruit trade; fruit trading business|Im Fruchthandel spielt eine verlässliche Kühlkette eine wichtige Rolle.
+Führungspersönlichkeit|leader with a strong leadership presence|Die Belegschaft schätzte sie als besonnene Führungspersönlichkeit.
+Funkschlüssel|remote key; wireless key fob|Die Batterie im Funkschlüssel musste ersetzt werden.
+Gartenbaufirma|horticultural company; landscaping business|Eine Gartenbaufirma übernahm die Begrünung des Innenhofs.
+Gefallen an finden|to take a liking to something; to find something appealing|Die Kundschaft könnte an den neuen Artikeln Gefallen finden.|Gefallen finden
+Gegenposition||Anschließend stellte eine Kollegin die Gegenposition vor.
+Gesamtkosten|total costs|In den Gesamtkosten sind Transport und Lagerung bereits enthalten.
+Handelskaufleute|commercial professionals; people trained in commerce|Die Berufsschule bietet einen neuen Kurs für angehende Handelskaufleute an.
+Handlungsalternative||Für den Fall einer verspäteten Lieferung braucht das Team eine Handlungsalternative.
+Hauptargument||Das Hauptargument gegen die Erweiterung war der begrenzte Lagerplatz.
+Hausverkauf|sale of a house|Nach dem Hausverkauf zog die Familie in eine kleinere Wohnung.
+Kenntnisnahme||Das Protokoll wurde allen Beteiligten zur Kenntnisnahme zugesandt.
+Kommunikationsstärke||Bei der Auswahl legte das Team großen Wert auf Kommunikationsstärke.
+Kommunikator/in|communicator; person who conveys information|Als Kommunikatorin kann sie auch komplexe Entscheidungen verständlich erklären.|Kommunikatorin
+Komplettladung||Die Spedition transportiert die Ware als Komplettladung direkt zum Kunden.
+konfliktscheu|conflict-averse; reluctant to confront disagreements|Da er konfliktscheu ist, spricht er Spannungen häufig erst spät an.
+Kontaktdaten|contact details; contact information
+Kreativitätstechnik|creativity technique; method for generating ideas
+Kurzprotokoll|brief minutes; concise written record
+Lagerprozess|warehouse process; warehousing workflow|Der Lagerprozess beginnt mit der Erfassung der eingehenden Ware.
+Lagerräumlichkeit|storage premises; warehouse space|Für die neue Produktlinie benötigt der Betrieb zusätzliche Lagerräumlichkeiten.|Lagerräumlichkeiten
+Lastzug||Der Lastzug lieferte die Kühlware am frühen Morgen an.
+Lebensmittellogistik|food logistics; transport and storage of food|In der Lebensmittellogistik müssen Kühlketten zuverlässig eingehalten werden.
+Marktumfeld||Wegen des veränderten Marktumfelds überprüfte die Firma ihre Preise.|Marktumfelds
+Meilensteinsitzung|milestone meeting; review meeting at a project milestone
+Mitarbeiterschulung|staff training; employee training session|Vor der Umstellung fand eine Mitarbeiterschulung zum neuen System statt.
+Möbelproduktion|furniture manufacturing|In der Möbelproduktion setzt der Betrieb auf regionales Holz.
+Molkereiprodukt||Dieses Molkereiprodukt muss durchgehend gekühlt werden.
+nachbereiten|to follow up on; to review and process after an event|Das Team will die Besprechung noch am selben Tag nachbereiten.
+Nachbereitung||Zur Nachbereitung des Workshops werteten wir das Feedback aus.
+Naturholzmöbel|solid or natural wood furniture|Die Werkstatt stellt Naturholzmöbel nach Maß her.
+Netzwerker/in||Als Netzwerkerin stellte sie den Kontakt zu mehreren Geschäftspartnern her.|Netzwerkerin
+Olivenextrakt|olive extract|Die Herstellerin verwendet Olivenextrakt als Zutat in ihrer Creme.
+Olivenholz-Accessoire|accessory made from olive wood|Als Geschenk wählte der Kunde ein handgefertigtes Olivenholz-Accessoire.
+Olivenpaste|olive paste; olive spread|Die Olivenpaste passt zu Brot und gebratenem Gemüse.
+Ölmixtur|blend of oils; oil mixture
+Partnerunternehmen||Das Partnerunternehmen übernimmt die Lieferung in die Nachbarländer.
+Personalmitarbeitende|HR staff; human resources employees
+PMI-Struktur|Plus, Minus, Interesting framework for examining an idea|Mit der PMI-Struktur sammelte das Team Pluspunkte, Minuspunkte und weitere interessante Aspekte.
+Projekt-Beauftragte|person appointed to oversee or coordinate a project|Die Projekt-Beauftragte stimmte den Termin mit allen Beteiligten ab.
+Projektorganisation|project organisation; structuring of a project|Die Projektorganisation legt fest, wer für die einzelnen Arbeitspakete zuständig ist.
+Raumkapazität||Die Raumkapazität der Lagerhalle reicht für die zusätzlichen Waren nicht aus.
+reinvestieren|to reinvest
+Rollenspiel||Im Rollenspiel übten die Teilnehmenden ein schwieriges Kundengespräch.
+Rücksprache||Nach Rücksprache mit dem Einkauf können wir den Liefertermin bestätigen.
+selbstdiszipliniert|self-disciplined|Sie arbeitet selbstdiszipliniert und hält auch ohne Kontrolle ihre Fristen ein.
+Sortimentsausweitung|expansion of the product range
+sozialkompetent|socially skilled; having strong interpersonal skills|Wer sozialkompetent ist, kann auch in Konflikten respektvoll kommunizieren.
+Spannungsbogen||Die Rednerin baute ihren Vortrag mit einem klaren Spannungsbogen auf.
+Stückgutsendung||Die kleine Lieferung wurde als Stückgutsendung transportiert.
+Teamplayer/in|team player|Die Projektleitung sucht eine Teamplayerin, die ihr Wissen gern teilt.|Teamplayerin
+temperaturgeführt|temperature-controlled|Die Ware wird temperaturgeführt transportiert, damit sie frisch bleibt.
+Textsorte||Eine Anfrage ist eine andere Textsorte als eine Stellungnahme.
+Tiefkühllogistik|frozen goods logistics; logistics for frozen goods|Für die Tiefkühllogistik nutzt die Spedition speziell ausgestattete Fahrzeuge.
+Traditionskaufhaus|long-established department store|Das Traditionskaufhaus feierte sein hundertjähriges Bestehen.
+Unternehmensgeschichte|company history|Im Eingangsbereich erzählt eine Ausstellung die Unternehmensgeschichte.
+versetzen: in die Lage versetzen|to enable someone to do something; to put someone in a position to act|Die Schulung soll sie in die Lage versetzen, das System allein zu bedienen.|in die Lage versetzen
+Verwaltungsangestellte||Die Verwaltungsangestellte bearbeitete die eingegangenen Anträge.
+sich im Vorfeld informieren|to find out or obtain information in advance|Über die Anforderungen sollten sich alle im Vorfeld informieren.|im Vorfeld informieren
+Weinhandlung||Die Weinhandlung verkauft Produkte kleiner regionaler Weingüter.
+Zusatzprodukt|additional product; add-on product|Zum Hauptprodukt bietet der Händler ein passendes Zusatzprodukt an.
+Zwischenhändler/in|intermediary; middleman; reseller
+k7-0542||Für die neue Kollektion verwendet der Betrieb hochwertige Materialien.|hochwertige
+k9-0698||In der Zielvereinbarung steht, bis wann die Schulung abgeschlossen sein soll.|Zielvereinbarung

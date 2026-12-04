@@ -38,7 +38,9 @@ Danach öffnest du `http://localhost:8000`.
 
 ## Als App installieren
 
-Auf unterstützten Browsern erscheint oben die Schaltfläche **Installieren**. Alternativ findest du im Browsermenü **App installieren** oder **Zum Home-Bildschirm**. Auf iPhone und iPad verwendest du in Safari **Teilen → Zum Home-Bildschirm**.
+Beim ersten Start kannst du eine Sprache für die Installationshilfe auswählen oder direkt weiterlernen. Die Anleitung erscheint auf Deutsch und in der gewählten Sprache. Sie erkennt iPhone/iPad oder Android automatisch; du kannst das Gerät auch manuell auswählen. Öffne sie später erneut über **Sprache & Installation** im Seitenmenü. Die Wahl wird in diesem Browser gespeichert und ändert weder die Lernkarten noch den Lernfortschritt.
+
+Auf iPhone und iPad verwendest du in Safari **Teilen → Zum Home-Bildschirm**. Auf Android nutzt du das Installationsmenü in Chrome oder die direkte Installationsschaltfläche, sofern der Browser sie anbietet.
 
 Nach dem ersten vollständigen Online-Aufruf stehen die Lernkarten auch offline zur Verfügung. GitHub Pages liefert die App automatisch über HTTPS aus und unterstützt diese Funktionen ohne zusätzlichen Server.
 
@@ -78,7 +80,17 @@ Die App-Daten wurden aus `Aspekte_Beruf_B2_Complete_Vocabulary.xlsx` und `Aspekt
 
 Danach `data/vocabulary.js` und die Excel-Datei unter `assets/` erneut zu GitHub hochladen.
 
-## Aussprache-Dateien aktualisieren
+## Fokus Deutsch C1
+
+`data/fokus-vocabulary.js` enthält den lokalen Import der zweiten Auflage. Die Buchnavigation zeigt zwölf Einheiten und den Bereich **Extras**, der Stationen 1–4 bündelt. Jede Fokus-Karte erscheint einmal. Die erste reguläre Einheit hat Vorrang vor den Extras. Weitere Fundstellen bleiben in den Quelldaten erhalten. Zusammengeführte Karten-IDs werden beim Laden des Lernfortschritts auf die verbleibende Karte übertragen.
+
+Beispiele aus dem Kurs- und Übungsbuch tragen die gedruckte Seitenzahl. Weitere Belege stammen aus den Cornelsen-Hörtexten und Übungsbuchlösungen der zweiten Auflage, aus Ding und aus dem [Tatoeba-Korpus](https://en.wiki.tatoeba.org/articles/show/using-the-tatoeba-corpus). Für Tatoeba nennt die App den Autor und verlinkt auf den Satz (CC BY 2.0 FR). Redaktionell erstellte und automatisch vorgeschlagene Übungssätze sind gekennzeichnet. Bei Karten ohne Aufnahme steht der Hörtest für diese Karte nicht zur Verfügung.
+
+Wörterbuchglossen und Teile der Wortverbindungen stammen aus dem deutsch-englischen Wörterbuch von Frank Richter, Ding 1.9, TU Chemnitz (GPL Version 2 oder später, siehe `data/DING-COPYING.txt`). Weitere Bedeutungen und Flexionsformen stammen aus dem englischen Wiktionary über [Kaikki/Wiktextract](https://kaikki.org/dictionary/German/) und sind mit dem jeweiligen [Wiktionary-Eintrag](https://en.wiktionary.org/wiki/Wiktionary:Copyrights) verknüpft (CC BY-SA). Redaktionelle Korrekturen stehen in `scripts/fokus-editorial.txt` und `scripts/fokus-reviewed.txt`. Automatisch vorgeschlagene englische Bedeutungen sind als Entwurf gekennzeichnet und von Bedeutungstests ausgenommen. Unbekannte CEFR-Stufen bleiben leer.
+
+Der Import lässt sich mit `scripts/import_fokus.py` aus dem Scan-JSON, dem Originalarchiv von Ding 1.9, der PDF-Textschicht als seitenweises JSON und den deutschen Lemmatisierungsdaten wiederholen. Die anschließenden Wörterbuch- und Korpusabgleiche erfolgen mit `scripts/enrich_fokus.py`, der Import der redaktionellen Korrekturen mit `scripts/merge_fokus_review.py`. Nachgeprüfte Belege stehen in `scripts/fokus-source-examples.txt`. Die Ergänzungen zu den Einheiten 6–12 und Extras stehen in `scripts/fokus-final-review.txt`; eigens geschriebene Sätze erscheinen als Übungssätze, nicht als Buchbelege. `python3 scripts/audit_fokus.py --complete-through 13` prüft Karte, Satz und Lückenlösung und schlägt fehl, falls ein Beispielsatz fehlt oder eine englische Bedeutung noch als automatischer Entwurf vorliegt.
+
+## Deutsche Audioaufnahmen
 
 Die App verwendet feste MP3-Dateien unter `assets/audio/de-DE-ConradNeural/` und nicht mehr die wechselnden Stimmen des Betriebssystems. Nach neuen oder geänderten Lernkarten erzeugst du fehlende Dateien mit:
 

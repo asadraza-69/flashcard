@@ -7,6 +7,18 @@
     return;
   }
 
+  const fokus = window.FOKUS_VOCAB;
+  if (fokus) {
+    for (const word of dataset.words) {
+      const placements = fokus.occurrences[word.id];
+      if (placements?.length) word.occurrences.push(...placements);
+    }
+    dataset.words.push(...fokus.words);
+    dataset.meta.books.push(fokus.book);
+    dataset.meta.total = dataset.words.length;
+    Object.assign(dataset.meta.duplicateAliases, fokus.duplicateAliases);
+  }
+
   const STORAGE_KEY = "beruf-b2-flashcards-v1";
   const THEME_MODE_VERSION = 2;
   const VALID_STATUSES = new Set(["learning", "mastered"]);
@@ -104,11 +116,15 @@
     frontPrimary: document.getElementById("frontPrimary"),
     frontSecondary: document.getElementById("frontSecondary"),
     backPrimary: document.getElementById("backPrimary"),
+    englishDraftNote: document.getElementById("englishDraftNote"),
     backUrdu: document.getElementById("backUrdu"),
     grammarStrip: document.getElementById("grammarStrip"),
     masteryNote: document.getElementById("masteryNote"),
     collocationText: document.getElementById("collocationText"),
+    collocationSource: document.getElementById("collocationSource"),
     exampleText: document.getElementById("exampleText"),
+    exampleSource: document.getElementById("exampleSource"),
+    exampleSourceLink: document.getElementById("exampleSourceLink"),
     translateCollocationButton: document.getElementById("translateCollocationButton"),
     translateExampleButton: document.getElementById("translateExampleButton"),
     cardStatusChip: document.getElementById("cardStatusChip"),
@@ -237,6 +253,8 @@
   let pronunciationWordId = "";
   let pronunciationButton = null;
   let deferredInstallPrompt = null;
+  let installGuide = null;
+  let installedInThisTab = false;
   let swipeStart = null;
   let suppressCardClickUntil = 0;
   let swipeAnimating = false;
@@ -271,7 +289,8 @@
       return prefs;
     }
     const book = bookMap.get(prefs.bookId);
-    if (!Number.isInteger(prefs.chapter) || prefs.chapter < 0 || prefs.chapter > book.chapters.length) prefs.chapter = 1;
+    prefs.chapter = book.chapterAliases?.[prefs.chapter] ?? prefs.chapter;
+    if (prefs.chapter !== 0 && !book.chapters.some((chapter) => chapter.number === prefs.chapter)) prefs.chapter = 1;
     return prefs;
   }
 
@@ -498,9 +517,9 @@
     const hasSentenceTest = Boolean(buildSentenceCloze(word));
     const nounGrammar = hasNounGrammar(word);
     return [
-      { key: "meaning", label: ASSESSMENT_EVIDENCE_LABELS.meaning },
-      { key: "german", label: ASSESSMENT_EVIDENCE_LABELS.german },
-      { key: "listening", label: ASSESSMENT_EVIDENCE_LABELS.listening },
+      meaningCanBeTested(word) ? { key: "meaning", label: ASSESSMENT_EVIDENCE_LABELS.meaning } : null,
+      meaningCanBeTested(word) ? { key: "german", label: ASSESSMENT_EVIDENCE_LABELS.german } : null,
+      word.hasRecording !== false ? { key: "listening", label: ASSESSMENT_EVIDENCE_LABELS.listening } : null,
       nounGrammar && word.article ? { key: "article", label: ASSESSMENT_EVIDENCE_LABELS.article } : null,
       nounGrammar && word.plural ? { key: "plural", label: ASSESSMENT_EVIDENCE_LABELS.plural } : null,
       word.preposition ? { key: "preposition", label: ASSESSMENT_EVIDENCE_LABELS.preposition } : null,
@@ -513,13 +532,18 @@
     ].filter(Boolean);
   }
 
+  function meaningCanBeTested(word) {
+    return Boolean(word.english) && word.englishSource !== "Automatischer Lernentwurf";
+  }
+
   function missingAssessmentRequirements(mastery, word) {
     return assessmentRequirements(word).filter((requirement) => mastery.evidence[requirement.key] !== true);
   }
 
   function masteryQualifies(mastery, word) {
     const hasTwoRecentCorrect = mastery.recentQualities.length === 2 && mastery.recentQualities.every((quality) => quality === "correct");
-    const hasAllEvidence = missingAssessmentRequirements(mastery, word).length === 0;
+    const requirements = assessmentRequirements(word);
+    const hasAllEvidence = requirements.length > 0 && requirements.every(({ key }) => mastery.evidence[key] === true);
     return mastery.stage >= 3 && mastery.correctDays.length >= 3 && hasTwoRecentCorrect && hasAllEvidence;
   }
 
@@ -579,6 +603,11 @@
     return wordOccurrences(left).some((item) => rightLocations.has(`${item.bookId}:${item.chapter}`));
   }
 
+  function chapterLabel(book, number) {
+    const chapter = book?.chapters.find((item) => item.number === number);
+    return chapter?.kind === "extras" ? chapter.title : `Kapitel ${number}`;
+  }
+
   function wordLocationText(word) {
     const occurrence = occurrenceFor(word);
     const book = bookMap.get(occurrence.bookId);
@@ -586,7 +615,7 @@
       ? wordOccurrences(word)
       : wordOccurrences(word).filter((item) => item.bookId === state.bookId);
     const otherCount = relevantOccurrences.length - 1;
-    return `${book?.shortTitle || "Aspekte Beruf"} · Kapitel ${occurrence.chapter}${otherCount ? ` · +${otherCount} weitere Fundstelle${otherCount === 1 ? "" : "n"}` : ""}`;
+    return `${book?.shortTitle || "Aspekte Beruf"} · ${chapterLabel(book, occurrence.chapter)}${otherCount ? ` · +${otherCount} weitere Fundstelle${otherCount === 1 ? "" : "n"}` : ""}`;
   }
 
   function getScopeWords() {
@@ -669,9 +698,9 @@
     const book = bookMap.get(state.bookId);
     const chapter = book?.chapters.find((item) => item.number === state.chapter);
     if (chapter) {
-      elements.currentScopeLabel.textContent = `${book.shortTitle} · Kapitel ${chapter.number}`;
+      elements.currentScopeLabel.textContent = `${book.shortTitle} · ${chapterLabel(book, chapter.number)}`;
       elements.currentScopeTitle.textContent = chapter.title;
-      elements.sidebarScopeName.textContent = `${book.shortTitle} · Kapitel ${chapter.number}`;
+      elements.sidebarScopeName.textContent = `${book.shortTitle} · ${chapterLabel(book, chapter.number)}`;
       return;
     }
     elements.currentScopeLabel.textContent = book?.shortTitle || "Aspekte Beruf";
@@ -726,7 +755,7 @@
         const active = activeBook && state.chapter === chapter.number;
         return `
           <button class="chapter-button${active ? " is-active" : ""}" type="button" data-book="${escapeHtml(book.id)}" data-chapter="${chapter.number}" aria-current="${active ? "page" : "false"}">
-            <span class="chapter-number">${String(chapter.number).padStart(2, "0")}</span>
+            <span class="chapter-number" aria-hidden="true">${chapter.kind === "extras" ? "+" : String(chapter.number).padStart(2, "0")}</span>
             <span class="chapter-copy"><strong>${escapeHtml(chapter.title)}</strong><span>${chapter.count} Karten · ${mastered} erledigt · ${verified} beherrscht</span></span>
             <span class="chapter-percent">${percent}%</span>
           </button>`;
@@ -774,17 +803,18 @@
     const occurrenceCount = wordOccurrences(word).length;
     elements.frontTags.innerHTML = [
       `<span class="meta-tag">${escapeHtml(book?.shortTitle || "Aspekte Beruf")}</span>`,
-      `<span class="meta-tag">Kapitel ${occurrence.chapter}</span>`,
+      `<span class="meta-tag">${escapeHtml(chapterLabel(book, occurrence.chapter))}</span>`,
       occurrenceCount > 1 ? `<span class="meta-tag">${occurrenceCount} Fundstellen · 1 Karte</span>` : "",
-      `<span class="meta-tag meta-tag--level">${escapeHtml(word.cefr || "B2")}</span>`,
+      word.cefr ? `<span class="meta-tag meta-tag--level">${escapeHtml(word.cefr)}</span>` : "",
       `<span class="meta-tag">${escapeHtml(word.wordType || "Wortschatz")}</span>`,
     ].filter(Boolean).join("");
 
-    if (state.direction === "german") {
+    elements.speakButton.hidden = word.hasRecording === false;
+    if (state.direction === "german" || !word.english) {
       elements.frontDirection.textContent = "Was bedeutet dieses Wort?";
       elements.frontPrimary.textContent = word.german;
       elements.frontSecondary.textContent = "";
-      elements.backPrimary.textContent = word.english;
+      elements.backPrimary.textContent = word.english || "Englische Bedeutung noch offen";
     } else {
       elements.frontDirection.textContent = "Wie heißt das auf Deutsch?";
       elements.frontPrimary.textContent = word.english;
@@ -792,10 +822,15 @@
       elements.backPrimary.textContent = word.german;
     }
     elements.backUrdu.textContent = word.urdu;
+    elements.englishDraftNote.hidden = word.englishSource !== "Automatischer Lernentwurf";
     elements.collocationText.textContent = word.collocation || "—";
-    elements.exampleText.textContent = word.example || "—";
+    elements.collocationSource.hidden = !word.collocationSource;
+    elements.collocationSource.textContent = word.collocationSource || "";
+    const exampleWord = wordForBook(word, occurrence.bookId);
+    elements.exampleText.textContent = exampleWord.example || "—";
+    renderExampleSource(exampleWord.exampleSource);
     updateTranslationLink(elements.translateCollocationButton, word.collocation, "Kollokation");
-    updateTranslationLink(elements.translateExampleButton, word.example, "Beispielsatz");
+    updateTranslationLink(elements.translateExampleButton, exampleWord.example, "Beispielsatz");
     elements.grammarStrip.innerHTML = grammarChips(word).join("");
     elements.cardStatusChip.textContent = statusLabel(displayStatus);
     elements.cardStatusChip.dataset.status = displayStatus;
@@ -812,6 +847,19 @@
     elements.previousButton.disabled = state.currentIndex <= 0;
     elements.nextButton.disabled = state.currentIndex >= state.deck.length - 1;
     setFlipped(state.flipped, false);
+  }
+
+  function renderExampleSource(source) {
+    const text = source?.printedPage ? `Fokus Deutsch C1 · S. ${source.printedPage}`
+      : source?.author ? `${source.source} · ${source.author}`
+      : source?.source || "";
+    elements.exampleSource.hidden = !text || Boolean(source?.url);
+    elements.exampleSource.textContent = text;
+    const link = elements.exampleSourceLink;
+    link.hidden = !source?.url;
+    link.textContent = text;
+    if (source?.url) link.href = source.url;
+    else link.removeAttribute("href");
   }
 
   function updateTranslationLink(link, text, label) {
@@ -1008,6 +1056,7 @@
 
   async function speakCurrentWord() {
     const word = currentWord();
+    if (word?.hasRecording === false) return;
     if (!word || typeof Audio !== "function") {
       showToast("Die deutsche Aussprache wird von diesem Browser nicht unterstützt.");
       return;
@@ -1087,7 +1136,7 @@
       return;
     }
     const book = bookMap.get(bookId);
-    if (!book || !Number.isInteger(parsed) || parsed < 0 || parsed > book.chapters.length) return;
+    if (!book || (parsed !== 0 && !book.chapters.some((item) => item.number === parsed))) return;
     state.bookId = bookId;
     state.chapter = parsed;
     state.shuffled = false;
@@ -1178,7 +1227,8 @@
     const book = bookMap.get(state.bookId);
     const chapter = book?.chapters.find((item) => item.number === state.chapter);
     chapterOption.disabled = !hasChapter;
-    chapterOption.textContent = hasChapter ? `Kapitel ${chapter.number}: ${chapter.title}` : "Aktuelles Kapitel (nicht ausgewählt)";
+    chapterOption.textContent = chapter?.kind === "extras" ? chapter.title
+      : chapter ? `Kapitel ${chapter.number}: ${chapter.title}` : "Aktuelles Kapitel (nicht ausgewählt)";
     bookOption.disabled = !hasBook;
     bookOption.textContent = hasBook ? `Aktuelles Buch: ${book.shortTitle}` : "Aktuelles Buch (nicht ausgewählt)";
     if (testState.config.scope === "chapter" && !hasChapter) testState.config.scope = hasBook ? "book" : "all";
@@ -1234,16 +1284,24 @@
     renderTestSetup();
   }
 
+  function wordForBook(word, bookId) {
+    if (!fokus || bookId !== fokus.book.id || word.bookId === bookId) return word;
+    const exampleSource = fokus.sharedExamples[word.id];
+    return { ...word, example: exampleSource?.text || "", exampleSource };
+  }
+
   function getTestScopeWords(scope) {
     if (scope === "all" || state.bookId === "all") return dataset.words;
     if (scope === "book" || state.chapter === 0) {
       return dataset.words
         .filter((word) => wordOccursIn(word, state.bookId))
-        .sort((left, right) => occurrenceOrder(left, state.bookId) - occurrenceOrder(right, state.bookId));
+        .sort((left, right) => occurrenceOrder(left, state.bookId) - occurrenceOrder(right, state.bookId))
+        .map((word) => wordForBook(word, state.bookId));
     }
     return dataset.words
       .filter((word) => wordOccursIn(word, state.bookId, state.chapter))
-      .sort((left, right) => occurrenceOrder(left, state.bookId, state.chapter) - occurrenceOrder(right, state.bookId, state.chapter));
+      .sort((left, right) => occurrenceOrder(left, state.bookId, state.chapter) - occurrenceOrder(right, state.bookId, state.chapter))
+      .map((word) => wordForBook(word, state.bookId));
   }
 
   function getTestCandidates(config) {
@@ -1257,7 +1315,9 @@
       if (config.mode === "grammar") return getGrammarTestFields(word).length > 0;
       if (config.mode === "verbforms") return hasCompleteVerbForms(word);
       if (config.mode === "sentence") return Boolean(buildSentenceCloze(word));
-      return true;
+      if (config.mode === "listening") return word.hasRecording !== false;
+      if (config.mode === "mixed") return assessmentRequirements(word).length > 0;
+      return meaningCanBeTested(word);
     });
   }
 
@@ -1265,14 +1325,15 @@
     if (scope === "all" || state.bookId === "all") return "Alle Bücher";
     const book = bookMap.get(state.bookId);
     if (scope === "book" || state.chapter === 0) return book?.shortTitle || "Aktuelles Buch";
-    const chapter = book?.chapters.find((item) => item.number === state.chapter);
-    return `${book?.shortTitle || "Buch"} · Kapitel ${chapter?.number || state.chapter}`;
+    return `${book?.shortTitle || "Buch"} · ${chapterLabel(book, state.chapter)}`;
   }
 
   function startTest(customWords = null, customScopeLabel = "") {
     clearTestAutoAdvance();
     const config = customWords ? { ...testState.config, length: "all" } : readTestConfig();
-    const candidates = customWords || getTestCandidates(config);
+    const candidates = customWords
+      ? customWords.map((word) => config.scope === "all" ? word : wordForBook(word, state.bookId))
+      : getTestCandidates(config);
     if (!candidates.length) {
       showToast("Für diese Auswahl sind keine Testkarten verfügbar.");
       return;
@@ -1499,15 +1560,22 @@
   }
 
   function buildSentenceCloze(word) {
-    if (sentenceClozeCache.has(word.id)) return sentenceClozeCache.get(word.id);
+    const cacheKey = `${word.id}:${word.example || ""}`;
+    if (sentenceClozeCache.has(cacheKey)) return sentenceClozeCache.get(cacheKey);
     const cloze = calculateSentenceCloze(word);
-    sentenceClozeCache.set(word.id, cloze);
+    sentenceClozeCache.set(cacheKey, cloze);
     return cloze;
   }
 
   function calculateSentenceCloze(word) {
     const sentence = String(word.example || "").trim();
     if (!sentence) return null;
+    if (word.exampleSource) {
+      const { answer } = word.exampleSource;
+      const start = sentence.indexOf(answer);
+      if (start < 0) return null;
+      return { sentence: sentence.slice(0, start) + "_____" + sentence.slice(start + answer.length), answer };
+    }
     if (/\bA und O\b/i.test(String(word.german || ""))) {
       const fixedPhrase = /\bA und O\b/i.exec(sentence);
       if (fixedPhrase) {
@@ -1604,7 +1672,7 @@
     const options = [word.english];
     for (const tier of tiers) {
       for (const candidate of shuffleArray([...tier])) {
-        if (!candidate.english || options.includes(candidate.english)) continue;
+        if (!meaningCanBeTested(candidate) || options.includes(candidate.english)) continue;
         options.push(candidate.english);
         if (options.length === 4) return shuffleArray(options);
       }
@@ -1661,7 +1729,8 @@
     elements.testRunningScore.textContent = `${correctSoFar} richtig`;
     elements.testProgressBar.style.width = `${((testState.currentIndex + (answered ? 1 : 0)) / testState.questions.length) * 100}%`;
     elements.testQuestionType.textContent = TEST_MODE_LABELS[question.mode];
-    elements.testQuestionLevel.textContent = question.word.cefr || "B2";
+    elements.testQuestionLevel.textContent = question.word.cefr || "";
+    elements.testQuestionLevel.hidden = !question.word.cefr;
     elements.testQuestionPrompt.textContent = question.prompt;
     elements.testQuestionCue.textContent = question.cue;
     elements.testQuestionUrdu.textContent = question.urdu || "";
@@ -2092,7 +2161,7 @@
   function resetProgress() {
     const scope = getScopeWords();
     const book = bookMap.get(state.bookId);
-    const label = state.bookId === "all" ? "alle Bücher" : state.chapter === 0 ? `alle Kapitel in ${book.shortTitle}` : `${book.shortTitle}, Kapitel ${state.chapter}`;
+    const label = state.bookId === "all" ? "alle Bücher" : state.chapter === 0 ? `alle Kapitel in ${book.shortTitle}` : `${book.shortTitle}, ${chapterLabel(book, state.chapter)}`;
     if (!window.confirm(`Lernstatus für ${label} zurücksetzen? Favoriten bleiben erhalten.`)) return;
     for (const word of scope) {
       const favorite = getRecord(word.id).favorite === true;
@@ -2182,18 +2251,29 @@
   }
 
   function initializePwa() {
-    const canOfferInstallation = window.isSecureContext || isIosDevice();
-    elements.installButton.hidden = isStandaloneApp() || !canOfferInstallation;
+    const installed = () => isStandaloneApp() || installedInThisTab;
+    elements.installButton.hidden = installed() || !(window.isSecureContext || isIosDevice());
+    if (typeof document.getElementById("installGuideDialog")?.showModal === "function") {
+      installGuide = window.createInstallGuide?.({
+        isInstalled: installed,
+        canPrompt: () => Boolean(deferredInstallPrompt),
+        promptInstall: installApp,
+      });
+      installGuide?.firstVisit();
+    }
 
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
       deferredInstallPrompt = event;
-      if (!isStandaloneApp()) elements.installButton.hidden = false;
+      if (!installed()) elements.installButton.hidden = false;
+      installGuide?.refresh();
     });
 
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
+      installedInThisTab = true;
       elements.installButton.hidden = true;
+      installGuide?.refresh();
       showToast("Die App wurde erfolgreich installiert.");
     });
 
@@ -2207,21 +2287,22 @@
   }
 
   async function installApp() {
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      elements.installButton.hidden = true;
-      if (choice.outcome === "accepted") showToast("Installation wird vorbereitet …");
-      return;
+    const prompt = deferredInstallPrompt;
+    if (!prompt) return;
+    deferredInstallPrompt = null;
+    try {
+      await prompt.prompt();
+    } catch {
+      showToast("Die direkte Installation ist nicht verfügbar. Nutze das Browsermenü.");
+    } finally {
+      installGuide?.refresh();
     }
+  }
 
-    if (isIosDevice()) {
-      showToast("In Safari: Teilen → Zum Home-Bildschirm.");
-      return;
-    }
-
-    showToast("Nutze im Browsermenü „App installieren“ oder „Zum Home-Bildschirm“.");
+  function openInstallGuide() {
+    if (installGuide) installGuide.open();
+    else if (deferredInstallPrompt) installApp();
+    else showToast("Nutze im Browsermenü „App installieren“ oder „Zum Home-Bildschirm“.");
   }
 
   function openSidebar() {
@@ -2322,7 +2403,8 @@
       if (button) setScope(button.dataset.book, button.dataset.chapter);
     });
     elements.allChaptersButton.addEventListener("click", () => setScope("all", 0));
-    elements.installButton.addEventListener("click", installApp);
+    elements.installButton.addEventListener("click", openInstallGuide);
+    document.getElementById("installGuideButton").addEventListener("click", openInstallGuide);
     elements.themeButton.addEventListener("click", toggleTheme);
     elements.helpButton.addEventListener("click", () => {
       if (typeof elements.helpDialog.showModal === "function") elements.helpDialog.showModal();
@@ -2430,7 +2512,7 @@
     });
     window.addEventListener("keydown", (event) => {
       const target = event.target;
-      if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement || elements.helpDialog.open) return;
+      if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement || document.querySelector("dialog[open]")) return;
       if (state.view !== "cards" || !currentWord()) return;
       if (event.code === "Space") {
         event.preventDefault();
