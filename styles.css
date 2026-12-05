@@ -1245,17 +1245,6 @@ a:focus-visible,
   line-height: 1.08;
 }
 
-.front-secondary {
-  margin: 18px 0 0;
-  color: var(--ink-soft);
-  font-family: "Noto Naskh Arabic", "Geeza Pro", serif;
-  font-size: clamp(20px, 3vw, 30px);
-}
-
-.front-secondary:empty {
-  display: none;
-}
-
 .flip-hint {
   position: relative;
   z-index: 1;
@@ -1351,13 +1340,18 @@ a:focus-visible,
   color: #ecc76f;
 }
 
-.urdu-answer {
-  margin: 19px 0 20px;
-  color: var(--ink);
+#frontPrimary[dir="rtl"],
+#backPrimary[dir="rtl"] {
   font-family: "Noto Naskh Arabic", "Geeza Pro", serif;
-  font-size: clamp(23px, 3.5vw, 34px);
-  line-height: 1.55;
-  text-align: left;
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+
+.translation-notice {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
 }
 
 .mastery-note {
@@ -2464,6 +2458,17 @@ a:focus-visible,
   margin-top: 6px;
 }
 
+.navigation-tip ul {
+  margin: 8px 0 0;
+  padding-inline-start: 1.35em;
+}
+
+.navigation-tip__done {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
 .install-guide__panel .install-guide__notice {
   margin-bottom: 10px;
   border-inline-start: 3px solid var(--amber);
@@ -2554,6 +2559,26 @@ a:focus-visible,
   border-left: 3px solid var(--teal);
   color: var(--ink-soft);
   font-size: 12px;
+}
+
+.card-credits summary {
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card-credits dl {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.card-credits dt {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.card-credits dd {
+  margin: 0;
 }
 
 .toast {

@@ -20,7 +20,9 @@
   }
 
   const STORAGE_KEY = "beruf-b2-flashcards-v1";
+  const NAVIGATION_TIP_KEY = "beruf-navigation-tip-v1";
   const THEME_MODE_VERSION = 2;
+  const START_SCOPE_VERSION = 1;
   const VALID_STATUSES = new Set(["learning", "mastered"]);
   const TEST_MODES = new Set(["mixed", "write", "choice", "listening", "grammar", "verbforms", "sentence"]);
   const STORED_TEST_MODES = new Set([...TEST_MODES, "reverse"]);
@@ -63,7 +65,7 @@
   const sentenceClozeCache = new Map();
   const books = Array.isArray(dataset.meta.books) ? dataset.meta.books : [];
   const bookMap = new Map(books.map((book) => [book.id, book]));
-  const defaultBookId = bookMap.has("beruf-b2") ? "beruf-b2" : books[0]?.id;
+  const defaultBookId = fokus?.book.id || (bookMap.has("beruf-b2") ? "beruf-b2" : books[0]?.id);
   const systemThemeMedia = window.matchMedia?.("(prefers-color-scheme: dark)");
 
   const elements = {
@@ -95,6 +97,8 @@
     themeButton: document.getElementById("themeButton"),
     helpButton: document.getElementById("helpButton"),
     helpDialog: document.getElementById("helpDialog"),
+    cardCredits: document.getElementById("cardCredits"),
+    cardCreditList: document.getElementById("cardCreditList"),
     cardsTab: document.getElementById("cardsTab"),
     listTab: document.getElementById("listTab"),
     testTab: document.getElementById("testTab"),
@@ -114,17 +118,13 @@
     frontTags: document.getElementById("frontTags"),
     frontDirection: document.getElementById("frontDirection"),
     frontPrimary: document.getElementById("frontPrimary"),
-    frontSecondary: document.getElementById("frontSecondary"),
+    frontTranslationNotice: document.getElementById("frontTranslationNotice"),
     backPrimary: document.getElementById("backPrimary"),
-    englishDraftNote: document.getElementById("englishDraftNote"),
-    backUrdu: document.getElementById("backUrdu"),
+    backTranslationNotice: document.getElementById("backTranslationNotice"),
     grammarStrip: document.getElementById("grammarStrip"),
     masteryNote: document.getElementById("masteryNote"),
     collocationText: document.getElementById("collocationText"),
-    collocationSource: document.getElementById("collocationSource"),
     exampleText: document.getElementById("exampleText"),
-    exampleSource: document.getElementById("exampleSource"),
-    exampleSourceLink: document.getElementById("exampleSourceLink"),
     translateCollocationButton: document.getElementById("translateCollocationButton"),
     translateExampleButton: document.getElementById("translateExampleButton"),
     cardStatusChip: document.getElementById("cardStatusChip"),
@@ -212,6 +212,7 @@
     prefs: {
       bookId: defaultBookId,
       chapter: 1,
+      startScopeVersion: START_SCOPE_VERSION,
       direction: "german",
       statusFilter: "open",
       view: "cards",
@@ -223,6 +224,7 @@
   };
 
   let store = loadStore();
+  let meaningLanguage = window.getSelectedLearningLanguage?.() || "en";
   const state = {
     bookId: store.prefs.bookId,
     chapter: store.prefs.chapter,
@@ -272,11 +274,17 @@
     bindEvents();
     initializeThemeSync();
     initializePwa();
+    initializeNavigationTip();
     initializePronunciation();
   }
 
   function normalizePrefs(candidate) {
     const prefs = { ...defaultStore.prefs, ...(candidate || {}) };
+    // The old app saved B2 chapter 1 even when the learner never chose a book.
+    if (candidate?.startScopeVersion !== START_SCOPE_VERSION && prefs.bookId === "beruf-b2" && prefs.chapter === 1) {
+      prefs.bookId = defaultBookId;
+    }
+    prefs.startScopeVersion = START_SCOPE_VERSION;
     if (prefs.themeModeVersion !== THEME_MODE_VERSION) {
       prefs.theme = "system";
       prefs.themeModeVersion = THEME_MODE_VERSION;
@@ -779,6 +787,25 @@
     elements.allChaptersButton.classList.toggle("is-active", state.bookId === "all");
   }
 
+  function cardMeaning(word) {
+    const localized = meaningLanguage === "en" ? "" : word.translations?.[meaningLanguage];
+    if (typeof localized === "string" && localized.trim()) return { text: localized.trim(), lang: meaningLanguage };
+    if (meaningLanguage === "ur" && word.urdu?.trim()) return { text: word.urdu.trim(), lang: "ur" };
+    const generated = window.BERUF_CARD_MEANINGS?.[meaningLanguage]?.[word.id];
+    if (generated) return { text: generated, lang: meaningLanguage, note: "Automatisch übersetzt" };
+    return {
+      text: word.english || "",
+      lang: "en",
+      note: word.englishSource === "Automatischer Lernentwurf" ? "Automatischer Übersetzungsentwurf" : "",
+    };
+  }
+
+  function setCardText(element, text, lang) {
+    element.textContent = text;
+    element.lang = lang;
+    element.dir = lang === "ur" || lang === "fa" ? "rtl" : "ltr";
+  }
+
   function renderStudy() {
     const word = currentWord();
     const hasWord = Boolean(word);
@@ -810,25 +837,24 @@
     ].filter(Boolean).join("");
 
     elements.speakButton.hidden = word.hasRecording === false;
-    if (state.direction === "german" || !word.english) {
+    const meaning = cardMeaning(word);
+    const germanFirst = state.direction === "german" || !meaning.text;
+    if (germanFirst) {
       elements.frontDirection.textContent = "Was bedeutet dieses Wort?";
-      elements.frontPrimary.textContent = word.german;
-      elements.frontSecondary.textContent = "";
-      elements.backPrimary.textContent = word.english || "Englische Bedeutung noch offen";
+      setCardText(elements.frontPrimary, word.german, "de");
+      setCardText(elements.backPrimary, meaning.text || "Bedeutung noch offen", meaning.text ? meaning.lang : "de");
     } else {
       elements.frontDirection.textContent = "Wie heißt das auf Deutsch?";
-      elements.frontPrimary.textContent = word.english;
-      elements.frontSecondary.textContent = word.urdu;
-      elements.backPrimary.textContent = word.german;
+      setCardText(elements.frontPrimary, meaning.text, meaning.lang);
+      setCardText(elements.backPrimary, word.german, "de");
     }
-    elements.backUrdu.textContent = word.urdu;
-    elements.englishDraftNote.hidden = word.englishSource !== "Automatischer Lernentwurf";
+    elements.frontTranslationNotice.textContent = germanFirst ? "" : meaning.note || "";
+    elements.frontTranslationNotice.hidden = germanFirst || !meaning.note;
+    elements.backTranslationNotice.textContent = germanFirst ? meaning.note || "" : "";
+    elements.backTranslationNotice.hidden = !germanFirst || !meaning.note;
     elements.collocationText.textContent = word.collocation || "—";
-    elements.collocationSource.hidden = !word.collocationSource;
-    elements.collocationSource.textContent = word.collocationSource || "";
     const exampleWord = wordForBook(word, occurrence.bookId);
     elements.exampleText.textContent = exampleWord.example || "—";
-    renderExampleSource(exampleWord.exampleSource);
     updateTranslationLink(elements.translateCollocationButton, word.collocation, "Kollokation");
     updateTranslationLink(elements.translateExampleButton, exampleWord.example, "Beispielsatz");
     elements.grammarStrip.innerHTML = grammarChips(word).join("");
@@ -849,17 +875,39 @@
     setFlipped(state.flipped, false);
   }
 
-  function renderExampleSource(source) {
-    const text = source?.printedPage ? `Fokus Deutsch C1 · S. ${source.printedPage}`
-      : source?.author ? `${source.source} · ${source.author}`
-      : source?.source || "";
-    elements.exampleSource.hidden = !text || Boolean(source?.url);
-    elements.exampleSource.textContent = text;
-    const link = elements.exampleSourceLink;
-    link.hidden = !source?.url;
-    link.textContent = text;
-    if (source?.url) link.href = source.url;
-    else link.removeAttribute("href");
+  function renderCardCredits() {
+    elements.cardCredits.open = false;
+    elements.cardCreditList.replaceChildren();
+    const word = state.view === "cards" ? currentWord() : null;
+    if (word) {
+      const meaning = cardMeaning(word);
+      const source = wordForBook(word, occurrenceFor(word).bookId).exampleSource;
+      const exampleCredit = source?.printedPage ? `Fokus Deutsch C1 · S. ${source.printedPage}`
+        : [source?.source, source?.author].filter(Boolean).join(" · ");
+      const rows = [
+        ["Bedeutung", meaning.note || (meaning.lang === "en" ? word.englishSource : "")],
+        ["Kollokation", word.collocationSource],
+        ["Beispielsatz", exampleCredit, source?.url],
+      ];
+      for (const [label, credit, url] of rows) {
+        if (!credit) continue;
+        const title = document.createElement("dt");
+        title.textContent = label;
+        const value = document.createElement("dd");
+        if (/^https?:\/\//i.test(url || "")) {
+          const link = document.createElement("a");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = credit;
+          value.append(link);
+        } else {
+          value.textContent = credit;
+        }
+        elements.cardCreditList.append(title, value);
+      }
+    }
+    elements.cardCredits.hidden = !elements.cardCreditList.childElementCount;
   }
 
   function updateTranslationLink(link, text, label) {
@@ -2258,6 +2306,10 @@
         isInstalled: installed,
         canPrompt: () => Boolean(deferredInstallPrompt),
         promptInstall: installApp,
+        onLanguageChange: (language) => {
+          meaningLanguage = language;
+          renderStudy();
+        },
       });
       installGuide?.firstVisit();
     }
@@ -2297,6 +2349,48 @@
     } finally {
       installGuide?.refresh();
     }
+  }
+
+  function initializeNavigationTip() {
+    const dialog = document.getElementById("navigationTipDialog");
+    if (typeof dialog?.showModal !== "function") return;
+    try {
+      if (localStorage.getItem(NAVIGATION_TIP_KEY) === "seen") return;
+    } catch { /* The guide still works without persistent storage. */ }
+
+    function showTip() {
+      const copy = window.getNavigationTipCopy?.(meaningLanguage);
+      if (copy) {
+        const [intro, language, book, done] = copy.text;
+        const panel = document.createElement("section");
+        panel.className = "install-guide__panel";
+        panel.lang = meaningLanguage;
+        panel.dir = copy.dir;
+        const title = document.createElement("h3");
+        title.textContent = copy.name;
+        const description = document.createElement("p");
+        description.textContent = intro;
+        const list = document.createElement("ul");
+        for (const step of [language, book]) {
+          const item = document.createElement("li");
+          item.textContent = step;
+          list.append(item);
+        }
+        panel.append(title, description, list);
+        document.getElementById("navigationTipInstructions").append(panel);
+        const label = document.createElement("span");
+        label.lang = meaningLanguage;
+        label.dir = copy.dir;
+        label.textContent = done;
+        document.getElementById("navigationTipDone").append(label);
+      }
+      dialog.showModal();
+      try { localStorage.setItem(NAVIGATION_TIP_KEY, "seen"); } catch { /* Once per load in this case. */ }
+    }
+
+    const setup = document.getElementById("installGuideDialog");
+    if (setup?.open) setup.addEventListener("close", showTip, { once: true });
+    else showTip();
   }
 
   function openInstallGuide() {
@@ -2407,6 +2501,7 @@
     document.getElementById("installGuideButton").addEventListener("click", openInstallGuide);
     elements.themeButton.addEventListener("click", toggleTheme);
     elements.helpButton.addEventListener("click", () => {
+      renderCardCredits();
       if (typeof elements.helpDialog.showModal === "function") elements.helpDialog.showModal();
       else elements.helpDialog.setAttribute("open", "");
     });

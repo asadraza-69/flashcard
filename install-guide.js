@@ -85,7 +85,37 @@
     return "desktop";
   }
 
-  window.createInstallGuide = ({ isInstalled, canPrompt, promptInstall }) => {
+  function getSavedLanguage() {
+    try {
+      const language = localStorage.getItem(storageKey);
+      return Object.hasOwn(languages, language) || language === skipped ? language : null;
+    } catch {
+      return null;
+    }
+  }
+
+  window.getSelectedLearningLanguage = () => {
+    const language = getSavedLanguage();
+    return language === skipped ? null : language;
+  };
+
+  const navigationTips = {
+    ur: ["اگر سائیڈ مینو نظر نہیں آ رہا تو ☰ دبائیں۔", "زبان کے لیے «Sprache & Installation» اور پھر «Sprache ändern» دبائیں۔", "کتاب بدلنے کے لیے «Bücher & Kapitel» میں کتاب کھولیں اور باب منتخب کریں۔", "سمجھ گیا"],
+    hi: ["अगर साइड मेनू नहीं दिख रहा है, तो ☰ दबाएँ।", "भाषा के लिए «Sprache & Installation» और फिर «Sprache ändern» चुनें।", "किताब बदलने के लिए «Bücher & Kapitel» में किताब खोलें और अध्याय चुनें।", "समझ गया"],
+    uk: ["Якщо бічного меню не видно, натисніть ☰.", "Щоб змінити мову, виберіть «Sprache & Installation», а потім «Sprache ändern».", "Щоб змінити книгу, розгорніть її в «Bücher & Kapitel» і виберіть розділ.", "Зрозуміло"],
+    ru: ["Если боковое меню не видно, нажмите ☰.", "Чтобы сменить язык, выберите «Sprache & Installation», затем «Sprache ändern».", "Чтобы сменить книгу, откройте её в разделе «Bücher & Kapitel» и выберите главу.", "Понятно"],
+    en: ["Open the sidebar with ☰ if it isn’t already visible.", "Language: choose “Sprache & Installation”, then “Sprache ändern”.", "Book and chapter: expand a book under “Bücher & Kapitel” and select a chapter.", "Got it"],
+    fa: ["اگر منوی کناری دیده نمی‌شود، روی ☰ بزنید.", "برای تغییر زبان، «Sprache & Installation» و سپس «Sprache ändern» را انتخاب کنید.", "برای تغییر کتاب، در «Bücher & Kapitel» یک کتاب را باز کنید و فصل را انتخاب کنید.", "متوجه شدم"],
+    "pt-BR": ["Se o menu lateral não estiver visível, toque em ☰.", "Para mudar o idioma, selecione «Sprache & Installation» e depois «Sprache ändern».", "Para mudar de livro, abra um livro em «Bücher & Kapitel» e escolha o capítulo.", "Entendi"],
+    "zh-Hans": ["如果看不到侧边栏，请点按 ☰。", "更改语言：先选“Sprache & Installation”，再选“Sprache ändern”。", "更换书和章节：在“Bücher & Kapitel”中展开一本书，再选择章节。", "明白了"],
+  };
+
+  window.getNavigationTipCopy = (code) => {
+    const text = Object.hasOwn(navigationTips, code) ? navigationTips[code] : null;
+    return text ? { text, name: languages[code].name, dir: languages[code].dir || "ltr" } : null;
+  };
+
+  window.createInstallGuide = ({ isInstalled, canPrompt, promptInstall, onLanguageChange }) => {
     const get = (id) => document.getElementById(id);
     const dialog = get("installGuideDialog");
     const heading = get("installGuideHeading");
@@ -97,8 +127,7 @@
     const buttonGroup = get("installLanguages");
     const actualDevice = detectDevice();
     let device = actualDevice;
-    let language;
-    try { language = localStorage.getItem(storageKey); } catch { /* Storage is optional. */ }
+    let language = getSavedLanguage();
 
     const hasLanguage = () => Object.hasOwn(languages, language);
     const remember = (value) => {
@@ -180,6 +209,7 @@
       button.textContent = copy.name;
       button.addEventListener("click", () => {
         remember(code);
+        onLanguageChange?.(code);
         display(false);
       });
       buttonGroup.append(button);

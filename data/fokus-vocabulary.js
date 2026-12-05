@@ -13160,7 +13160,7 @@ window.FOKUS_VOCAB = {
       "preposition": "",
       "cefr": "",
       "collocation": "praktikabJe aufzeigen",
-      "example": "Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikabJe Lösungswege fiir ihre Probleme aufzeigen.",
+      "example": "Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikable Lösungswege für ihre Probleme aufzeigen.",
       "case": "",
       "auxiliary": "haben",
       "preterite": "zeigte auf",
@@ -13190,7 +13190,7 @@ window.FOKUS_VOCAB = {
         }
       ],
       "exampleSource": {
-        "text": "Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikabJe Lösungswege fiir ihre Probleme aufzeigen.",
+        "text": "Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikable Lösungswege für ihre Probleme aufzeigen.",
         "answer": "aufzeigen",
         "pdfPage": 13,
         "printedPage": 11
@@ -87112,7 +87112,7 @@ window.FOKUS_VOCAB = {
       "preposition": "",
       "cefr": "",
       "collocation": "",
-      "example": "Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikabJe Lösungswege fiir ihre Probleme aufzeigen.",
+      "example": "Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikable Lösungswege für ihre Probleme aufzeigen.",
       "case": "",
       "auxiliary": "",
       "preterite": "",
@@ -87142,7 +87142,7 @@ window.FOKUS_VOCAB = {
         }
       ],
       "exampleSource": {
-        "text": "Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikabJe Lösungswege fiir ihre Probleme aufzeigen.",
+        "text": "Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikable Lösungswege für ihre Probleme aufzeigen.",
         "answer": "Lösungswege",
         "pdfPage": 13,
         "printedPage": 11
@@ -167098,7 +167098,7 @@ window.FOKUS_VOCAB = {
       "preposition": "",
       "cefr": "",
       "collocation": "spekulations- und finanzmarktorientierte Wirtschaft",
-      "example": "In der Wirtschaft werden diese Methoden häufig im Rahmen von InnovationsWorkshops eingesetzt.",
+      "example": "In der Wirtschaft werden diese Methoden häufig im Rahmen von Innovationsworkshops eingesetzt.",
       "case": "",
       "auxiliary": "",
       "preterite": "",
@@ -167131,7 +167131,7 @@ window.FOKUS_VOCAB = {
         }
       ],
       "exampleSource": {
-        "text": "In der Wirtschaft werden diese Methoden häufig im Rahmen von InnovationsWorkshops eingesetzt.",
+        "text": "In der Wirtschaft werden diese Methoden häufig im Rahmen von Innovationsworkshops eingesetzt.",
         "answer": "Wirtschaft",
         "pdfPage": 197,
         "printedPage": 195
@@ -168268,7 +168268,7 @@ window.FOKUS_VOCAB = {
       "preposition": "",
       "cefr": "",
       "collocation": "",
-      "example": "Den zu beantragen, ist nicht schwer- aber nur wenige Arbeitneh mende wissen von diesem Recht.",
+      "example": "Für die geplante Weiterbildung möchte sie Bildungsurlaub beantragen.",
       "case": "",
       "auxiliary": "haben",
       "preterite": "beantragte",
@@ -168299,10 +168299,9 @@ window.FOKUS_VOCAB = {
         }
       ],
       "exampleSource": {
-        "text": "Den zu beantragen, ist nicht schwer- aber nur wenige Arbeitneh mende wissen von diesem Recht.",
+        "text": "Für die geplante Weiterbildung möchte sie Bildungsurlaub beantragen.",
         "answer": "beantragen",
-        "pdfPage": 34,
-        "printedPage": 32
+        "source": "Übungssatz · redaktionell geprüft"
       },
       "dictionarySource": "https://en.wiktionary.org/wiki/beantragen#German",
       "otherOccurrences": [
@@ -172057,7 +172056,7 @@ window.FOKUS_VOCAB = {
       "preposition": "",
       "cefr": "",
       "collocation": "",
-      "example": "Im kommenden Geschäftsjahr werden die OnlineAktivitäten mit den Filialen besser verschränkt.",
+      "example": "Im kommenden Geschäftsjahr werden die Online-Aktivitäten mit den Filialen besser verschränkt.",
       "case": "",
       "auxiliary": "haben",
       "preterite": "verschränkte",
@@ -172084,7 +172083,7 @@ window.FOKUS_VOCAB = {
         }
       ],
       "exampleSource": {
-        "text": "Im kommenden Geschäftsjahr werden die OnlineAktivitäten mit den Filialen besser verschränkt.",
+        "text": "Im kommenden Geschäftsjahr werden die Online-Aktivitäten mit den Filialen besser verschränkt.",
         "answer": "verschränkt",
         "pdfPage": 239,
         "printedPage": 237

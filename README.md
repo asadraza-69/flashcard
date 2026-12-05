@@ -38,11 +38,22 @@ Danach öffnest du `http://localhost:8000`.
 
 ## Als App installieren
 
-Beim ersten Start kannst du eine Sprache für die Installationshilfe auswählen oder direkt weiterlernen. Die Anleitung erscheint auf Deutsch und in der gewählten Sprache. Sie erkennt iPhone/iPad oder Android automatisch; du kannst das Gerät auch manuell auswählen. Öffne sie später erneut über **Sprache & Installation** im Seitenmenü. Die Wahl wird in diesem Browser gespeichert und ändert weder die Lernkarten noch den Lernfortschritt.
+Beim ersten Start kannst du eine Sprache auswählen oder direkt weiterlernen. Die Installationshilfe erscheint auf Deutsch und in der gewählten Sprache. Die Lernkarten zeigen die Bedeutung in dieser Sprache, wenn eine Übersetzung vorhanden ist, und sonst auf Englisch. Du kannst die Sprache später über **Sprache & Installation** im Seitenmenü ändern. Die Wahl wird in diesem Browser gespeichert und ändert den Lernfortschritt nicht.
+
+Ohne gespeicherte Kapitelauswahl startet die App mit Einheit 1 von **Fokus Deutsch C1**.
+Ein einmaliger Hinweis erklärt danach, wie man im Seitenmenü Sprache, Buch und Kapitel wechselt.
 
 Auf iPhone und iPad verwendest du in Safari **Teilen → Zum Home-Bildschirm**. Auf Android nutzt du das Installationsmenü in Chrome oder die direkte Installationsschaltfläche, sofern der Browser sie anbietet.
 
 Nach dem ersten vollständigen Online-Aufruf stehen die Lernkarten auch offline zur Verfügung. GitHub Pages liefert die App automatisch über HTTPS aus und unterstützt diese Funktionen ohne zusätzlichen Server.
+
+## Sprachen für Kartenbedeutungen
+
+Neben den englischen Bedeutungen enthält `data/card-meanings.js` zusätzliche Offline-Lernübersetzungen für Urdu, Hindi, Ukrainisch, Russisch, Persisch, Portugiesisch (Brasilien), vereinfachtes Chinesisch und Deutsch. Vorhandene Urdu-Texte und redaktionelle Kartenübersetzungen haben Vorrang. Wo keine geeignete Übersetzung verfügbar ist, bleibt der englische Eintrag sichtbar. Die automatische Übersetzung ist als Lernhilfe gekennzeichnet; sie ist nicht einzeln redaktionell geprüft. Die Sprache der Aufgaben und Bewertung im Test ändert sich dadurch nicht.
+
+Die zusätzlichen Bedeutungen werden lokal aus den englischen Glossen mit [M2M100](https://huggingface.co/facebook/m2m100_418M) erstellt. Die App enthält keine Modellgewichte und übermittelt keine Texte an einen Online-Übersetzungsdienst. Zum Neuaufbau kann `scripts/build_card_meanings.py` mit einem [konvertierten CTranslate2-Modell](https://huggingface.co/jncraton/m2m100_418M-ct2-int8) und einem lokalen Cache-Ordner ausgeführt werden. Erforderliche Python-Pakete: `ctranslate2`, `sentencepiece` und `opencc-python-reimplemented`. Gezielt korrigierte Bedeutungen werden in `scripts/card-meaning-overrides.txt` gepflegt.
+
+Zur Datenprüfung: `node scripts/audit_app_data.cjs` prüft Buch- und Kapitelzuordnungen, Karten-IDs, Beispielsätze, vorhandene Audiodateien sowie den PWA-Cache. `python3 scripts/audit_card_meanings.py` meldet die Übersetzungsabdeckung pro Sprache und prüft die englischen Fallbacks.
 
 ## Kostenlos auf GitHub Pages veröffentlichen
 
@@ -84,7 +95,7 @@ Danach `data/vocabulary.js` und die Excel-Datei unter `assets/` erneut zu GitHub
 
 `data/fokus-vocabulary.js` enthält den lokalen Import der zweiten Auflage. Die Buchnavigation zeigt zwölf Einheiten und den Bereich **Extras**, der Stationen 1–4 bündelt. Jede Fokus-Karte erscheint einmal. Die erste reguläre Einheit hat Vorrang vor den Extras. Weitere Fundstellen bleiben in den Quelldaten erhalten. Zusammengeführte Karten-IDs werden beim Laden des Lernfortschritts auf die verbleibende Karte übertragen.
 
-Beispiele aus dem Kurs- und Übungsbuch tragen die gedruckte Seitenzahl. Weitere Belege stammen aus den Cornelsen-Hörtexten und Übungsbuchlösungen der zweiten Auflage, aus Ding und aus dem [Tatoeba-Korpus](https://en.wiki.tatoeba.org/articles/show/using-the-tatoeba-corpus). Für Tatoeba nennt die App den Autor und verlinkt auf den Satz (CC BY 2.0 FR). Redaktionell erstellte und automatisch vorgeschlagene Übungssätze sind gekennzeichnet. Bei Karten ohne Aufnahme steht der Hörtest für diese Karte nicht zur Verfügung.
+Quellenhinweise stehen unter **Hilfe → Quellen zur aktuellen Karte**, nicht auf der Lernkarte. Beispiele aus dem Kurs- und Übungsbuch tragen dort die gedruckte Seitenzahl. Weitere Belege stammen aus den Cornelsen-Hörtexten und Übungsbuchlösungen der zweiten Auflage, aus Ding und aus dem [Tatoeba-Korpus](https://en.wiki.tatoeba.org/articles/show/using-the-tatoeba-corpus). Für Tatoeba nennt die App den Autor und verlinkt auf den Satz (CC BY 2.0 FR). Redaktionell erstellte und automatisch vorgeschlagene Übungssätze sind in den Quellenhinweisen gekennzeichnet. Bei Karten ohne Aufnahme steht der Hörtest für diese Karte nicht zur Verfügung.
 
 Wörterbuchglossen und Teile der Wortverbindungen stammen aus dem deutsch-englischen Wörterbuch von Frank Richter, Ding 1.9, TU Chemnitz (GPL Version 2 oder später, siehe `data/DING-COPYING.txt`). Weitere Bedeutungen und Flexionsformen stammen aus dem englischen Wiktionary über [Kaikki/Wiktextract](https://kaikki.org/dictionary/German/) und sind mit dem jeweiligen [Wiktionary-Eintrag](https://en.wiktionary.org/wiki/Wiktionary:Copyrights) verknüpft (CC BY-SA). Redaktionelle Korrekturen stehen in `scripts/fokus-editorial.txt` und `scripts/fokus-reviewed.txt`. Automatisch vorgeschlagene englische Bedeutungen sind als Entwurf gekennzeichnet und von Bedeutungstests ausgenommen. Unbekannte CEFR-Stufen bleiben leer.
 

@@ -48,6 +48,11 @@ k6-0439|||Unklare Zuständigkeiten können das Konfliktpotenzial in einem Team e
 # Visually verified against the book; rejoin printed hyphenation and remove OCR overlay text
 fokus-c1-7092a00fe777|Kursbuch|129|Dem Gesetzgeber zufolge ist das erste Jahr des Bezugs eines Wohnobjekts ein sogenanntes „Stillhaltejahr“.|Stillhaltejahr
 fokus-c1-c18156ba5577|Kursbuch|11|Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikable Lösungswege für ihre Probleme aufzeigen.|Mit Blick auf
+fokus-c1-c3aad4585ef2|Kursbuch|11|Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikable Lösungswege für ihre Probleme aufzeigen.|aufzeigen
+fokus-c1-a2f5d59fc57f|Kursbuch|11|Mit Blick auf meine Kunden muss ich ja deren Situation verstehen und ihnen praktikable Lösungswege für ihre Probleme aufzeigen.|Lösungswege
+fokus-c1-120d30707143|Kursbuch|195|In der Wirtschaft werden diese Methoden häufig im Rahmen von Innovationsworkshops eingesetzt.|Wirtschaft
+fokus-c1-f77a2e3b0f12|Kursbuch|237|Im kommenden Geschäftsjahr werden die Online-Aktivitäten mit den Filialen besser verschränkt.|verschränkt
+fokus-c1-7060fbd8edc5|||Für die geplante Weiterbildung möchte sie Bildungsurlaub beantragen.|beantragen
 fokus-c1-36a232e3d194|Kursbuch|262|Die Farbe wurde auf ein Leitwerk aufgetragen, das bei der Airline nicht mehr in Betrieb ist.|Leitwerk
 fokus-c1-de394059a568|Kursbuch|262|Dann wurde bekannt, dass die Lackierung im neuen Marketingkonzept noch einmal überarbeitet werden muss.|Marketingkonzept
 fokus-c1-4d1c0684b5b3|Kursbuch|140|Zur Vorbereitung von Texten ist eine von Gabriele L. Rico entwickelte Variante der Technik „Clustern“ sehr hilfreich.|Clustern

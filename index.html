@@ -13,11 +13,12 @@
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css?v=20">
+    <link rel="stylesheet" href="styles.css?v=25">
     <script defer src="data/vocabulary.js?v=26"></script>
-    <script defer src="data/fokus-vocabulary.js?v=8"></script>
-    <script defer src="install-guide.js?v=1"></script>
-    <script defer src="app.js?v=34"></script>
+    <script defer src="data/fokus-vocabulary.js?v=9"></script>
+    <script defer src="data/card-meanings.js?v=1"></script>
+    <script defer src="install-guide.js?v=3"></script>
+    <script defer src="app.js?v=39"></script>
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Zum Lernbereich springen</a>
@@ -202,7 +203,7 @@
                     <div class="card-prompt">
                       <p class="card-direction" id="frontDirection">Was bedeutet dieses Wort?</p>
                       <h3 id="frontPrimary">der Beruf</h3>
-                      <p class="front-secondary" id="frontSecondary" dir="auto"></p>
+                      <small class="translation-notice" id="frontTranslationNotice" hidden></small>
                     </div>
                     <div class="flip-hint">
                       <span class="keycap flip-hint__desktop">Leertaste</span>
@@ -218,11 +219,10 @@
                         <div>
                           <p class="card-direction">Antwort</p>
                           <h3 id="backPrimary">profession; occupation</h3>
-                          <small id="englishDraftNote" hidden>Englische Bedeutung · automatisch vorgeschlagen</small>
+                          <small class="translation-notice" id="backTranslationNotice" hidden></small>
                         </div>
                         <span class="status-chip" id="cardStatusChip">Neu</span>
                       </div>
-                      <p class="urdu-answer" id="backUrdu" dir="rtl">پیشہ</p>
                       <div class="grammar-strip" id="grammarStrip"></div>
                       <p class="mastery-note" id="masteryNote"></p>
                       <div class="detail-grid">
@@ -235,7 +235,6 @@
                             </a>
                           </div>
                           <p id="collocationText">einen Beruf ausüben</p>
-                          <small id="collocationSource" hidden></small>
                         </div>
                         <div class="detail-block detail-block--example">
                           <div class="detail-block__heading">
@@ -246,8 +245,6 @@
                             </a>
                           </div>
                           <p id="exampleText">Ich möchte meinen Beruf in Deutschland ausüben.</p>
-                          <small id="exampleSource" hidden></small>
-                          <a id="exampleSourceLink" target="_blank" rel="noopener noreferrer" hidden></a>
                         </div>
                       </div>
                     </div>
@@ -493,7 +490,7 @@
         </div>
       </header>
       <section id="installLanguageStep">
-        <p>Wähle die Sprache für deine Installationshilfe.<br><span lang="en">Choose your language for the installation guide.</span></p>
+        <p>Wähle deine Sprache für Lernkarten und Installationshilfe.<br><span lang="en">Choose your language for flashcards and installation help.</span></p>
         <div class="install-guide__languages" id="installLanguages"></div>
         <div class="install-guide__actions">
           <button class="secondary-button" id="skipInstallGuide" type="button">Überspringen <span lang="en">Skip</span></button>
@@ -514,6 +511,26 @@
       </section>
     </dialog>
 
+    <dialog class="install-guide navigation-tip" id="navigationTipDialog" aria-labelledby="navigationTipHeading">
+      <header class="install-guide__header">
+        <img src="assets/images/logo.png" alt="" width="44" height="44">
+        <h2 id="navigationTipHeading">Sprache und Buch wechseln</h2>
+      </header>
+      <div class="install-guide__instructions" id="navigationTipInstructions">
+        <section class="install-guide__panel" lang="de">
+          <h3>Deutsch</h3>
+          <p>Öffne das Seitenmenü mit ☰, falls es nicht schon sichtbar ist.</p>
+          <ul>
+            <li><strong>Sprache:</strong> „Sprache &amp; Installation“ → „Sprache ändern“.</li>
+            <li><strong>Buch und Kapitel:</strong> Unter „Bücher &amp; Kapitel“ ein Buch aufklappen und ein Kapitel antippen.</li>
+          </ul>
+        </section>
+      </div>
+      <form class="install-guide__actions" method="dialog">
+        <button class="primary-button navigation-tip__done" id="navigationTipDone" autofocus>Verstanden</button>
+      </form>
+    </dialog>
+
     <dialog class="help-dialog" id="helpDialog">
       <form method="dialog">
         <button class="icon-button dialog-close" value="cancel" aria-label="Hilfe schließen">
@@ -530,6 +547,11 @@
           <div><dt><span class="keycap">P</span></dt><dd>Deutsches Wort vorlesen</dd></div>
         </dl>
         <p class="dialog-note">Installiere die App über „Installieren“ oder über das Browsermenü. Nach dem ersten Online-Aufruf funktioniert sie auch offline. Dein Lernfortschritt und deine Testergebnisse bleiben in diesem Browser gespeichert; über „Fortschritt sichern“ kannst du eine Sicherungsdatei herunterladen.</p>
+        <p class="dialog-note">Diese App ist eine Lernhilfe, kein geprüftes Wörterbuch. Automatische Übersetzungen sind gekennzeichnet. Bei Bedeutungen, Beispielen oder Grammatikangaben können Fehler vorkommen.</p>
+        <details class="dialog-note card-credits" id="cardCredits" hidden>
+          <summary>Quellen zur aktuellen Karte</summary>
+          <dl id="cardCreditList"></dl>
+        </details>
       </form>
     </dialog>
 
